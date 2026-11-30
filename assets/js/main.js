@@ -1,0 +1,195 @@
+/* قصة للتخليص | الحركات والتفاعل */
+(() => {
+  const d = document, root = d.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rtl = root.dir === "rtl";
+  window.__qissaReady = true;
+
+  /* بطاقات الجهات حول القاف: ثلاث جهات عشوائية مع كل تحميل للصفحة */
+  const art = d.querySelector("[data-entities]");
+  if (art) {
+    const list = JSON.parse(art.dataset.entities);
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    art.querySelectorAll(".chip").forEach((c, i) => {
+      const [svg, name, sub] = list[i];
+      c.querySelector(".chip__ic svg").innerHTML = svg;
+      c.querySelector("b").textContent = name;
+      c.querySelector("small").textContent = sub;
+    });
+  }
+
+  /* الهيدر: يصير صلب بعد النزول، ويختفي وقت النزول السريع */
+  const hdr = d.querySelector("[data-hdr]");
+  let lastY = 0;
+  const onScroll = () => {
+    const y = scrollY;
+    hdr.classList.toggle("is-solid", y > 40);
+    hdr.classList.toggle("is-hidden", y > 500 && y > lastY + 4 && !d.body.classList.contains("menu-open"));
+    if (y < lastY - 4) hdr.classList.remove("is-hidden");
+    lastY = y;
+    const fab = d.querySelector(".fab");
+    if (fab) fab.classList.toggle("is-hidden", y < 300);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* قائمة الجوال */
+  const burger = d.querySelector("[data-burger]");
+  burger?.addEventListener("click", () => {
+    const r = burger.getBoundingClientRect();
+    d.querySelector("[data-nav]").style.setProperty("--bx", `${r.left + r.width / 2}px`);
+    const open = d.body.classList.toggle("menu-open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  d.querySelectorAll("[data-nav] a").forEach((a) => a.addEventListener("click", () => d.body.classList.remove("menu-open")));
+
+  /* بطاقات الخدمات: الدائرة الكحلية تبدأ من مكان الماوس */
+  d.querySelectorAll(".card").forEach((c) => c.addEventListener("pointerenter", (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    c.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  }));
+
+  /* الأسئلة الشائعة: فتح سؤال يسكّر اللي قبله */
+  d.querySelectorAll(".qa").forEach((q) => q.addEventListener("toggle", () => {
+    if (q.open) d.querySelectorAll(".qa[open]").forEach((o) => { if (o !== q) o.open = false; });
+  }));
+
+  /* المواقف: أزرار وسحب بالماوس */
+  const track = d.querySelector("[data-track]");
+  if (track) {
+    d.querySelectorAll("[data-scroll]").forEach((b) => b.addEventListener("click", () => {
+      const step = track.querySelector(".scard").offsetWidth + 20;
+      track.scrollBy({ left: +b.dataset.scroll * step * (rtl ? -1 : 1), behavior: "smooth" });
+    }));
+    let down = false, sx = 0, sl = 0, moved = false;
+    track.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
+    addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; track.classList.add("is-drag"); } track.scrollLeft = sl - dx; });
+    addEventListener("pointerup", () => { if (!down) return; down = false; track.classList.remove("is-drag"); });
+    track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  }
+
+  /* نموذج التواصل: يفتح الواتساب برسالة جاهزة */
+  const form = d.querySelector("[data-waform]");
+  /* «لست متأكدًا»: خانة التفاصيل تصير إجبارية وعنوانها يتغير */
+  if (form) {
+    const sel = form.querySelector("#f-svc"), msg = form.querySelector("#f-msg"), lab = form.querySelector("[data-msg-label]");
+    const sync = () => { const other = sel.value === form.dataset.other; msg.required = other; lab.textContent = other ? form.dataset.otherMsg : form.dataset.msg; };
+    sel.addEventListener("change", sync); sync();
+  }
+  /* إيميل الرئيس التنفيذي: يُركّب هني عشان برامج السبام ما تقراه من الصفحة */
+  d.querySelectorAll("[data-mail]").forEach((a) => {
+    const [u, dm] = a.dataset.mail.split("|"), m = `${u}@${dm}`;
+    a.href = `mailto:${m}`; const s = a.querySelector(".founder__addr"); if (s) { s.textContent = m; s.dir = "ltr"; }
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(form), ar = rtl;
+    const lines = [form.dataset.intro, "",
+      `${ar ? "الاسم" : "Name"}: ${f.get("name")}`,
+      f.get("phone") ? `${ar ? "الجوال" : "Mobile"}: ${f.get("phone")}` : "",
+      f.get("service") === form.dataset.other ? form.dataset.otherWa : `${ar ? "المعاملة" : "Transaction"}: ${f.get("service")}`,
+      f.get("message") ? `\n${f.get("message")}` : ""].filter((l) => l !== "" || true);
+    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n").replace(/\n{3,}/g, "\n\n").trim())}`, "_blank", "noopener");
+  });
+
+  /* صفحة الخدمات: تمييز القسم الحالي في القائمة الجانبية */
+  const svcnav = d.querySelector("[data-svcnav]");
+  if (svcnav && "IntersectionObserver" in window) {
+    const links = [...svcnav.querySelectorAll("a")];
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((l) => l.classList.toggle("is-on", l.hash === `#${en.target.id}`));
+      const on = links.find((l) => l.hash === `#${en.target.id}`);
+      if (on && getComputedStyle(svcnav).position !== "sticky") svcnav.scrollTo({ left: on.offsetLeft - 20, behavior: "smooth" });
+    }), { rootMargin: "-40% 0px -55% 0px" });
+    d.querySelectorAll(".svcb").forEach((s) => io.observe(s));
+  }
+
+  /* الحركات (GSAP) */
+  const show = () => root.classList.remove("js");
+  if (reduce || !window.gsap) { show(); d.querySelectorAll("[data-ftx]").forEach((x) => x.style.opacity = 1); d.querySelectorAll(".sw").forEach((w) => w.classList.add("on")); return; }
+  const { gsap } = window;
+  gsap.registerPlugin(window.ScrollTrigger);
+  const E = "expo.out";
+
+  /* الهيرو */
+  const hero = d.querySelector("[data-hero]");
+  if (hero) {
+    const hl = hero.querySelector(".hl");
+    hl && hl.style.setProperty("--hl", 0);
+    gsap.set(".hero__q", { xPercent: -50, yPercent: -50 });
+    const tl = gsap.timeline({ defaults: { ease: E } });
+    tl.fromTo(".hero__q", { y: -260, rotation: -25, scale: .6, autoAlpha: 0 }, { y: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 1.4, ease: "back.out(1.6)" }, 0.1)
+      .from(".orbit", { scale: .4, autoAlpha: 0, duration: 1.6, stagger: .12 }, 0.2)
+      .fromTo(".hero .kicker", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .8 }, 0.2)
+      .fromTo(".hero .line__in", { yPercent: 110 }, { yPercent: 0, y: 0, duration: 1.2, stagger: .09 }, 0.25)
+      .to(hl, { "--hl": 1, duration: .9, ease: "power3.inOut" }, 0.9)
+      .fromTo(".hero__s", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.75)
+      .fromTo(".hero__ctas", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.9)
+      .fromTo(".chip", { autoAlpha: 0, y: 30, scale: .85 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1, stagger: .15, ease: "back.out(1.7)" }, 1.1);
+    gsap.to(".chip--1", { y: -12, duration: 3, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2.2 });
+    gsap.to(".chip--2", { y: 10, duration: 3.6, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2.4 });
+    gsap.to(".chip--3", { y: -8, duration: 2.8, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2.6 });
+    /* القاف يتحرك شوي يمين ويسار مع الماوس، بدون ميلان */
+    if (matchMedia("(pointer: fine)").matches) {
+      const qx = gsap.quickTo(".hero__q", "x", { duration: 1.2, ease: "power3" });
+      hero.addEventListener("pointermove", (e) => qx((e.clientX / innerWidth - .5) * 30));
+    }
+    gsap.to(".hero__art", { yPercent: 18, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero__copy", { yPercent: 10, autoAlpha: .2, ease: "none", scrollTrigger: { trigger: hero, start: "center center", end: "bottom top", scrub: true } });
+  }
+
+  /* عناوين الصفحات الداخلية */
+  d.querySelectorAll("[data-split]").forEach((h) => {
+    gsap.from(h, { y: 60, autoAlpha: 0, duration: 1.2, ease: E, delay: .1 });
+    gsap.from(".phero .kicker", { autoAlpha: 0, y: 20, duration: 1, ease: E });
+    gsap.from(".phero__bg", { rotate: 10, autoAlpha: 0, duration: 1.8, ease: E });
+  });
+
+  root.classList.remove("js");
+  gsap.set("[data-reveal]", { autoAlpha: 0, y: 40 });
+
+  /* ظهور العناصر وقت النزول */
+  ScrollTrigger.batch("[data-reveal]", {
+    start: "top 88%",
+    once: true,
+    onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, ease: E, stagger: .08 }),
+  });
+
+  /* قسم المؤسس: الصورة تنكشف من تحت، والمربع الأصفر يتحرك، والكلام يطلع سطر سطر */
+  d.querySelectorAll("[data-founder-ph]").forEach((ph) => {
+    const sec = ph.closest(".founder");
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 70%", once: true } });
+    tl.fromTo(ph.querySelector(".founder__block"), { scaleY: 0, transformOrigin: "bottom" }, { scaleY: 1, duration: 1, ease: "expo.inOut" })
+      .fromTo(ph.querySelector(".founder__frame"), { clipPath: "inset(100% 0 0 0 round 40px)" }, { clipPath: "inset(0% 0 0 0 round 40px)", duration: 1.4, ease: "expo.inOut" }, 0.15)
+      .fromTo(ph.querySelector(".founder__frame img"), { scale: 1.25 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0.15)
+      .fromTo(ph.querySelector(".founder__badge"), { autoAlpha: 0, y: 30, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .9, ease: "back.out(1.7)" }, 1.1)
+      .fromTo(sec.querySelectorAll("[data-ftx]"), { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 1, ease: E, stagger: .1 }, 0.4);
+    gsap.fromTo(ph.querySelector(".founder__block"), { yPercent: 4 }, { yPercent: -4, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
+    gsap.fromTo(sec.querySelector(".founder__wm"), { rotate: -18, yPercent: 6 }, { rotate: -4, yPercent: -6, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  /* الجملة الكبيرة: تنور كلمة كلمة مع النزول */
+  const words = d.querySelectorAll(".sw");
+  if (words.length) {
+    ScrollTrigger.create({
+      trigger: ".statement__t", start: "top 80%", end: "bottom 45%", scrub: true,
+      onUpdate: (s) => { const n = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle("on", i < n)); },
+    });
+  }
+
+  /* خط طريقة العمل */
+  const line = d.querySelector(".steps__line span");
+  if (line) gsap.fromTo(line, { "--p": 0 }, { "--p": 1, ease: "none", scrollTrigger: { trigger: "[data-steps]", start: "top 75%", end: "bottom 60%", scrub: true } });
+
+  /* المواقف تنزلق من الجنب */
+  if (d.querySelector(".scard")) gsap.from(".scard", { x: rtl ? -120 : 120, autoAlpha: 0, duration: 1.2, ease: E, stagger: .08, scrollTrigger: { trigger: ".scen__track", start: "top 85%" } });
+
+  /* القاف في الشريط الأخير يلف مع النزول */
+  d.querySelectorAll(".band__q").forEach((q) => gsap.fromTo(q, { rotate: -30 }, { rotate: 0, ease: "none", scrollTrigger: { trigger: q.closest(".band"), start: "top bottom", end: "bottom top", scrub: true } }));
+  d.querySelectorAll(".why__q, .name__q").forEach((q) => gsap.fromTo(q, { rotate: -14, y: 40 }, { rotate: 4, y: -40, ease: "none", scrollTrigger: { trigger: q, start: "top bottom", end: "bottom top", scrub: true } }));
+
+  addEventListener("load", () => ScrollTrigger.refresh());
+})();
