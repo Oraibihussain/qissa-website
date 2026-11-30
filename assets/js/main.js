@@ -83,8 +83,33 @@
     a.href = `mailto:${m}`; const s = a.querySelector(".founder__addr"); if (s) { s.textContent = m; s.dir = "ltr"; }
   });
 
+  /* زر اللغة: يوديك لنفس القسم أو الخدمة في اللغة الثانية */
+  const langA = d.querySelector("[data-lang-switch]");
+  if (langA) {
+    const base = langA.getAttribute("href").split("#")[0];
+    const current = () => {
+      if (location.hash) return location.hash;
+      const secs = [...d.querySelectorAll(".svcb[id], main section[id]")];
+      const mid = innerHeight * 0.35;
+      const hit = secs.filter((s) => s.getBoundingClientRect().top <= mid).pop();
+      return hit && scrollY > 200 ? `#${hit.id}` : "";
+    };
+    langA.addEventListener("click", () => { langA.href = base + current(); });
+  }
+
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
+    /* تحقق: الاسم والتفاصيل ما تكون مسافات بس، والرقم إذا انكتب لازم يكون رقم */
+    const nameEl = form.querySelector("#f-name"), msgEl = form.querySelector("#f-msg"), phoneEl = form.querySelector("#f-phone");
+    [nameEl, msgEl, phoneEl].forEach((el) => el.setCustomValidity(""));
+    nameEl.value = nameEl.value.trim(); msgEl.value = msgEl.value.trim(); phoneEl.value = phoneEl.value.trim();
+    const toLatin = (v) => v.replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g, (c) => "۰۱۲۳۴۵۶۷۸۹".indexOf(c));
+    const digits = toLatin(phoneEl.value).replace(/\D/g, "");
+    let bad = null;
+    if (!nameEl.value) { nameEl.setCustomValidity(form.dataset.nameRequired); bad = nameEl; }
+    else if (phoneEl.value && (!/^[+\d\s\-()٠-٩۰-۹]+$/.test(phoneEl.value) || digits.length < 7 || digits.length > 15)) { phoneEl.setCustomValidity(form.dataset.phoneInvalid); bad = phoneEl; }
+    else if (msgEl.required && !msgEl.value) { msgEl.setCustomValidity(form.dataset.msgRequired); bad = msgEl; }
+    if (bad) { bad.reportValidity(); bad.addEventListener("input", () => bad.setCustomValidity(""), { once: true }); return; }
     const f = new FormData(form), ar = rtl;
     const lines = [form.dataset.intro, "",
       `${ar ? "الاسم" : "Name"}: ${f.get("name")}`,
