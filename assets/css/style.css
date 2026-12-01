@@ -669,3 +669,6 @@ a.ccard:hover { transform: translateY(-4px); background: var(--yellow); }
 
 /* بدون جملة «أمثلة على معاملات نتابعها» */
 @media (max-width: 960px) { .hero__art { margin-bottom: 18px; } }
+
+/* بدون النقطة البيضة على المدار الداخلي */
+.orbit--2 i:first-child { display: none; }
