@@ -5,17 +5,31 @@
   const rtl = root.dir === "rtl";
   window.__qissaReady = true;
 
-  /* بطاقات الجهات حول القاف: ثلاث جهات عشوائية مع كل تحميل للصفحة */
+  /* بطاقات الجهات حول القاف: ثلاث جهات عشوائية مع كل تحميل، وتتبدّل كل ٥ ثواني */
   const art = d.querySelector("[data-entities]");
   if (art) {
     const list = JSON.parse(art.dataset.entities);
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
-    art.querySelectorAll(".chip").forEach((c, i) => {
-      const [svg, name, sub] = list[i];
+    const chips = [...art.querySelectorAll(".chip")];
+    const fill = (c, [svg, name, sub]) => {
       c.querySelector(".chip__ic svg").innerHTML = svg;
       c.querySelector("b").textContent = name;
       c.querySelector("small").textContent = sub;
-    });
+    };
+    chips.forEach((c, i) => fill(c, list[i]));
+    let next = chips.length, inView = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(art);
+    if (list.length > chips.length) setInterval(() => {
+      if (d.hidden || !inView) return;
+      chips.forEach((c, i) => {
+        const item = list[next++ % list.length];
+        setTimeout(() => {
+          if (reduce) return fill(c, item);
+          c.classList.add("is-swap");
+          setTimeout(() => { fill(c, item); c.classList.remove("is-swap"); }, 380);
+        }, i * 220);
+      });
+    }, 5000);
   }
 
   /* الهيدر: يصير صلب بعد النزول، ويختفي وقت النزول السريع */

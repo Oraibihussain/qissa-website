@@ -645,3 +645,7 @@ a.ccard:hover { transform: translateY(-4px); background: var(--yellow); }
 @media (min-width: 961px) { .hero__in { grid-template-columns: 1.35fr .65fr; } }
 .lang-en .hero__t { font-size: clamp(36px, 3.6vw, 54px); }
 @media (max-width: 960px) { .hero__art { margin-bottom: 44px; } .hero__chipslabel { bottom: -30px; } }
+
+/* تبديل الجهات كل ٥ ثواني */
+.chip > *{transition:opacity .38s ease,transform .38s ease,filter .38s ease}
+.chip.is-swap > *{opacity:0;transform:translateY(-6px);filter:blur(3px)}
