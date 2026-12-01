@@ -666,3 +666,6 @@ a.ccard:hover { transform: translateY(-4px); background: var(--yellow); }
   .hero__art .chip__ic .ic{width:13px;height:13px}
   .hero__art .chip > span:last-child{max-width:140px}
 }
+
+/* بدون جملة «أمثلة على معاملات نتابعها» */
+@media (max-width: 960px) { .hero__art { margin-bottom: 18px; } }
