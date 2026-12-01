@@ -32,6 +32,31 @@
     }, 5000);
   }
 
+  /* البطاقات تدور ببطء شديد على مدار الدائرة، وتبقى واقفة ومقروءة */
+  if (art) {
+    const cs = [...art.querySelectorAll(".chip")];
+    const LAP = 140000; /* لفة كاملة كل ١٤٠ ثانية */
+    let rx = 0, ry = 0, seen = true, t0 = performance.now();
+    const size = () => {
+      const W = art.offsetWidth, r = W * .44;
+      const cw = Math.max(...cs.map((c) => c.offsetWidth)), left = art.getBoundingClientRect().left;
+      const room = Math.min(left + W / 2, innerWidth - left - W / 2) - cw / 2 - 10;
+      rx = Math.max(W * .2, Math.min(r, room)); ry = r;
+    };
+    const place = (now) => {
+      const a0 = -Math.PI / 2 + ((now - t0) / LAP) * Math.PI * 2;
+      cs.forEach((c, i) => {
+        const a = a0 + (i * Math.PI * 2) / cs.length;
+        c.style.left = `calc(50% + ${(Math.cos(a) * rx).toFixed(2)}px)`;
+        c.style.top = `calc(50% + ${(Math.sin(a) * ry).toFixed(2)}px)`;
+      });
+    };
+    size(); place(t0 + LAP * .08);
+    addEventListener("resize", size);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(art);
+    if (!reduce) { const loop = (now) => { if (seen) place(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop); t0 -= LAP * .08; }
+  }
+
   /* الهيدر: يصير صلب بعد النزول، ويختفي وقت النزول السريع */
   const hdr = d.querySelector("[data-hdr]");
   let lastY = 0;
@@ -168,9 +193,7 @@
       .fromTo(".hero__s", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.75)
       .fromTo(".hero__ctas", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.9)
       .fromTo(".chip", { autoAlpha: 0, y: 30, scale: .85 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1, stagger: .15, ease: "back.out(1.7)" }, 1.1);
-    gsap.to(".chip--1", { y: -12, duration: 3, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2.2 });
-    gsap.to(".chip--2", { y: 10, duration: 3.6, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2.4 });
-    gsap.to(".chip--3", { y: -8, duration: 2.8, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2.6 });
+    /* الطفو استبدلناه بالدوران حول المدار */
     /* القاف يتحرك شوي يمين ويسار مع الماوس، بدون ميلان */
     if (matchMedia("(pointer: fine)").matches) {
       const qx = gsap.quickTo(".hero__q", "x", { duration: 1.2, ease: "power3" });

@@ -649,3 +649,20 @@ a.ccard:hover { transform: translateY(-4px); background: var(--yellow); }
 /* تبديل الجهات كل ٥ ثواني */
 .chip > *{transition:opacity .38s ease,transform .38s ease,filter .38s ease}
 .chip.is-swap > *{opacity:0;transform:translateY(-6px);filter:blur(3px)}
+
+/* البطاقات على المدار: أصغر شوي، ومركزها على خط الدائرة */
+.hero__art .chip{inset:auto;width:max-content;translate:-50% -50%;gap:9px;padding:8px 13px 8px 8px;border-radius:14px;z-index:2;will-change:left,top}
+[dir="rtl"] .hero__art .chip{padding:8px 8px 8px 13px}
+.hero__art .chip b{font-size:12.5px}
+.hero__art .chip small{font-size:11px}
+.hero__art .chip__ic{width:30px;height:30px;border-radius:9px}
+.hero__art .chip__ic .ic{width:16px;height:16px}
+.hero__art .chip > span:last-child{max-width:200px}
+@media (max-width:960px){
+  .hero__art .chip{gap:7px;padding:6px 10px 6px 6px;border-radius:12px}
+  [dir="rtl"] .hero__art .chip{padding:6px 6px 6px 10px}
+  .hero__art .chip b{font-size:11px}.hero__art .chip small{font-size:10px}
+  .hero__art .chip__ic{width:25px;height:25px;border-radius:8px}
+  .hero__art .chip__ic .ic{width:13px;height:13px}
+  .hero__art .chip > span:last-child{max-width:140px}
+}
