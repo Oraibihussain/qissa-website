@@ -156,6 +156,8 @@
       f.get("service") === form.dataset.other ? form.dataset.otherWa : `${ar ? "المعاملة" : "Transaction"}: ${f.get("service")}`,
       f.get("message") ? `\n${f.get("message")}` : ""].filter((l) => l !== "" || true);
     window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n").replace(/\n{3,}/g, "\n\n").trim())}`, "_blank", "noopener");
+    /* للتتبع (track.js): نوع الخدمة بس، بدون الاسم أو الرقم أو الرسالة */
+    d.dispatchEvent(new CustomEvent("qissa:wa-form", { detail: { service: form.querySelector("#f-svc").selectedOptions[0]?.dataset.id || "" } }));
   });
 
   /* صفحة الخدمات: تمييز القسم الحالي في القائمة الجانبية */

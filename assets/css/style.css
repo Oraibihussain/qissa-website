@@ -672,3 +672,39 @@ a.ccard:hover { transform: translateY(-4px); background: var(--yellow); }
 
 /* بدون النقطة البيضة على المدار الداخلي */
 .orbit--2 i:first-child { display: none; }
+
+/* ---------- سياسة الخصوصية ---------- */
+.legal-sec { padding-block: clamp(50px, 7vw, 100px); }
+.legal { max-width: 860px; }
+.legal__upd { color: var(--muted); font-size: 14.5px; margin-bottom: 30px; }
+.legal__s + .legal__s { margin-top: 40px; padding-top: 38px; border-top: 1px solid var(--line); }
+.legal h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.4; margin-bottom: 14px; }
+.lang-en .legal h2 { font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.legal p, .legal li { font-size: 17.5px; line-height: 1.9; }
+.lang-en .legal p, .lang-en .legal li { line-height: 1.7; }
+.legal p + p, .legal p + ul, .legal ul + p { margin-top: 14px; }
+.legal ul { list-style: none; display: grid; gap: 8px; }
+.legal li { position: relative; padding-inline-start: 26px; }
+.legal li::before { content: ""; position: absolute; inset-inline-start: 4px; top: .8em; width: 8px; height: 8px; background: var(--yellow); transform: rotate(45deg); border-radius: 2px; }
+.legal a { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.legal a:hover { color: var(--navy-3); }
+.legal__cc { margin-top: 22px; }
+
+/* روابط الخصوصية والكوكيز في الفوتر */
+.ftr__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.ftr__legal a, .ftr__cc { transition: color .25s; }
+.ftr__legal a:hover, .ftr__cc:hover { color: var(--yellow); }
+
+/* ---------- شريط الموافقة على الكوكيز ---------- */
+.cc { position: fixed; z-index: 60; bottom: 22px; inset-inline-end: 22px; width: min(440px, calc(100% - 44px)); padding: 24px; border-radius: 24px; background: var(--navy); color: #fff; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 30px 60px -20px rgba(20, 28, 51, .65); }
+.cc[hidden] { display: none; }
+.cc__t { display: block; font-size: 22px; font-weight: normal; margin-bottom: 8px; }
+.lang-en .cc__t { font-weight: 800; letter-spacing: -.02em; }
+.cc p { font-size: 15px; line-height: 1.8; color: rgba(255, 255, 255, .8); }
+.lang-en .cc p { line-height: 1.6; }
+.cc p a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.cc__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.cc__btns .btn { width: 100%; }
+@media (max-width: 620px) {
+  .cc { inset-inline: 12px; bottom: 12px; width: auto; padding: 20px; border-radius: 20px; }
+}
