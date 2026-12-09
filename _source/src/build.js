@@ -7,7 +7,7 @@ import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "40"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "41"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -493,5 +493,5 @@ ${urls.map((u) => `  <url><loc>${site.domain}${u}</loc><lastmod>${new Date().toI
 /* ملف التتبع مصدره src/assets/track.js، وينسخ هني. ما يتحمّل في الصفحات إلا إذا TRACK شغال */
 mkdirSync(join(ROOT, "assets", "js"), { recursive: true });
 copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.js"));
-writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
+writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /_source/\nDisallow: /_redirect-qissaclearance/\nSitemap: ${site.domain}/sitemap.xml\n`);
 console.log("تم بناء", urls.length, "صفحة في", ROOT, TRACK ? (GA4 ? `| التتبع شغال (${GA4})` : "| معاينة التتبع (بدون جوجل)") : "| بدون تتبع (ga4Id فاضي)");

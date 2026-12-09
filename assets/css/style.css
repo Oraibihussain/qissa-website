@@ -715,3 +715,6 @@ a.ccard:hover { transform: translateY(-4px); background: var(--yellow); }
 .login__form { grid-template-columns: 1fr; }
 .login__err { margin: 0; padding: 12px 16px; border-radius: 14px; background: #FDECEC; color: #9B1C1C; font-weight: 700; font-size: 14.5px; }
 @media (max-width: 720px) { .hdr__tools .signin span { display: none; } .hdr__tools .signin { padding: 9px; } }
+
+/* اللوجو الجديد: القاف دايماً يمين النص مثل الشعار المعتمد، حتى في الإنجليزي */
+html[dir="ltr"] .logo { flex-direction: row-reverse; }
