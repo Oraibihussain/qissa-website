@@ -2,16 +2,16 @@
 // عدّل الرقم والإيميل والعنوان من قسم site تحت، وبعدها شغّل: node src/build.js
 
 export const site = {
-  domain: "https://qissaclearance.com",
+  domain: "https://qissabusiness.com",
   whatsapp: "97338177593",            // ← رقم الواتساب بدون + وبدون مسافات
   phoneDisplay: "38177593",           // ← الرقم مثل ما يطلع للزوار: متصل بدون مسافات ولا (973+)
-  email: "info@qissaclearance.com",   // ← الإيميل الرسمي (تأكد منه)
+  email: "info@qissabusiness.com",   // ← الإيميل الرسمي (تأكد منه)
   instagram: "https://www.instagram.com/qissaclearance/", // ← رابط إنستقرام، إذا فاضي ما يطلع
   // موقع المكتب في قوقل ماب (بو قوة)
   mapUrl: "https://www.google.com/maps/dir/?api=1&destination=26.1884538,50.506003&destination_place_id=ChIJiXg_AACxST4RXXn3NCD3keE",
   mapEmbed: "https://www.google.com/maps?q=26.1884538,50.506003&z=16&hl=ar&output=embed",
   geo: [26.1884538, 50.506003],
-  mapPlace: "https://www.google.com/maps/search/?api=1&query=Qissa%20Clearance&query_place_id=ChIJiXg_AACxST4RXXn3NCD3keE",
+  mapPlace: "https://www.google.com/maps/search/?api=1&query=Qissa%20Business%20Services&query_place_id=ChIJiXg_AACxST4RXXn3NCD3keE",
   year: 2026,
   // معرّف Google Analytics 4 (شكله G-XXXXXXXXXX). إذا فاضي: لا شريط موافقة ولا كود تتبع، والموقع ما يحمّل أي شي من جوجل للتحليلات.
   // للمعاينة المحلية بدون معرّف: TRACK_PREVIEW=1 node src/build.js (الأحداث تطلع في الكونسول بس، وما ينرسل شي لجوجل)
@@ -28,13 +28,13 @@ export const t = {
     other: "en",
     otherLabel: "English",
     otherShort: "EN",
-    brand: "قصة للتخليص",
+    brand: "قصة لإدارة الأعمال",
     meta: {
-      home: ["قصة للتخليص | تأسيس الشركات وتخليص المعاملات في البحرين", "نساعد أصحاب الأعمال على تأسيس شركاتهم في البحرين ومتابعة السجلات والتراخيص وتصاريح العمل والطلبات الحكومية."],
-      services: ["خدمات الشركات في البحرين | قصة للتخليص", "تصفّح خدمات التأسيس وتجديد السجل وتصاريح العمل وبرامج تمكين والتأمينات والتسجيل في ضريبة القيمة المضافة."],
-      about: ["من نحن | قصة للتخليص في البحرين", "تعرّف على قصة للتخليص وكيف نرافق أصحاب الأعمال من تأسيس شركاتهم إلى متابعة معاملاتهم لدى الجهات المختصة في البحرين."],
-      contact: ["تواصل معنا | قصة للتخليص", "تواصل مع فريق قصة عبر واتساب للاستفسار عن معاملتك، أو اطّلع على عنوان المكتب وساعات العمل في البحرين."],
-      privacy: ["سياسة الخصوصية | قصة للتخليص", "كيف يتعامل موقع قصة للتخليص مع بياناتك: نموذج التواصل والواتساب، والكوكيز التحليلية بعد موافقتك، وحقوقك وطرق التواصل معنا."],
+      home: ["قصة لإدارة الأعمال | تأسيس الشركات ومتابعة المعاملات في البحرين", "نساعد أصحاب الأعمال على تأسيس شركاتهم في البحرين ومتابعة السجلات والتراخيص وتصاريح العمل والطلبات الحكومية."],
+      services: ["خدمات الشركات في البحرين | قصة لإدارة الأعمال", "تصفّح خدمات التأسيس وتجديد السجل وتصاريح العمل وبرامج تمكين والتأمينات والتسجيل في ضريبة القيمة المضافة."],
+      about: ["من نحن | قصة لإدارة الأعمال في البحرين", "تعرّف على قصة لإدارة الأعمال وكيف نرافق أصحاب الأعمال من تأسيس شركاتهم إلى متابعة معاملاتهم لدى الجهات المختصة في البحرين."],
+      contact: ["تواصل معنا | قصة لإدارة الأعمال", "تواصل مع فريق قصة عبر واتساب للاستفسار عن معاملتك، أو اطّلع على عنوان المكتب وساعات العمل في البحرين."],
+      privacy: ["سياسة الخصوصية | قصة لإدارة الأعمال", "كيف يتعامل موقع قصة لإدارة الأعمال مع بياناتك: نموذج التواصل والواتساب، والكوكيز التحليلية بعد موافقتك، وحقوقك وطرق التواصل معنا."],
     },
     nav: { home: "الرئيسية", services: "خدماتنا", about: "من نحن", process: "طريقة العمل", faq: "الأسئلة الشائعة", contact: "تواصل معنا" },
     menu: "القائمة الرئيسية",
@@ -108,7 +108,7 @@ export const t = {
       ],
     },
     band: { title: "كيف نساعدك في معاملات شركتك؟", sub: "سواء كنت تؤسس شركة جديدة أو تتابع معاملة لشركتك القائمة، أخبرنا بما تحتاجه، وسيوضّح لك فريقنا الخطوة التالية." },
-    servicesPage: { kicker: "خدماتنا", title: "خدمات قصة للتخليص", sub: "اختر الخدمة الأقرب إلى احتياجك. وإذا لم تجد معاملتك في القائمة، أرسل لنا وصفًا مختصرًا لنوضّح لك كيف يمكننا مساعدتك.", ask: "اسأل عن هذه الخدمة" },
+    servicesPage: { kicker: "خدماتنا", title: "خدمات قصة لإدارة الأعمال", sub: "اختر الخدمة الأقرب إلى احتياجك. وإذا لم تجد معاملتك في القائمة، أرسل لنا وصفًا مختصرًا لنوضّح لك كيف يمكننا مساعدتك.", ask: "اسأل عن هذه الخدمة" },
     startup: {
       kicker: "تأسيس الشركات",
       title: "هل تنوي تأسيس مشروع في البحرين؟",
@@ -127,7 +127,7 @@ export const t = {
       kicker: "كلمة المؤسس",
       title: "أكثر من <span class=\"num\">800</span> مشروع استفاد من خدماتنا",
       text: [
-        "في عالم الأعمال، يبقى الوقت هو القيمة الأثمن التي ينبغي أن تركّز عليها كل شركة. ولهذا تُوكل الشركات متابعة معاملاتها إلى مكاتب التخليص، بحثاً عن شريك يمنحها الثقة والمصداقية.",
+        "في عالم الأعمال، يبقى الوقت هو القيمة الأثمن التي ينبغي أن تركّز عليها كل شركة. ولهذا تُوكل الشركات متابعة معاملاتها إلى مكاتب متخصصة، بحثاً عن شريك يمنحها الثقة والمصداقية.",
         "غير أن للثقة والمصداقية ثمناً، ولهما تحدٍّ. ونحن في «قصة» قبلنا هذا التحدي، فبنينا على مدى السنوات الماضية نظام عمل يمنح عملاءنا الثقة والمصداقية والاحترافية في كل معاملة، وخدمنا أكثر من 800 مشروع في مملكة البحرين.",
         "كل شركة لها قصة، ويشرفنا أن نكون جزءاً منها.",
       ],
@@ -136,12 +136,12 @@ export const t = {
       role: "المؤسس والرئيس التنفيذي",
       more: "اقرأ كلمة المؤسس",
       contact: "تواصل مع الرئيس التنفيذي",
-      email: ["husain", "qissaclearance.com"],
+      email: ["halaraibi", "qissabusiness.com"],
     },
     about: {
       kicker: "من نحن",
       title: "معك من تأسيس شركتك إلى متابعة معاملاتها",
-      lead: "«قصة للتخليص» شركة بحرينية متخصصة في تأسيس الشركات ومتابعة معاملاتها الحكومية. نرافق أصحاب الأعمال عند إطلاق مشاريعهم، ثم نساعدهم في تجديد السجلات والتراخيص ومتابعة شؤون العمالة. وعندما يُعاد طلب للتعديل أو تظهر مخالفة على السجل، نشرح المطلوب ونتابع الإجراءات مع الجهة المختصة.",
+      lead: "«قصة لإدارة الأعمال» شركة بحرينية متخصصة في تأسيس الشركات ومتابعة معاملاتها الحكومية. نرافق أصحاب الأعمال عند إطلاق مشاريعهم، ثم نساعدهم في تجديد السجلات والتراخيص ومتابعة شؤون العمالة. وعندما يُعاد طلب للتعديل أو تظهر مخالفة على السجل، نشرح المطلوب ونتابع الإجراءات مع الجهة المختصة.",
       blocks: [
         ["رسالتنا", "أن نيسّر على أصحاب الأعمال تأسيس شركاتهم وإدارة معاملاتها الحكومية، وأن يعرف كل عميل ما يتطلبه طلبه، وأين وصل، وما الخطوة التالية."],
         ["رؤيتنا", "أن تكون «قصة» الخيار الأول لأصحاب الشركات والمؤسسات في البحرين عندما يحتاجون إلى شريك يعتمدون عليه في متابعة معاملاتهم الحكومية."],
@@ -166,12 +166,12 @@ export const t = {
         otherMsg: "صف لنا ما تحتاج إليه بجملة", otherWa: "أحتاج مساعدة في تحديد الخدمة المناسبة", hint: "يكفينا في البداية وصف مختصر للمعاملة. سيخبرك الفريق بالمستندات المطلوبة.",
         msgRequired: "اكتب وصفًا مختصرًا حتى نقدر نساعدك.", phoneInvalid: "اكتب رقم هاتف صحيح، مثل ‎+973 3XXX XXXX‎، أو اترك الخانة فاضية.", nameRequired: "اكتب اسمك.",
         send: "متابعة إلى واتساب",
-        msgIntro: "السلام عليكم، عندي استفسار بخصوص خدمات قصة للتخليص.",
+        msgIntro: "السلام عليكم، عندي استفسار بخصوص خدمات قصة لإدارة الأعمال.",
       },
       cards: { whatsapp: "واتساب", phone: "اتصال", email: "البريد الإلكتروني", hours: "ساعات العمل بتوقيت البحرين", hoursVal: "الأحد–الخميس: 9:00 ص–3:30 م", address: "مكتب 51، مبنى 2791، طريق 5764، بو قوة، مملكة البحرين", directions: "الاتجاهات إلى المكتب", mapTitle: "زورونا في مكتبنا", instagram: "إنستغرام", map: "موقعنا" },
     },
     footer: {
-      about: "تأسيس الشركات ومتابعة معاملاتها الحكومية في البحرين.",
+      about: "الأقرب لك. تأسيس الشركات ومتابعة معاملاتها الحكومية في البحرين.",
       links: "روابط",
       servicesT: "خدمات مختارة",
       allServices: "عرض الخدمات التسع",
@@ -187,7 +187,7 @@ export const t = {
       // when: "on" يطلع بس إذا التحليلات مفعّلة، و"off" بس إذا مو مفعّلة
       sections: [
         { id: "who", h: "من نحن", body: [
-          "«قصة للتخليص» مؤسسة بحرينية تساعد الشركات في تأسيسها ومتابعة معاملاتها الحكومية، ومقرها: مكتب 51، مبنى 2791، طريق 5764، بو قوة، مملكة البحرين. ونحن المسؤولون عن هذا الموقع (qissaclearance.com) وعن البيانات المذكورة في هذه السياسة.",
+          "«قصة لإدارة الأعمال» مؤسسة بحرينية تساعد الشركات في تأسيسها ومتابعة معاملاتها الحكومية، ومقرها: مكتب 51، مبنى 2791، طريق 5764، بو قوة، مملكة البحرين. ونحن المسؤولون عن هذا الموقع (qissabusiness.com) وعن البيانات المذكورة في هذه السياسة.",
         ] },
         { id: "site", h: "موقع للتعريف بخدماتنا", body: [
           "موقعنا صفحات ثابتة تعرّف بخدماتنا. لا يتضمن تسجيل دخول أو حسابات أو مدفوعات، ولا توجد فيه قاعدة بيانات تحفظ ما تكتبه.",
@@ -249,7 +249,7 @@ export const t = {
       label: "الموافقة على الكوكيز",
     },
     notFound: ["لم نجد هذه الصفحة", "ربما تغيّر الرابط. عد إلى الصفحة الرئيسية أو تواصل معنا عبر الواتساب.", "الرئيسية"],
-    waDefault: "السلام عليكم، عندي استفسار بخصوص خدمات قصة للتخليص.",
+    waDefault: "السلام عليكم، عندي استفسار بخصوص خدمات قصة لإدارة الأعمال.",
     services: services.ar,
   },
 
@@ -259,13 +259,13 @@ export const t = {
     other: "ar",
     otherLabel: "العربية",
     otherShort: "ع",
-    brand: "Qissa Clearance",
+    brand: "Qissa Business Services",
     meta: {
-      home: ["Qissa Clearance | Company Formation & Business Support in Bahrain", "Set up your business in Bahrain with Qissa and get help managing commercial registration, licences, work permits and government applications."],
-      services: ["Business Services in Bahrain | Qissa Clearance", "Explore company setup, CR renewals, work permits, Tamkeen applications, social insurance and VAT registration support."],
-      about: ["About Qissa Clearance | Bahrain", "Meet Qissa Clearance and learn how we help business owners in Bahrain, from setting up a company to managing applications and renewals."],
-      contact: ["Contact Qissa Clearance | Bahrain", "Contact Qissa on WhatsApp about your business request, or find our office address, directions and opening hours in Bahrain."],
-      privacy: ["Privacy Policy | Qissa Clearance", "How the Qissa Clearance website handles your data: the contact form and WhatsApp, analytics cookies only with your consent, and your rights."],
+      home: ["Qissa Business Services | Company Formation & Business Services in Bahrain", "Set up your business in Bahrain with Qissa and get help managing commercial registration, licences, work permits and government applications."],
+      services: ["Business Services in Bahrain | Qissa Business Services", "Explore company setup, CR renewals, work permits, Tamkeen applications, social insurance and VAT registration support."],
+      about: ["About Qissa Business Services | Bahrain", "Meet Qissa Business Services and learn how we help business owners in Bahrain, from setting up a company to managing applications and renewals."],
+      contact: ["Contact Qissa Business Services | Bahrain", "Contact Qissa on WhatsApp about your business request, or find our office address, directions and opening hours in Bahrain."],
+      privacy: ["Privacy Policy | Qissa Business Services", "How the Qissa Business Services website handles your data: the contact form and WhatsApp, analytics cookies only with your consent, and your rights."],
     },
     nav: { home: "Home", services: "Services", about: "About", process: "How it works", faq: "FAQ", contact: "Contact" },
     menu: "Main menu",
@@ -339,7 +339,7 @@ export const t = {
       ],
     },
     band: { title: "What does your business need help with?", sub: "Whether you're setting up a new company or following up a request for an existing one, tell us what you need and our team will explain your next step." },
-    servicesPage: { kicker: "Services", title: "Qissa Clearance services", sub: "Choose the service that best matches what you need. If you can’t find your request below, send us a short description and we’ll let you know how we can help.", ask: "Ask about this service" },
+    servicesPage: { kicker: "Services", title: "Qissa Business Services services", sub: "Choose the service that best matches what you need. If you can’t find your request below, send us a short description and we’ll let you know how we can help.", ask: "Ask about this service" },
     startup: {
       kicker: "Company formation",
       title: "Starting a business in Bahrain?",
@@ -358,7 +358,7 @@ export const t = {
       kicker: "A word from our founder",
       title: "We’ve supported more than <span class=\"num\">800</span> projects",
       text: [
-        "In business, time is the most valuable asset, and the one every company should protect. That is why companies entrust their government transactions to clearance offices: they are looking for a partner they can trust.",
+        "In business, time is the most valuable asset, and the one every company should protect. That is why companies entrust their government transactions to specialist firms: they are looking for a partner they can trust.",
         "Earning that trust takes work. At Qissa, we’ve taken that responsibility seriously. Over the years, we’ve built a team our clients can count on to handle their applications carefully and keep them informed. We’ve now supported more than 800 projects across Bahrain.",
         "Every business has a story. It is a privilege to be part of yours.",
       ],
@@ -367,12 +367,12 @@ export const t = {
       role: "Founder & CEO",
       more: "Read the founder's word",
       contact: "Contact our CEO",
-      email: ["husain", "qissaclearance.com"],
+      email: ["halaraibi", "qissabusiness.com"],
     },
     about: {
       kicker: "About us",
       title: "Helping you set up and run your business in Bahrain",
-      lead: "Qissa Clearance is a Bahraini company that helps businesses get established and manage government applications. We support owners through registration, licensing and employment paperwork. If an application is returned or a commercial registration (CR) violation arises, we explain what needs to be done and follow up with the relevant authority.",
+      lead: "Qissa Business Services is a Bahraini company that helps businesses get established and manage government applications. We support owners through registration, licensing and employment paperwork. If an application is returned or a commercial registration (CR) violation arises, we explain what needs to be done and follow up with the relevant authority.",
       blocks: [
         ["Our mission", "To make it easier for business owners to set up in Bahrain and manage their government applications, so they know what to provide, where their application stands and what happens next."],
         ["Our vision", "To be the first choice for businesses in Bahrain seeking dependable support with government procedures."],
@@ -397,7 +397,7 @@ export const t = {
         otherMsg: "Describe what you need in a sentence", otherWa: "I’d like help choosing the right service.", hint: "A short description is enough to get started. Our team will tell you which documents are needed.",
         msgRequired: "Please write a short description so we can help.", phoneInvalid: "Please enter a valid phone number, e.g. +973 3XXX XXXX, or leave it empty.", nameRequired: "Please enter your name.",
         send: "Continue to WhatsApp",
-        msgIntro: "Hello, I have a question about Qissa Clearance services.",
+        msgIntro: "Hello, I have a question about Qissa Business Services services.",
       },
       cards: { whatsapp: "WhatsApp", phone: "Call", email: "Email", hours: "Office hours (Bahrain time)", hoursVal: "Sunday–Thursday, 9:00 am–3:30 pm", address: "Office 51, Building 2791, Road 5764, Bu Quwah, Kingdom of Bahrain", directions: "Get directions to our office", mapTitle: "Visit our office", instagram: "Instagram", map: "Find us" },
     },
@@ -417,7 +417,7 @@ export const t = {
       updated: "Last updated: 4 December 2026",
       sections: [
         { id: "who", h: "Who we are", body: [
-          "Qissa Clearance (قصة للتخليص) is a Bahraini establishment that helps businesses set up and manage their government applications. Our office is at Office 51, Building 2791, Road 5764, Bu Quwah, Kingdom of Bahrain. We are responsible for this website (qissaclearance.com) and for the information described in this policy.",
+          "Qissa Business Services (قصة لإدارة الأعمال) is a Bahraini establishment that helps businesses set up and manage their government applications. Our office is at Office 51, Building 2791, Road 5764, Bu Quwah, Kingdom of Bahrain. We are responsible for this website (qissabusiness.com) and for the information described in this policy.",
         ] },
         { id: "site", h: "A website about our services", body: [
           "Our website is a set of static pages that describe our services. It has no log-in, accounts or payments, and no database that stores what you type.",
@@ -479,7 +479,7 @@ export const t = {
       label: "Cookie consent",
     },
     notFound: ["Page not found", "The link may have changed. Head back home or message us on WhatsApp.", "Home"],
-    waDefault: "Hello, I have a question about Qissa Clearance services.",
+    waDefault: "Hello, I have a question about Qissa Business Services services.",
     services: services.en,
   },
 };

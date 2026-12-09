@@ -7,7 +7,7 @@ import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "39"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "40"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -52,7 +52,7 @@ const head = (L, page, path) => {
   const arUrl = `${site.domain}${path.ar}`, enUrl = `${site.domain}${path.en}`;
   const self = L.lang === "ar" ? arUrl : enUrl;
   const ld = page === "home" ? `<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org", "@type": "ProfessionalService", name: "Qissa Clearance", alternateName: "قصة للتخليص",
+    "@context": "https://schema.org", "@type": "ProfessionalService", name: "Qissa Business Services", alternateName: ["قصة لإدارة الأعمال", "Qissa Clearance", "قصة للتخليص"],
     url: site.domain, logo: `${site.domain}/assets/img/qissa-logo.png`, image: `${site.domain}/assets/img/og-${L.lang}.png`,
     description: desc, areaServed: { "@type": "Country", name: "Bahrain" }, email: site.email,
     telephone: `+${site.whatsapp}`, knowsLanguage: ["ar", "en"], sameAs: [site.instagram, "https://www.linkedin.com/company/qissa-clearancebh/", "https://maps.google.com/?cid=16254044247856478557", "https://www.bayt.com/en/company/qissa-clearance-2335036/"].filter(Boolean), foundingDate: "2018-02-01", founder: { "@type": "Person", name: "Husain Alaraibi", alternateName: "حسين العريبي", jobTitle: "Founder & CEO" }, hasMap: site.mapUrl, address: { "@type": "PostalAddress", streetAddress: "Office 51, Building 2791, Road 5764", addressLocality: "Bu Quwah", addressCountry: "BH" }, geo: site.geo ? { "@type": "GeoCoordinates", latitude: site.geo[0], longitude: site.geo[1] } : undefined, openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "15:30" }],
@@ -96,7 +96,7 @@ const header = (L, page, path) => {
   <div class="hdr__in wrap">
     <a class="logo" href="${href(L, "home")}" aria-label="${esc(L.brand)}">
       <img class="logo__q" src="/assets/img/qaf.png" alt="" width="22" height="48">
-      <img class="logo__w" src="/assets/img/wordmark.png" alt="${esc(L.brand)}" width="148" height="46">
+      <img class="logo__w" src="/assets/img/wordmark.png?v=2" alt="${esc(L.brand)}" width="204" height="46">
     </a>
     <nav class="nav" id="site-nav" data-nav aria-label="${L.lang === "ar" ? "القائمة" : "Main"}">
       ${links.map(([k, v]) => `<a href="${href(L, k)}"${k === page ? ' aria-current="page"' : ""}>${v}</a>`).join("")}
@@ -126,7 +126,7 @@ const band = (L) => `<section class="band" data-reveal>
 const footer = (L) => `<footer class="ftr">
   <div class="wrap ftr__grid">
     <div class="ftr__brand">
-      <img class="ftr__logo" src="/assets/img/qissa-logo.png" alt="${esc(L.brand)}" width="120" height="144" loading="lazy">
+      <img class="ftr__logo" src="/assets/img/qissa-logo.png" alt="${esc(L.brand)}" width="120" height="150" loading="lazy">
       <p>${L.footer.about}</p>
     </div>
     <div>
