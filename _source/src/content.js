@@ -168,7 +168,7 @@ export const t = {
         send: "متابعة إلى واتساب",
         msgIntro: "السلام عليكم، عندي استفسار بخصوص خدماتكم في قصة.",
       },
-      cards: { whatsapp: "واتساب", phone: "اتصال", email: "البريد الإلكتروني", hours: "ساعات العمل بتوقيت البحرين", hoursVal: "الأحد–الخميس: 9:00 ص–3:30 م", address: "مكتب 51، مبنى 2791، طريق 5764، بو قوة، مملكة البحرين", directions: "الاتجاهات إلى المكتب", mapTitle: "زورونا في مكتبنا", instagram: "إنستغرام", map: "موقعنا" },
+      cards: { whatsapp: "واتساب", phone: "اتصال", email: "البريد الإلكتروني", hours: "ساعات العمل بتوقيت البحرين", hoursVal: "الأحد–الخميس: 9:00 ص–3:30 م", address: "مكتب 51، مبنى 2791، طريق 5764، مجمع 457، بو قوة، مملكة البحرين", directions: "الاتجاهات إلى المكتب", mapTitle: "زورونا في مكتبنا", instagram: "إنستغرام", map: "موقعنا" },
     },
     footer: {
       about: "الأقرب لك. تأسيس الشركات ومتابعة معاملاتها الحكومية في البحرين.",
@@ -187,7 +187,7 @@ export const t = {
       // when: "on" يطلع بس إذا التحليلات مفعّلة، و"off" بس إذا مو مفعّلة
       sections: [
         { id: "who", h: "من نحن", body: [
-          "«قصة لخدمات الأعمال» مؤسسة بحرينية تساعد الشركات في تأسيسها ومتابعة معاملاتها الحكومية، ومقرها: مكتب 51، مبنى 2791، طريق 5764، بو قوة، مملكة البحرين. ونحن المسؤولون عن هذا الموقع (qissabusiness.com) وعن البيانات المذكورة في هذه السياسة.",
+          "«قصة لخدمات الأعمال» مؤسسة بحرينية تساعد الشركات في تأسيسها ومتابعة معاملاتها الحكومية، ومقرها: مكتب 51، مبنى 2791، طريق 5764، مجمع 457، بو قوة، مملكة البحرين. ونحن المسؤولون عن هذا الموقع (qissabusiness.com) وعن البيانات المذكورة في هذه السياسة.",
         ] },
         { id: "site", h: "موقع للتعريف بخدماتنا", body: [
           "موقعنا صفحات ثابتة تعرّف بخدماتنا. لا يتضمن تسجيل دخول أو حسابات أو مدفوعات، ولا توجد فيه قاعدة بيانات تحفظ ما تكتبه.",
@@ -399,7 +399,7 @@ export const t = {
         send: "Continue to WhatsApp",
         msgIntro: "Hello, I have a question about Qissa Business Services services.",
       },
-      cards: { whatsapp: "WhatsApp", phone: "Call", email: "Email", hours: "Office hours (Bahrain time)", hoursVal: "Sunday–Thursday, 9:00 am–3:30 pm", address: "Office 51, Building 2791, Road 5764, Bu Quwah, Kingdom of Bahrain", directions: "Get directions to our office", mapTitle: "Visit our office", instagram: "Instagram", map: "Find us" },
+      cards: { whatsapp: "WhatsApp", phone: "Call", email: "Email", hours: "Office hours (Bahrain time)", hoursVal: "Sunday–Thursday, 9:00 am–3:30 pm", address: "Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain", directions: "Get directions to our office", mapTitle: "Visit our office", instagram: "Instagram", map: "Find us" },
     },
     footer: {
       about: "Company formation and government services support for businesses in Bahrain.",
@@ -417,7 +417,7 @@ export const t = {
       updated: "Last updated: 4 December 2026",
       sections: [
         { id: "who", h: "Who we are", body: [
-          "Qissa Business Services (قصة لخدمات الأعمال) is a Bahraini establishment that helps businesses set up and manage their government applications. Our office is at Office 51, Building 2791, Road 5764, Bu Quwah, Kingdom of Bahrain. We are responsible for this website (qissabusiness.com) and for the information described in this policy.",
+          "Qissa Business Services (قصة لخدمات الأعمال) is a Bahraini establishment that helps businesses set up and manage their government applications. Our office is at Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain. We are responsible for this website (qissabusiness.com) and for the information described in this policy.",
         ] },
         { id: "site", h: "A website about our services", body: [
           "Our website is a set of static pages that describe our services. It has no log-in, accounts or payments, and no database that stores what you type.",
