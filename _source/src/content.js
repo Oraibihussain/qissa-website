@@ -124,7 +124,7 @@ export const t = {
       wa: "السلام عليكم، أبي أحجز استشارة مجانية لتأسيس مشروع في البحرين.",
     },
     founder: {
-      kicker: "كلمة المؤسس",
+      kicker: "كلمة الرئيس التنفيذي",
       title: "أكثر من <span class=\"num\">800</span> مشروع استفاد من خدماتنا",
       text: [
         "في عالم الأعمال، يبقى الوقت هو القيمة الأثمن التي ينبغي أن تركّز عليها كل شركة. ولهذا تُوكل الشركات متابعة معاملاتها إلى مكاتب متخصصة، بحثاً عن شريك يمنحها الثقة والمصداقية.",
@@ -133,8 +133,8 @@ export const t = {
       ],
       teaser: "كل شركة لها قصة، ويشرفنا أن نكون جزءاً منها.",
       name: "حسين العريبي",
-      role: "المؤسس والرئيس التنفيذي",
-      more: "اقرأ كلمة المؤسس",
+      role: "الرئيس التنفيذي",
+      more: "اقرأ كلمة الرئيس التنفيذي",
       contact: "تواصل مع الرئيس التنفيذي",
       email: ["halaraibi", "qissabusiness.com"],
     },
@@ -355,7 +355,7 @@ export const t = {
       wa: "Hello, I'd like to book a free consultation to start a business in Bahrain.",
     },
     founder: {
-      kicker: "A word from our founder",
+      kicker: "A word from our CEO",
       title: "We’ve supported more than <span class=\"num\">800</span> projects",
       text: [
         "In business, time is the most valuable asset, and the one every company should protect. That is why companies entrust their government transactions to specialist firms: they are looking for a partner they can trust.",
@@ -364,8 +364,8 @@ export const t = {
       ],
       teaser: "Every business has a story. It is a privilege to be part of yours.",
       name: "Husain Alaraibi",
-      role: "Founder & CEO",
-      more: "Read the founder's word",
+      role: "CEO",
+      more: "Read the CEO's word",
       contact: "Contact our CEO",
       email: ["halaraibi", "qissabusiness.com"],
     },
