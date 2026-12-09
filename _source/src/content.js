@@ -1,0 +1,485 @@
+// كل نصوص الموقع هنا، بالعربي والإنجليزي.
+// عدّل الرقم والإيميل والعنوان من قسم site تحت، وبعدها شغّل: node src/build.js
+
+export const site = {
+  domain: "https://qissaclearance.com",
+  whatsapp: "97338177593",            // ← رقم الواتساب بدون + وبدون مسافات
+  phoneDisplay: "38177593",           // ← الرقم مثل ما يطلع للزوار: متصل بدون مسافات ولا (973+)
+  email: "info@qissaclearance.com",   // ← الإيميل الرسمي (تأكد منه)
+  instagram: "https://www.instagram.com/qissaclearance/", // ← رابط إنستقرام، إذا فاضي ما يطلع
+  // موقع المكتب في قوقل ماب (بو قوة)
+  mapUrl: "https://www.google.com/maps/dir/?api=1&destination=26.1884538,50.506003&destination_place_id=ChIJiXg_AACxST4RXXn3NCD3keE",
+  mapEmbed: "https://www.google.com/maps?q=26.1884538,50.506003&z=16&hl=ar&output=embed",
+  geo: [26.1884538, 50.506003],
+  mapPlace: "https://www.google.com/maps/search/?api=1&query=Qissa%20Clearance&query_place_id=ChIJiXg_AACxST4RXXn3NCD3keE",
+  year: 2026,
+  // معرّف Google Analytics 4 (شكله G-XXXXXXXXXX). إذا فاضي: لا شريط موافقة ولا كود تتبع، والموقع ما يحمّل أي شي من جوجل للتحليلات.
+  // للمعاينة المحلية بدون معرّف: TRACK_PREVIEW=1 node src/build.js (الأحداث تطلع في الكونسول بس، وما ينرسل شي لجوجل)
+  ga4Id: "",
+};
+
+import { services } from "./services.js";
+
+
+export const t = {
+  ar: {
+    lang: "ar",
+    dir: "rtl",
+    other: "en",
+    otherLabel: "English",
+    otherShort: "EN",
+    brand: "قصة للتخليص",
+    meta: {
+      home: ["قصة للتخليص | تأسيس الشركات وتخليص المعاملات في البحرين", "نساعد أصحاب الأعمال على تأسيس شركاتهم في البحرين ومتابعة السجلات والتراخيص وتصاريح العمل والطلبات الحكومية."],
+      services: ["خدمات الشركات في البحرين | قصة للتخليص", "تصفّح خدمات التأسيس وتجديد السجل وتصاريح العمل وبرامج تمكين والتأمينات والتسجيل في ضريبة القيمة المضافة."],
+      about: ["من نحن | قصة للتخليص في البحرين", "تعرّف على قصة للتخليص وكيف نرافق أصحاب الأعمال من تأسيس شركاتهم إلى متابعة معاملاتهم لدى الجهات المختصة في البحرين."],
+      contact: ["تواصل معنا | قصة للتخليص", "تواصل مع فريق قصة عبر واتساب للاستفسار عن معاملتك، أو اطّلع على عنوان المكتب وساعات العمل في البحرين."],
+      privacy: ["سياسة الخصوصية | قصة للتخليص", "كيف يتعامل موقع قصة للتخليص مع بياناتك: نموذج التواصل والواتساب، والكوكيز التحليلية بعد موافقتك، وحقوقك وطرق التواصل معنا."],
+    },
+    nav: { home: "الرئيسية", services: "خدماتنا", about: "من نحن", process: "طريقة العمل", faq: "الأسئلة الشائعة", contact: "تواصل معنا" },
+    menu: "القائمة الرئيسية",
+    cta: { whatsapp: "كلّمنا واتساب", services: "تصفّح خدماتنا", start: "تحدّث معنا عن معاملتك", more: "التفاصيل" },
+    hero: {
+      eyebrow: "المساند الأبرز للشركات والمؤسسات في مملكة البحرين",
+      title: ["معاملات شركتك <span class=\"hl\">علينا.</span>", "من التأسيس إلى التوسّع."],
+      sub: "نساعدك على تأسيس شركتك في البحرين، ونتابع سجلك التجاري وتراخيصك وطلبات تصاريح العمل. وإذا أُعيد طلبك للتعديل، نشرح لك السبب ونساعدك على استكماله.",
+      scroll: "اكتشف",
+      chipsLabel: "أمثلة على معاملات نتابعها",
+    },
+    entities: [
+      ["doc", "وزارة الصناعة والتجارة", "تجديد سجل تجاري · مكتملة"],
+      ["people", "هيئة تنظيم سوق العمل", "تصريح عمل · قيد المراجعة"],
+      ["build", "وزارة العمل", "ملف منشأة · مكتملة"],
+      ["growth", "صندوق العمل «تمكين»", "طلب دعم الأجور · تم التقديم"],
+      ["shield", "الهيئة العامة للتأمين الاجتماعي", "تسجيل موظف جديد · مكتملة"],
+      ["shop", "وزارة شؤون البلديات والزراعة", "ترخيص لوحة إعلانية · قيد المراجعة"],
+      ["health", "وزارة الصحة", "موافقة صحية · قيد المراجعة"],
+    ],
+    marquee: ["تأسيس الشركات", "تجديد السجلات", "تصاريح العمل", "برامج تمكين", "التأمينات الاجتماعية", "التراخيص البلدية", "ضريبة القيمة المضافة", "فتح الفروع"],
+    servicesSec: {
+      kicker: "خدماتنا",
+      title: "كيف نساعد شركتك؟",
+      sub: "اختر ما يناسب وضعك، أو تصفّح الخدمات التسع بالأسفل.",
+      paths: [["أريد تأسيس مشروع", "services#formation"], ["لديّ شركة قائمة", "services#moic"]],
+    },
+    process: {
+      kicker: "طريقة العمل",
+      title: "أربع خطوات، وأنت على اطلاع دائم",
+      steps: [
+        ["أخبرنا بما تحتاجه", "أرسل نوع المعاملة أو نص الملاحظة التي وصلتك."],
+        ["نوضّح المتطلبات", "نحدّد المستندات المطلوبة وأتعابنا والمدة المتوقعة بحسب حالتك."],
+        ["نقدّم ونتابع", "بعد استلام المستندات، نتابع الطلب لدى الجهة المختصة ونخبرك إذا تطلّب إجراءً منك."],
+        ["نبلغك بالنتيجة", "نشاركك نتيجة الطلب وأي مستند صادر أو خطوة تالية."],
+      ],
+    },
+    scenarios: {
+      kicker: "مواقف نحلّها كل يوم",
+      title: "أسئلة يطرحها علينا أصحاب الأعمال",
+      linkLabel: "خدمة السجلات التجارية",
+      items: [
+        ["«الموقع عجبني والإيجار مناسب، بس أقدر أمارس نشاطي فيه؟»", "قبل توقيع العقد، نراجع معك اشتراطات ترخيص نشاطك في هذا الموقع.", "", "السلام عليكم، لقيت موقع لمحلي وأبي أتأكد إن نشاطي مسموح فيه قبل ما أوقّع العقد."],
+        ["«رجع لي الطلب ومكتوب فيه: يرجى التعديل. شنو المطلوب مني؟»", "نراجع الملاحظة معك ونوضّح المطلوب لإعادة التقديم.", "", "السلام عليكم، رجع لي طلب بملاحظة وأحتاج مساعدتكم أعرف شنو المطلوب."],
+        ["«طلعت لي مخالفة على السجل، شلون أصحّحها؟»", "نوضّح لك سبب المخالفة والإجراء المطلوب، ونتابع تصحيحها مع الجهة المختصة.", "moic", "السلام عليكم، ظهرت مخالفة على سجلي التجاري وأحتاج مساعدتكم في معرفة المطلوب."],
+        ["«اسم الكوفي جاهز، بس شلون أطلّع السجل؟»", "نحدّد معك النشاط المناسب لفكرتك، ونتابع إجراءات التأسيس من البداية.", "", "السلام عليكم، أبي أفتح كوفي وأحتاج مساعدتكم في استخراج السجل التجاري."],
+        ["«أبي أوظّف بحريني أو أزيد راتب موظفي، شنو البرنامج المناسب؟»", "نراجع خطتك للتوظيف أو زيادة الأجر، ونوضّح ما إذا كان أحد برامج «تمكين» يناسبها وما يتطلبه التقديم.", "", "السلام عليكم، عندي استفسار عن برنامج تمكين المناسب لمؤسستي."],
+        ["«شركتنا برا البحرين ونبي نفتح فرع هني»", "نراجع معك متطلبات تسجيل فرع لشركتك في البحرين، ونوضّح المستندات المطلوبة من الشركة الأم.", "", "السلام عليكم، شركتنا خارج البحرين ونبي نسجّل فرع في البحرين."],
+        ["«تصريح موظفي قرّب يخلص»", "نراجع تاريخ انتهاء التصريح وحالة الطلب، ونوضّح لك ما يلزم للتجديد.", "", "السلام عليكم، أحتاج مساعدتكم في تجديد تصريح عمل موظف."],
+      ],
+    },
+    why: {
+      kicker: "وعدنا لك",
+      title: "قصة، أهل للثقة",
+      items: [
+        ["وضوح قبل البدء", "نوضّح لك المستندات المطلوبة وأتعاب خدمتنا قبل أن نبدأ."],
+        ["تنبيه عند طلب مستند إضافي", "نبلغك إذا طلبت الجهة مستندًا أو إجراءً منك."],
+        ["مراجعة قبل التقديم", "نراجع المستندات قبل تقديمها، ونتابع أي ملاحظة ترد على الطلب."],
+        ["سرية بياناتك", "نتعامل مع مستندات شركتك وبياناتها بسرية."],
+      ],
+    },
+    faq: {
+      kicker: "أسئلة",
+      title: "الأسئلة الشائعة",
+      items: [
+        ["كيف أبدأ معاملتي؟", "أرسل لنا نوع المعاملة على واتساب. إذا كان لديك سجل تجاري، يمكنك إضافة رقمه لنحدّد الخطوة المناسبة."],
+        ["كم تستغرق المعاملة؟", "تختلف المدة بحسب نوع المعاملة والجهة. نعطيك مدة متوقعة بعد مراجعة وضعك، ونبلغك بأي مستجد."],
+        ["كم تبلغ الرسوم؟", "تختلف الرسوم الحكومية بحسب المعاملة. نبيّن لك الرسوم المعروفة عند مراجعة الطلب، ونوضّح أتعاب خدمتنا قبل البدء."],
+        ["هل يلزم حضوري إلى المكتب؟", "يمكنك بدء طلبك عن بُعد. وبعد مراجعته نخبرك إن كانت أي خطوة تتطلب حضورك."],
+        ["هل أستطيع التواصل قبل إصدار السجل؟", "نعم. أخبرنا بالنشاط الذي تنوي مزاولته في البحرين لنوضّح لك خطوات التأسيس."],
+      ],
+    },
+    band: { title: "كيف نساعدك في معاملات شركتك؟", sub: "سواء كنت تؤسس شركة جديدة أو تتابع معاملة لشركتك القائمة، أخبرنا بما تحتاجه، وسيوضّح لك فريقنا الخطوة التالية." },
+    servicesPage: { kicker: "خدماتنا", title: "خدمات قصة للتخليص", sub: "اختر الخدمة الأقرب إلى احتياجك. وإذا لم تجد معاملتك في القائمة، أرسل لنا وصفًا مختصرًا لنوضّح لك كيف يمكننا مساعدتك.", ask: "اسأل عن هذه الخدمة" },
+    startup: {
+      kicker: "تأسيس الشركات",
+      title: "هل تنوي تأسيس مشروع في البحرين؟",
+      lead: "نحن خيارك الأفضل لتأسيس شركتك في مملكة البحرين. نساعدك على اختيار النشاط والشكل القانوني، ونوضّح مستندات التسجيل والتراخيص التي يحتاجها مشروعك، ونتابعها معك حتى تبدأ عملك.",
+      points: [
+        "نختار معك النشاط والشكل القانوني المناسب",
+        "نتابع طلب السجل التجاري، ونساعدك في إجراءات الحساب البنكي التجاري",
+        "نتولى التراخيص وتصاريح العمالة",
+        "ونتابع معك التجديدات والتعديلات بعد التأسيس",
+      ],
+      cta: "احجز استشارتك المجانية",
+      note: "استشارة مجانية عبر الواتساب، دون أي التزام",
+      wa: "السلام عليكم، أبي أحجز استشارة مجانية لتأسيس مشروع في البحرين.",
+    },
+    founder: {
+      kicker: "كلمة المؤسس",
+      title: "أكثر من <span class=\"num\">800</span> مشروع استفاد من خدماتنا",
+      text: [
+        "في عالم الأعمال، يبقى الوقت هو القيمة الأثمن التي ينبغي أن تركّز عليها كل شركة. ولهذا تُوكل الشركات متابعة معاملاتها إلى مكاتب التخليص، بحثاً عن شريك يمنحها الثقة والمصداقية.",
+        "غير أن للثقة والمصداقية ثمناً، ولهما تحدٍّ. ونحن في «قصة» قبلنا هذا التحدي، فبنينا على مدى السنوات الماضية نظام عمل يمنح عملاءنا الثقة والمصداقية والاحترافية في كل معاملة، وخدمنا أكثر من 800 مشروع في مملكة البحرين.",
+        "كل شركة لها قصة، ويشرفنا أن نكون جزءاً منها.",
+      ],
+      teaser: "كل شركة لها قصة، ويشرفنا أن نكون جزءاً منها.",
+      name: "حسين العريبي",
+      role: "المؤسس والرئيس التنفيذي",
+      more: "اقرأ كلمة المؤسس",
+      contact: "تواصل مع الرئيس التنفيذي",
+      email: ["husain", "qissaclearance.com"],
+    },
+    about: {
+      kicker: "من نحن",
+      title: "معك من تأسيس شركتك إلى متابعة معاملاتها",
+      lead: "«قصة للتخليص» شركة بحرينية متخصصة في تأسيس الشركات ومتابعة معاملاتها الحكومية. نرافق أصحاب الأعمال عند إطلاق مشاريعهم، ثم نساعدهم في تجديد السجلات والتراخيص ومتابعة شؤون العمالة. وعندما يُعاد طلب للتعديل أو تظهر مخالفة على السجل، نشرح المطلوب ونتابع الإجراءات مع الجهة المختصة.",
+      blocks: [
+        ["رسالتنا", "أن نيسّر على أصحاب الأعمال تأسيس شركاتهم وإدارة معاملاتها الحكومية، وأن يعرف كل عميل ما يتطلبه طلبه، وأين وصل، وما الخطوة التالية."],
+        ["رؤيتنا", "أن تكون «قصة» الخيار الأول لأصحاب الشركات والمؤسسات في البحرين عندما يحتاجون إلى شريك يعتمدون عليه في متابعة معاملاتهم الحكومية."],
+      ],
+      valuesTitle: "قيمنا",
+      values: [
+        ["الثقة", "نتعامل مع مستندات شركتك وبياناتها بسرية، ونبقيك على اطلاع بما يستجد في معاملتك."],
+        ["المصداقية", "نوضّح لك المتطلبات والتكلفة المتوقعة قبل البدء، ونبيّن لك ما يعتمد على مراجعة الجهة المختصة."],
+        ["الاحترافية", "نراجع المستندات قبل التقديم، ونتابع الطلب بعد إرساله، ونعالج الملاحظات التي ترد عليه."],
+        ["احترام وقتك", "نحدّد لك ما نحتاجه منك منذ البداية، ونتولى التقديم والمتابعة لتقليل حاجتك إلى المراجعات المتكررة."],
+      ],
+      nameTitle: "لماذا اخترنا اسم «قصة»؟",
+      nameText: "لكل مشروع قصة يكتبها أصحابه. اخترنا اسم «قصة» لأننا نرافق أصحاب الأعمال في محطات لها معنى في مسيرتهم، من تأسيس الشركة إلى توظيف أول موظف أو افتتاح فرع جديد. ومن حرف القاف في «قصة» جاء شعارنا.",
+    },
+    contact: {
+      kicker: "تواصل معنا",
+      title: "أخبرنا بما تحتاجه",
+      sub: "املأ النموذج لفتح محادثة واتساب مع فريق قصة. ستظهر رسالتك جاهزة لتراجعها قبل إرسالها.",
+      form: {
+        name: "الاسم", phone: "رقم للاتصال (اختياري)", service: "الخدمة المطلوبة", message: "كيف يمكننا مساعدتك؟",
+        choose: "اختر الخدمة", other: "لست متأكدًا",
+        otherMsg: "صف لنا ما تحتاج إليه بجملة", otherWa: "أحتاج مساعدة في تحديد الخدمة المناسبة", hint: "يكفينا في البداية وصف مختصر للمعاملة. سيخبرك الفريق بالمستندات المطلوبة.",
+        msgRequired: "اكتب وصفًا مختصرًا حتى نقدر نساعدك.", phoneInvalid: "اكتب رقم هاتف صحيح، مثل ‎+973 3XXX XXXX‎، أو اترك الخانة فاضية.", nameRequired: "اكتب اسمك.",
+        send: "متابعة إلى واتساب",
+        msgIntro: "السلام عليكم، عندي استفسار بخصوص خدمات قصة للتخليص.",
+      },
+      cards: { whatsapp: "واتساب", phone: "اتصال", email: "البريد الإلكتروني", hours: "ساعات العمل بتوقيت البحرين", hoursVal: "الأحد–الخميس: 9:00 ص–3:30 م", address: "مكتب 51، مبنى 2791، طريق 5764، بو قوة، مملكة البحرين", directions: "الاتجاهات إلى المكتب", mapTitle: "زورونا في مكتبنا", instagram: "إنستغرام", map: "موقعنا" },
+    },
+    footer: {
+      about: "تأسيس الشركات ومتابعة معاملاتها الحكومية في البحرين.",
+      links: "روابط",
+      servicesT: "خدمات مختارة",
+      allServices: "عرض الخدمات التسع",
+      contactT: "تواصل",
+      rights: "جميع الحقوق محفوظة.",
+      privacy: "سياسة الخصوصية",
+    },
+    privacy: {
+      kicker: "الخصوصية",
+      title: "سياسة الخصوصية",
+      sub: "نوضّح هنا البيانات التي قد نحصل عليها عند زيارتك لموقعنا، وكيف نستخدمها، والخيارات المتاحة لك.",
+      updated: "آخر تحديث: 4 ديسمبر 2026",
+      // when: "on" يطلع بس إذا التحليلات مفعّلة، و"off" بس إذا مو مفعّلة
+      sections: [
+        { id: "who", h: "من نحن", body: [
+          "«قصة للتخليص» مؤسسة بحرينية تساعد الشركات في تأسيسها ومتابعة معاملاتها الحكومية، ومقرها: مكتب 51، مبنى 2791، طريق 5764، بو قوة، مملكة البحرين. ونحن المسؤولون عن هذا الموقع (qissaclearance.com) وعن البيانات المذكورة في هذه السياسة.",
+        ] },
+        { id: "site", h: "موقع للتعريف بخدماتنا", body: [
+          "موقعنا صفحات ثابتة تعرّف بخدماتنا. لا يتضمن تسجيل دخول أو حسابات أو مدفوعات، ولا توجد فيه قاعدة بيانات تحفظ ما تكتبه.",
+          "ومثل أي موقع على الإنترنت، قد يسجّل مزوّد الاستضافة تلقائيًا بيانات تقنية عن الزيارة، مثل عنوان IP ونوع المتصفح ووقت الطلب، لتشغيل الموقع وحمايته.",
+        ] },
+        { id: "form", h: "نموذج التواصل والواتساب", body: [
+          "عند تعبئة نموذج «تواصل معنا» والضغط على «متابعة إلى واتساب»، يجهّز متصفحك رسالة فيها ما كتبته ويفتحها في واتساب لتراجعها. لا تُرسَل هذه البيانات إلى موقعنا ولا نحفظها فيه، ولا تصلنا الرسالة إلا إذا أرسلتها أنت من واتساب.",
+          "عندما تراسلنا عبر واتساب أو البريد الإلكتروني أو تتصل بنا، نستخدم ما ترسله للرد على استفسارك وتقديم الخدمة التي تطلبها. ولإنجاز معاملتك، نقدّم إلى الجهة الحكومية المختصة المستندات والبيانات التي تتطلبها تلك المعاملة. ونتعامل مع مستندات شركتك وبياناتها بسرية، ولا نبيعها لأي جهة.",
+          "وتخضع المحادثات على واتساب أيضًا لشروط واتساب وسياسة الخصوصية الخاصة به.",
+        ] },
+        { id: "cookies", when: "on", h: "الكوكيز والتحليلات", body: [
+          "نستخدم Google Analytics، وهي خدمة من Google، لنفهم كيف يُستخدم الموقع: عدد الزيارات، والصفحات الأكثر قراءة، وعدد الضغطات على أزرار الواتساب والاتصال والبريد الإلكتروني والخريطة. ويساعدنا ذلك على تحسين الموقع.",
+          { ul: [
+            "لا تعمل Google Analytics إلا إذا ضغطت «قبول» في شريط الموافقة. وقبل ذلك، أو إذا ضغطت «رفض»، لا يحمّل الموقع أي أداة منها.",
+            "عند موافقتك، تضع Google Analytics ملفات تعريف ارتباط (كوكيز) في متصفحك، مثل ‎_ga‎، وتجمع بيانات تقنية مثل الصفحات التي زرتها، ونوع الجهاز والمتصفح، والموقع الجغرافي التقريبي، والموقع الذي جئت منه.",
+            "لا نرسل إلى Google Analytics اسمك أو رقم هاتفك أو بريدك الإلكتروني أو نص رسالتك. وعند الضغط على زر تواصل، نرسل نوع الزر ومكانه في الصفحة فقط.",
+            "لا نستخدم كوكيز إعلانية، ولا نفعّل ميزات الإعلانات في Google Analytics.",
+            "تعالج Google هذه البيانات على خوادمها، وقد يكون ذلك خارج مملكة البحرين.",
+            "بيانات التحليلات لا تتضمن اسمك أو رقمك، لذلك قد لا نستطيع ربطها بك أو استرجاعها عند طلبك.",
+          ] },
+          "نحفظ اختيارك (قبول أو رفض) في متصفحك فقط، ويمكنك تغييره في أي وقت من «إعدادات الكوكيز» أسفل كل صفحة، أو من الزر التالي.",
+          { cc: "تغيير اختياري للكوكيز" },
+        ] },
+        { id: "cookies", when: "off", h: "الكوكيز والتحليلات", body: [
+          "لا يستخدم الموقع حاليًا أي أداة تحليل، ولا يضع كوكيز إعلانية. وإذا أضفنا أداة تحليل لاحقًا، فلن تعمل إلا بعد موافقتك، وسنحدّث هذه السياسة قبل ذلك.",
+        ] },
+        { id: "links", h: "الخريطة والروابط الخارجية", body: [
+          "تعرض صفحة «تواصل معنا» وأسفل كل صفحة خريطة من Google Maps لموقع مكتبنا. عند ظهور الخريطة يتصل متصفحك بخوادم Google، وقد تستخدم Google ملفاتها الخاصة وفق سياستها. وتنقلك روابط الخريطة وواتساب وإنستغرام إلى مواقع تلك الجهات، وتخضع هناك لسياسات الخصوصية الخاصة بها.",
+        ] },
+        { id: "rights", h: "حقوقك", body: [
+          "ينظّم قانون حماية البيانات الشخصية في مملكة البحرين (القانون رقم 30 لسنة 2018) معالجة البيانات الشخصية. وفي الحدود التي يقررها هذا القانون، يمكنك أن تطلب منا:",
+          { ul: [
+            "معرفة ما إذا كنا نعالج بيانات شخصية تخصك، والاطلاع عليها.",
+            "تصحيح البيانات غير الدقيقة.",
+            "حذف بياناتك أو إيقاف معالجتها، ما لم يكن علينا التزام قانوني بالاحتفاظ بها.",
+            "سحب موافقتك في أي وقت، إذا كانت المعالجة قائمة على موافقتك.",
+          ] },
+          "ويحق لك كذلك تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في مملكة البحرين.",
+        ] },
+        { id: "privacy-contact", h: "تواصل معنا بشأن خصوصيتك", body: [
+          "لأي سؤال عن هذه السياسة، أو لتقديم طلب يخص بياناتك، تواصل معنا:",
+          { ul: [
+            `البريد الإلكتروني: <a href="mailto:${site.email}" dir="ltr">${site.email}</a>`,
+            `📞 واتساب: <a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener" dir="ltr">${site.phoneDisplay}</a>`,
+          ] },
+        ] },
+        { id: "changes", h: "تحديث هذه السياسة", body: [
+          "قد نحدّث هذه السياسة إذا تغيّرت طريقة عمل الموقع أو الأدوات التي يستخدمها، ونوضّح تاريخ آخر تحديث أعلى الصفحة.",
+        ] },
+      ],
+    },
+    consent: {
+      title: "خصوصيتك",
+      text: "نودّ استخدام كوكيز Google Analytics لنعرف كيف يُستخدم الموقع، مثل عدد الزيارات والضغطات على أزرار التواصل. لن تعمل إلا إذا وافقت.",
+      more: "سياسة الخصوصية",
+      accept: "قبول",
+      reject: "رفض",
+      settings: "إعدادات الكوكيز",
+      label: "الموافقة على الكوكيز",
+    },
+    notFound: ["لم نجد هذه الصفحة", "ربما تغيّر الرابط. عد إلى الصفحة الرئيسية أو تواصل معنا عبر الواتساب.", "الرئيسية"],
+    waDefault: "السلام عليكم، عندي استفسار بخصوص خدمات قصة للتخليص.",
+    services: services.ar,
+  },
+
+  en: {
+    lang: "en",
+    dir: "ltr",
+    other: "ar",
+    otherLabel: "العربية",
+    otherShort: "ع",
+    brand: "Qissa Clearance",
+    meta: {
+      home: ["Qissa Clearance | Company Formation & Business Support in Bahrain", "Set up your business in Bahrain with Qissa and get help managing commercial registration, licences, work permits and government applications."],
+      services: ["Business Services in Bahrain | Qissa Clearance", "Explore company setup, CR renewals, work permits, Tamkeen applications, social insurance and VAT registration support."],
+      about: ["About Qissa Clearance | Bahrain", "Meet Qissa Clearance and learn how we help business owners in Bahrain, from setting up a company to managing applications and renewals."],
+      contact: ["Contact Qissa Clearance | Bahrain", "Contact Qissa on WhatsApp about your business request, or find our office address, directions and opening hours in Bahrain."],
+      privacy: ["Privacy Policy | Qissa Clearance", "How the Qissa Clearance website handles your data: the contact form and WhatsApp, analytics cookies only with your consent, and your rights."],
+    },
+    nav: { home: "Home", services: "Services", about: "About", process: "How it works", faq: "FAQ", contact: "Contact" },
+    menu: "Main menu",
+    cta: { whatsapp: "Chat on WhatsApp", services: "Explore our services", start: "Discuss your request", more: "Details" },
+    hero: {
+      eyebrow: "The leading support partner for companies in the Kingdom of Bahrain",
+      title: ["Company paperwork, <span class=\"hl\">handled.</span>", "From formation to expansion."],
+      sub: "We help you set up your business in Bahrain and manage your commercial registration (CR), licences and work permit applications. If an application is returned, we explain what needs to change and help you resubmit it.",
+      scroll: "Scroll",
+      chipsLabel: "Examples of requests we handle",
+    },
+    entities: [
+      ["doc", "Ministry of Industry and Commerce", "CR renewal · Completed"],
+      ["people", "Labour Market Regulatory Authority", "Work permit · Under review"],
+      ["build", "Ministry of Labour", "Establishment file · Completed"],
+      ["growth", "Labour Fund (Tamkeen)", "Wage support application · Submitted"],
+      ["shield", "Social Insurance Organization", "New employee registration · Completed"],
+      ["shop", "Ministry of Municipalities Affairs and Agriculture", "Signboard licence · Under review"],
+      ["health", "Ministry of Health", "Health approval · Under review"],
+    ],
+    marquee: ["Company formation", "CR renewals", "Work permits", "Tamkeen programmes", "Social insurance", "Municipal licences", "VAT registration", "Branch registration"],
+    servicesSec: {
+      kicker: "Services",
+      title: "How we can help your business",
+      sub: "Choose what fits your situation, or browse all nine services below.",
+      paths: [["I'm starting a business", "services#formation"], ["I already run a business", "services#moic"]],
+    },
+    process: {
+      kicker: "How it works",
+      title: "Four steps, and you're always in the loop",
+      steps: [
+        ["Tell us what you need", "Send us the type of request or the message you received from the authority."],
+        ["Get a clear outline", "We explain the documents, our fees and the expected timeframe for your request."],
+        ["We submit and follow up", "Once we have the documents, we track the application and let you know if you need to take action."],
+        ["Receive the outcome", "We share the result, any documents issued and any next steps."],
+      ],
+    },
+    scenarios: {
+      kicker: "Real-life examples",
+      title: "Questions business owners ask us",
+      linkLabel: "Commercial registration service",
+      items: [
+        ["“I’ve found a place I like. Can I run my business there?”", "Before you sign the lease, we check the licensing requirements for your activity at that address.", "", "Hello, I've found premises for my business and want to check my activity is allowed there before signing the lease."],
+        ["“My application was returned for changes. What do I need to do?”", "We review the authority’s message and explain what you need to resubmit.", "", "Hello, my application was returned with a note and I need help understanding what's required."],
+        ["“There’s a violation on my CR. How do I address it?”", "We explain the reason for the violation and the action required, then follow up its correction with the relevant authority.", "moic", "Hello, there's a violation on my commercial registration and I need help understanding what's required."],
+        ["“I’ve picked a name for my café. How do I register the business?”", "We find the right activity for your idea and handle the setup from the start.", "", "Hello, I'm opening a café and need help getting my commercial registration."],
+        ["“I want to hire a Bahraini or raise an employee’s salary. Which programme fits?”", "We review your hiring or salary increase plans, check whether a Tamkeen programme fits and explain what you need to apply.", "", "Hello, I have a question about which Tamkeen programme suits my business."],
+        ["“We’re a company abroad and want to open a branch in Bahrain.”", "We explain what it takes to register a Bahrain branch and which documents you need from the parent company.", "", "Hello, we're a company outside Bahrain and want to register a branch in Bahrain."],
+        ["“My employee’s permit is about to expire.”", "We check the permit expiry date and application status, then explain what you need for renewal.", "", "Hello, I need help renewing an employee's work permit."],
+      ],
+    },
+    why: {
+      kicker: "Our promise",
+      title: "Qissa. Worthy of trust.",
+      items: [
+        ["Clarity before we start", "We explain the documents needed and our service fee before we begin."],
+        ["Updates when the authority needs more information", "We let you know if the authority needs a document or action from you."],
+        ["Checked before submission", "We review documents before submission and respond to any queries the authority raises."],
+        ["Your data stays confidential", "We treat your company's documents and information as confidential."],
+      ],
+    },
+    faq: {
+      kicker: "FAQ",
+      title: "Frequently asked questions",
+      items: [
+        ["How do I start?", "Tell us what you need on WhatsApp. If you already have a CR number, include it so we can point you to the right next step."],
+        ["How long does a request take?", "Timing depends on the request and the authority handling it. Once we review your case, we can give you an estimate."],
+        ["What are the fees?", "Government fees depend on the request. We explain the known charges and confirm our service fee before we start."],
+        ["Do I need to visit your office?", "You can start your request remotely. Once we review it, we’ll tell you if any step requires you to attend in person."],
+        ["Can I contact you before I have a CR?", "Yes. Tell us what you plan to do in Bahrain and we’ll explain the setup steps."],
+      ],
+    },
+    band: { title: "What does your business need help with?", sub: "Whether you're setting up a new company or following up a request for an existing one, tell us what you need and our team will explain your next step." },
+    servicesPage: { kicker: "Services", title: "Qissa Clearance services", sub: "Choose the service that best matches what you need. If you can’t find your request below, send us a short description and we’ll let you know how we can help.", ask: "Ask about this service" },
+    startup: {
+      kicker: "Company formation",
+      title: "Starting a business in Bahrain?",
+      lead: "We're your best choice for setting up a company in the Kingdom of Bahrain. We help you choose a business activity and legal structure, identify the documents and licences you need, and follow them up with you until you're open for business.",
+      points: [
+        "We choose the right activity and legal structure with you",
+        "We follow up on your CR application and help with the corporate banking steps",
+        "We handle licences and work permits",
+        "After setup, we help with renewals and changes to your registration",
+      ],
+      cta: "Book your free consultation",
+      note: "A free consultation on WhatsApp, no commitment",
+      wa: "Hello, I'd like to book a free consultation to start a business in Bahrain.",
+    },
+    founder: {
+      kicker: "A word from our founder",
+      title: "We’ve supported more than <span class=\"num\">800</span> projects",
+      text: [
+        "In business, time is the most valuable asset, and the one every company should protect. That is why companies entrust their government transactions to clearance offices: they are looking for a partner they can trust.",
+        "Earning that trust takes work. At Qissa, we’ve taken that responsibility seriously. Over the years, we’ve built a team our clients can count on to handle their applications carefully and keep them informed. We’ve now supported more than 800 projects across Bahrain.",
+        "Every business has a story. It is a privilege to be part of yours.",
+      ],
+      teaser: "Every business has a story. It is a privilege to be part of yours.",
+      name: "Husain Alaraibi",
+      role: "Founder & CEO",
+      more: "Read the founder's word",
+      contact: "Contact our CEO",
+      email: ["husain", "qissaclearance.com"],
+    },
+    about: {
+      kicker: "About us",
+      title: "Helping you set up and run your business in Bahrain",
+      lead: "Qissa Clearance is a Bahraini company that helps businesses get established and manage government applications. We support owners through registration, licensing and employment paperwork. If an application is returned or a commercial registration (CR) violation arises, we explain what needs to be done and follow up with the relevant authority.",
+      blocks: [
+        ["Our mission", "To make it easier for business owners to set up in Bahrain and manage their government applications, so they know what to provide, where their application stands and what happens next."],
+        ["Our vision", "To be the first choice for businesses in Bahrain seeking dependable support with government procedures."],
+      ],
+      valuesTitle: "Our values",
+      values: [
+        ["Trust", "We treat your documents as confidential and keep you informed of important developments."],
+        ["Transparency", "We explain the requirements, expected costs and which decisions rest with the authority."],
+        ["Professionalism", "We check documents before submission, track the application and respond to any issues the authority raises."],
+        ["Respect for your time", "We tell you what we need from you from the start, and handle submission and follow-up to spare you repeated visits."],
+      ],
+      nameTitle: "Why did we choose the name “Qissa”?",
+      nameText: "Qissa means “story” in Arabic, and every business has a story written by its owners. We chose the name because we accompany business owners through meaningful milestones, from setting up the company to hiring the first employee or opening a new branch. Our logo is inspired by qāf (ق), the first letter of Qissa in Arabic.",
+    },
+    contact: {
+      kicker: "Contact",
+      title: "How can we help your business?",
+      sub: "Fill in the form to open a WhatsApp chat with Qissa. You can review your message before sending it.",
+      form: {
+        name: "Name", phone: "Callback number (optional)", service: "Service", message: "How can we help?",
+        choose: "Choose a service", other: "I’m not sure",
+        otherMsg: "Describe what you need in a sentence", otherWa: "I’d like help choosing the right service.", hint: "A short description is enough to get started. Our team will tell you which documents are needed.",
+        msgRequired: "Please write a short description so we can help.", phoneInvalid: "Please enter a valid phone number, e.g. +973 3XXX XXXX, or leave it empty.", nameRequired: "Please enter your name.",
+        send: "Continue to WhatsApp",
+        msgIntro: "Hello, I have a question about Qissa Clearance services.",
+      },
+      cards: { whatsapp: "WhatsApp", phone: "Call", email: "Email", hours: "Office hours (Bahrain time)", hoursVal: "Sunday–Thursday, 9:00 am–3:30 pm", address: "Office 51, Building 2791, Road 5764, Bu Quwah, Kingdom of Bahrain", directions: "Get directions to our office", mapTitle: "Visit our office", instagram: "Instagram", map: "Find us" },
+    },
+    footer: {
+      about: "Company formation and government services support for businesses in Bahrain.",
+      links: "Links",
+      servicesT: "Featured services",
+      allServices: "View all services",
+      contactT: "Contact",
+      rights: "All rights reserved.",
+      privacy: "Privacy policy",
+    },
+    privacy: {
+      kicker: "Privacy",
+      title: "Privacy policy",
+      sub: "This page explains what information we may receive when you visit our website, how we use it and the choices you have.",
+      updated: "Last updated: 4 December 2026",
+      sections: [
+        { id: "who", h: "Who we are", body: [
+          "Qissa Clearance (قصة للتخليص) is a Bahraini establishment that helps businesses set up and manage their government applications. Our office is at Office 51, Building 2791, Road 5764, Bu Quwah, Kingdom of Bahrain. We are responsible for this website (qissaclearance.com) and for the information described in this policy.",
+        ] },
+        { id: "site", h: "A website about our services", body: [
+          "Our website is a set of static pages that describe our services. It has no log-in, accounts or payments, and no database that stores what you type.",
+          "Like any website, our hosting provider may automatically log technical details about each request, such as IP address, browser type and time, to run and protect the site.",
+        ] },
+        { id: "form", h: "The contact form and WhatsApp", body: [
+          "When you fill in the contact form and click “Continue to WhatsApp”, your browser prepares a message with what you typed and opens it in WhatsApp for you to review. This information is not sent to or stored on our website, and we only receive the message if you choose to send it from WhatsApp.",
+          "When you message us on WhatsApp, email us or call us, we use what you send to answer your enquiry and provide the service you request. To complete your application, we submit the documents and information it requires to the relevant government authority. We treat your company’s documents and information as confidential, and we do not sell them to anyone.",
+          "Conversations on WhatsApp are also subject to WhatsApp’s own terms and privacy policy.",
+        ] },
+        { id: "cookies", when: "on", h: "Cookies and analytics", body: [
+          "We use Google Analytics, a Google service, to understand how the site is used: the number of visits, the most-read pages and how often people click the WhatsApp, call, email and map buttons. This helps us improve the site.",
+          { ul: [
+            "Google Analytics only runs if you click “Accept” in the consent banner. Before that, or if you click “Reject”, the site does not load any Google Analytics code.",
+            "If you accept, Google Analytics places cookies such as _ga in your browser and collects technical data such as the pages you visit, your device and browser type, your approximate location and the site that referred you.",
+            "We do not send your name, phone number, email address or message to Google Analytics. When you click a contact button, we only send the type of button and where it is on the page.",
+            "We do not use advertising cookies, and we do not enable advertising features in Google Analytics.",
+            "Google processes this data on its own servers, which may be outside the Kingdom of Bahrain.",
+            "Analytics data does not include your name or number, so we may not be able to link it to you or retrieve it on request.",
+          ] },
+          "We store your choice (accept or reject) in your browser only. You can change it at any time from “Cookie settings” at the bottom of every page, or with the button below.",
+          { cc: "Change my cookie choice" },
+        ] },
+        { id: "cookies", when: "off", h: "Cookies and analytics", body: [
+          "The site does not currently use any analytics tool, and it does not set advertising cookies. If we add an analytics tool in the future, it will only run with your consent, and we will update this policy first.",
+        ] },
+        { id: "links", h: "The map and external links", body: [
+          "Our contact page and the footer of every page show a Google Maps map of our office. When the map appears, your browser connects to Google’s servers, and Google may use its own cookies under its own policy. Links to Google Maps, WhatsApp and Instagram take you to those services, where their own privacy policies apply.",
+        ] },
+        { id: "rights", h: "Your rights", body: [
+          "Bahrain’s Personal Data Protection Law (Law No. 30 of 2018) governs how personal data is processed. Within the limits set by that law, you can ask us to:",
+          { ul: [
+            "Confirm whether we process personal data about you, and give you access to it.",
+            "Correct inaccurate data.",
+            "Delete your data or stop processing it, unless we are legally required to keep it.",
+            "Withdraw your consent at any time, where processing is based on consent.",
+          ] },
+          "You also have the right to complain to the competent personal data protection authority in Bahrain.",
+        ] },
+        { id: "privacy-contact", h: "Contact us about your privacy", body: [
+          "If you have a question about this policy, or want to make a request about your data, contact us:",
+          { ul: [
+            `Email: <a href="mailto:${site.email}">${site.email}</a>`,
+            `📞 WhatsApp: <a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">wa.me/${site.whatsapp}</a> (${site.phoneDisplay}, Bahrain)`,
+          ] },
+        ] },
+        { id: "changes", h: "Changes to this policy", body: [
+          "We may update this policy if the way the site works, or the tools it uses, change. The date of the latest update is shown at the top of this page.",
+        ] },
+      ],
+    },
+    consent: {
+      title: "Your privacy",
+      text: "We’d like to use Google Analytics cookies to see how the site is used, such as visits and clicks on contact buttons. They only run if you accept.",
+      more: "Privacy policy",
+      accept: "Accept",
+      reject: "Reject",
+      settings: "Cookie settings",
+      label: "Cookie consent",
+    },
+    notFound: ["Page not found", "The link may have changed. Head back home or message us on WhatsApp.", "Home"],
+    waDefault: "Hello, I have a question about Qissa Clearance services.",
+    services: services.en,
+  },
+};
