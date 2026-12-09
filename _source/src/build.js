@@ -1,0 +1,497 @@
+// يبني صفحات الموقع في مجلد site/ من النصوص في content.js
+// التشغيل: node src/build.js
+import { writeFileSync, mkdirSync, copyFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { site, t } from "./content.js";
+
+const SRC = dirname(fileURLToPath(import.meta.url));
+const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
+const V = "41"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+
+/* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
+const GA4 = String(site.ga4Id || "").trim();
+if (GA4 && !/^G-[A-Z0-9]+$/.test(GA4)) throw new Error(`ga4Id غلط في content.js: "${GA4}" (لازم يكون مثل G-XXXXXXXXXX)`);
+const TRACK = Boolean(GA4) || process.env.TRACK_PREVIEW === "1";
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+const base = (L) => (L.lang === "ar" ? "" : "/en");
+const href = (L, page) => `${base(L)}/${page === "home" ? "" : page + "/"}`;
+
+/* ---------- الأيقونات ---------- */
+const I = {
+  build: '<path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/>',
+  doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',
+  growth: '<path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/><path d="M15 7h5v5"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  shop: '<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6"/><path d="M3 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M10 20v-4h4v4"/>',
+  health: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15l2 2 4-4"/>',
+  arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  insta: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+};
+const icon = (n, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const WA_ICON = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>`;
+
+/* ---------- أجزاء مشتركة ---------- */
+const head = (L, page, path) => {
+  const [title, desc] = L.meta[page] || L.meta.home;
+  const arUrl = `${site.domain}${path.ar}`, enUrl = `${site.domain}${path.en}`;
+  const self = L.lang === "ar" ? arUrl : enUrl;
+  const ld = page === "home" ? `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org", "@type": "ProfessionalService", name: "Qissa Business Services", alternateName: ["قصة لإدارة الأعمال", "Qissa Clearance", "قصة للتخليص"],
+    url: site.domain, logo: `${site.domain}/assets/img/qissa-logo.png`, image: `${site.domain}/assets/img/og-${L.lang}.png`,
+    description: desc, areaServed: { "@type": "Country", name: "Bahrain" }, email: site.email,
+    telephone: `+${site.whatsapp}`, knowsLanguage: ["ar", "en"], sameAs: [site.instagram, "https://www.linkedin.com/company/qissa-clearancebh/", "https://maps.google.com/?cid=16254044247856478557", "https://www.bayt.com/en/company/qissa-clearance-2335036/"].filter(Boolean), foundingDate: "2018-02-01", founder: { "@type": "Person", name: "Husain Alaraibi", alternateName: "حسين العريبي", jobTitle: "Founder & CEO" }, hasMap: site.mapUrl, address: { "@type": "PostalAddress", streetAddress: "Office 51, Building 2791, Road 5764", addressLocality: "Bu Quwah", addressCountry: "BH" }, geo: site.geo ? { "@type": "GeoCoordinates", latitude: site.geo[0], longitude: site.geo[1] } : undefined, openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "15:30" }],
+  })}</script>` : "";
+  return `<!doctype html>
+<html lang="${L.lang}" dir="${L.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="facebook-domain-verification" content="bu4xl1va00he8e9znrv9tfwa9g3wci">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#1E2A4A">
+<link rel="canonical" href="${self}">
+<link rel="alternate" hreflang="ar" href="${arUrl}">
+<link rel="alternate" hreflang="en" href="${enUrl}">
+<link rel="alternate" hreflang="x-default" href="${arUrl}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(L.brand)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${self}">
+<meta property="og:image" content="${site.domain}/assets/img/og-${L.lang}.png">
+<meta property="og:locale" content="${L.lang === "ar" ? "ar_BH" : "en_US"}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon.png">
+<link rel="preload" href="/assets/fonts/hayyakum.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=${V}">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__qissaReady)document.documentElement.classList.remove("js")},2500)</script>
+${ld}
+</head>
+<body class="lang-${L.lang} page-${page}">
+<a class="skip" href="#main">${L.lang === "ar" ? "انتقل للمحتوى" : "Skip to content"}</a>`;
+};
+
+const header = (L, page, path) => {
+  const links = [["home", L.nav.home], ["services", L.nav.services], ["about", L.nav.about], ["contact", L.nav.contact]];
+  const other = t[L.other];
+  return `<header class="hdr" data-hdr>
+  <div class="hdr__in wrap">
+    <a class="logo" href="${href(L, "home")}" aria-label="${esc(L.brand)}">
+      <img class="logo__q" src="/assets/img/qaf.png" alt="" width="22" height="48">
+      <img class="logo__w" src="/assets/img/wordmark.png?v=2" alt="${esc(L.brand)}" width="204" height="46">
+    </a>
+    <nav class="nav" id="site-nav" data-nav aria-label="${L.lang === "ar" ? "القائمة" : "Main"}">
+      ${links.map(([k, v]) => `<a href="${href(L, k)}"${k === page ? ' aria-current="page"' : ""}>${v}</a>`).join("")}
+      <a class="nav__wa btn btn--yellow" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a>
+    </nav>
+    <div class="hdr__tools">
+      <a class="lang" data-lang-switch href="${L.lang === "ar" ? path.en : path.ar}" hreflang="${other.lang}" lang="${other.lang}" title="${other.otherLabel === "English" ? "" : ""}${L.otherLabel}">${icon("globe")}<span>${L.otherLabel}</span></a>
+      <a class="lang signin" href="${L.lang === "ar" ? "/login/" : "/en/login/"}" rel="nofollow" title="${L.lang === "ar" ? "دخول الفريق" : "Team sign in"}">${icon("lock")}<span>${L.lang === "ar" ? "دخول الفريق" : "Sign in"}</span></a>
+      <a class="btn btn--yellow btn--sm hdr__cta" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a>
+      <button class="burger" data-burger aria-label="${L.menu}" aria-expanded="false" aria-controls="site-nav">${icon("menu", "ic ic--open")}${icon("close", "ic ic--close")}</button>
+    </div>
+  </div>
+</header>`;
+};
+
+const band = (L) => `<section class="band" data-reveal>
+  <div class="wrap band__in">
+    <img class="band__q" src="/assets/img/qaf.png" alt="" aria-hidden="true">
+    <div>
+      <h2 class="display band__t">${L.band.title}</h2>
+      <p class="band__s">${L.band.sub}</p>
+    </div>
+    <a class="btn btn--navy btn--lg" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a>
+  </div>
+</section>`;
+
+const footer = (L) => `<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <img class="ftr__logo" src="/assets/img/qissa-logo.png" alt="${esc(L.brand)}" width="120" height="150" loading="lazy">
+      <p>${L.footer.about}</p>
+    </div>
+    <div>
+      <h3>${L.footer.links}</h3>
+      <a href="${href(L, "home")}">${L.nav.home}</a><a href="${href(L, "services")}">${L.nav.services}</a><a href="${href(L, "about")}">${L.nav.about}</a><a href="${href(L, "contact")}">${L.nav.contact}</a>
+    </div>
+    <div>
+      <h3>${L.footer.servicesT}</h3>
+      ${L.services.slice(0, 6).map((s) => `<a href="${href(L, "services")}#${s.id}">${s.title}</a>`).join("")}
+      <a class="ftr__all" href="${href(L, "services")}">${L.footer.allServices} ${L.lang === "ar" ? "←" : "→"}</a>
+    </div>
+    <div>
+      <h3>${L.footer.contactT}</h3>
+      <a href="${wa(L.waDefault)}" target="_blank" rel="noopener">${L.contact.cards.whatsapp}</a>
+      <a href="tel:+${site.whatsapp}" dir="ltr">${site.phoneDisplay}</a>
+      <a href="mailto:${site.email}">${site.email}</a>
+      ${site.instagram ? `<a href="${site.instagram}" target="_blank" rel="noopener">${L.contact.cards.instagram}</a>` : ""}
+      ${site.mapPlace ? `<a class="ftr__map" href="${site.mapPlace}" target="_blank" rel="noopener" aria-label="${esc(L.contact.cards.mapTitle)}">
+        <iframe src="${site.mapEmbed.replace("hl=ar", "hl=" + L.lang).replace("z=16", "z=15")}" title="${esc(L.contact.cards.mapTitle)}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        <span class="ftr__mapcta">${icon("pin")}${L.lang === "ar" ? "افتح في قوقل ماب" : "Open in Google Maps"}</span>
+      </a>
+      <a href="${site.mapPlace}" target="_blank" rel="noopener" class="ftr__addr">${L.contact.cards.address}</a>` : ""}
+    </div>
+  </div>
+  <div class="wrap ftr__bottom">
+    <p>© ${site.year} ${L.brand}. ${L.footer.rights}</p>
+    <p class="ftr__legal"><a href="${href(L, "privacy")}">${L.footer.privacy}</a>${TRACK ? `<button type="button" class="ftr__cc" data-cc-open>${L.consent.settings}</button>` : ""}</p>
+  </div>
+</footer>
+<a class="fab" href="${wa(L.waDefault)}" target="_blank" rel="noopener" aria-label="${L.cta.whatsapp}">${WA_ICON}</a>${TRACK ? consentBanner(L) : ""}`;
+
+/* شريط الموافقة على الكوكيز: مخفي، وملف track.js يظهره إذا الزائر ما اختار */
+const consentBanner = (L) => `
+<section class="cc" data-cc-banner role="region" aria-label="${esc(L.consent.label)}" hidden>
+  <b class="cc__t display">${L.consent.title}</b>
+  <p>${L.consent.text} <a href="${href(L, "privacy")}">${L.consent.more}</a></p>
+  <div class="cc__btns">
+    <button type="button" class="btn btn--yellow" data-cc-choice="granted">${L.consent.accept}</button>
+    <button type="button" class="btn btn--yellow" data-cc-choice="denied">${L.consent.reject}</button>
+  </div>
+</section>`;
+
+const end = () => `<script src="/assets/js/gsap.min.js" defer></script>
+<script src="/assets/js/ScrollTrigger.min.js" defer></script>
+<script src="/assets/js/main.js?v=${V}" defer></script>
+${TRACK ? `<script src="/assets/js/track.js?v=${V}" data-ga4="${esc(GA4)}" defer></script>\n` : ""}</body>
+</html>`;
+
+const kicker = (s) => `<span class="kicker">${s}</span>`;
+const pageHero = (L, k, title, sub, compact) => `<section class="phero${compact ? " phero--compact" : ""}">
+  <div class="phero__bg" aria-hidden="true"><img src="/assets/img/qaf.png" alt=""></div>
+  <div class="wrap phero__in">
+    ${kicker(k)}
+    <h1 class="display phero__t" data-split>${title}</h1>
+    ${sub ? `<p class="phero__s" data-reveal>${sub}</p>` : ""}
+  </div>
+</section>`;
+
+
+/* ---------- قسم المؤسس ---------- */
+const founderBlock = (L, dark) => `<section class="sec founder${dark ? " founder--dark" : ""}" id="founder">
+  <img class="founder__wm" src="/assets/img/qaf.png" alt="" aria-hidden="true">
+  <div class="wrap founder__in">
+    <figure class="founder__ph" data-founder-ph>
+      <span class="founder__block" aria-hidden="true"></span>
+      <span class="founder__frame"><img src="/assets/img/founder.jpg" alt="${esc(L.founder.name)}${L.lang === "ar" ? "، " : ", "}${esc(L.founder.role)}" width="1050" height="1400" loading="lazy"></span>
+      <figcaption class="founder__badge"><img src="/assets/img/qaf.png" alt="" aria-hidden="true"><span><b>${L.founder.name}</b><small>${L.founder.role}</small></span></figcaption>
+    </figure>
+    <div class="founder__tx">
+      <span data-ftx>${kicker(L.founder.kicker)}</span>
+      <h2 class="display founder__t" data-ftx>${L.founder.title}</h2>
+      <span class="founder__qm" aria-hidden="true" data-ftx>“</span>
+      ${L.founder.text.map((p) => `<p data-ftx>${p}</p>`).join("")}
+      <div class="founder__sig" data-ftx><b class="display">${L.founder.name}</b><small>${L.founder.role}</small></div>
+      <a class="founder__mail" data-ftx data-mail="${L.founder.email.join("|")}" href="${href(L, "contact")}">${icon("mail")}<span><b>${L.founder.contact}</b><small class="founder__addr">${L.founder.email[0]} [at] ${L.founder.email[1]}</small></span></a>
+    </div>
+  </div>
+</section>`;
+
+
+/* ---------- قسم تأسيس المشاريع ---------- */
+const startupBlock = (L) => `<section class="startup" id="start">
+  <div class="wrap">
+    <div class="startup__in" data-reveal>
+      <img class="startup__wm" src="/assets/img/qaf.png" alt="" aria-hidden="true">
+      <div class="startup__copy">
+        ${kicker(L.startup.kicker)}
+        <h2 class="display startup__t">${L.startup.title}</h2>
+        <p class="startup__lead">${L.startup.lead}</p>
+        <a class="btn btn--navy btn--lg startup__cta" href="${wa(L.startup.wa)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.startup.cta}</span></a>
+        <small class="startup__note">${L.startup.note}</small>
+      </div>
+      <ol class="startup__steps">
+        ${L.startup.points.map((p, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><p>${p}</p></li>`).join("")}
+      </ol>
+    </div>
+  </div>
+</section>`;
+
+/* ---------- الصفحة الرئيسية ---------- */
+const home = (L) => {
+  const h = L.hero;
+    return `
+<section class="hero" data-hero>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      ${kicker(h.eyebrow)}
+      <h1 class="display hero__t">${h.title.map((l, i) => `<span class="line"><span class="line__in${i === h.highlight ? " hl" : ""}">${l}</span></span>`).join("")}</h1>
+      <p class="hero__s">${h.sub}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--yellow btn--lg" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.start}</span></a>
+        <a class="btn btn--ghost btn--lg" href="${href(L, "services")}"><span>${L.cta.services}</span>${icon("arrow", "ic ic--dir")}</a>
+      </div>
+    </div>
+    <div class="hero__art" aria-hidden="true" data-entities="${esc(JSON.stringify(L.entities.map(([ic, a, b]) => [I[ic], a, b])))}">
+      <div class="orbit orbit--1"><i></i></div>
+      <div class="orbit orbit--2"><i></i><i></i></div>
+      <div class="hero__glow"></div>
+      <img class="hero__q" src="/assets/img/qaf.png" alt="" width="480" height="1050">
+      ${L.entities.slice(0, 3).map(([ic, a, b], i) => `<div class="chip chip--${i + 1}"><span class="chip__ic">${icon(ic)}</span><span><b>${a}</b><small>${b}</small></span></div>`).join("")}
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><span></span>${h.scroll}</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee__track">${[...L.marquee, ...L.marquee].map((m) => `<span>${m}</span><img src="/assets/img/qaf.png" alt="">`).join("")}</div></div>
+
+${founderBlock(L, true)}
+
+${startupBlock(L)}
+
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      ${kicker(L.servicesSec.kicker)}
+      <h2 class="display sec__t">${L.servicesSec.title}</h2>
+      <p class="sec__s">${L.servicesSec.sub}</p>
+      <div class="paths">${L.servicesSec.paths.map(([t, h], i) => `<a class="btn ${i ? "btn--navy" : "btn--yellow"}" href="${h.includes("#") ? href(L, h.split("#")[0]) + "#" + h.split("#")[1] : href(L, h)}"><span>${t}</span>${icon("arrow", "ic ic--dir")}</a>`).join("")}</div>
+    </div>
+    <div class="cards">
+      ${L.services.map((s, i) => `<a class="card${s.id === "retainer" ? " card--feature" : ""}" href="${href(L, "services")}#${s.id}" aria-label="${esc(s.title)}: ${esc(L.cta.more)}" data-reveal style="--d:${(i % 4) * 0.06}s">
+        <span class="card__num">${String(i + 1).padStart(2, "0")}</span>
+        <span class="card__ic">${icon(s.icon)}</span>
+        <span class="card__tag">${s.tag}</span>
+        <h3 class="card__t">${s.title}</h3>
+        <p class="card__p">${s.short || s.lead}</p>
+        <span class="card__more">${L.cta.more}${icon("arrow", "ic ic--dir")}</span>
+      </a>`).join("")}
+    </div>
+  </div>
+</section>
+
+<section class="sec scen">
+  <div class="wrap scen__head" data-reveal>
+    <div>
+      ${kicker(L.scenarios.kicker)}
+      <h2 class="display sec__t">${L.scenarios.title}</h2>
+    </div>
+    <div class="scen__nav">
+      <button class="rnd" data-scroll="-1" aria-label="prev">${icon("arrow", "ic ic--back")}</button>
+      <button class="rnd" data-scroll="1" aria-label="next">${icon("arrow", "ic ic--dir")}</button>
+    </div>
+  </div>
+  <div class="scen__track" data-track>
+    ${L.scenarios.items.map(([a, b, lk, msg], i) => `<article class="scard${i % 3 === 1 ? " scard--y" : i % 3 === 2 ? " scard--n" : ""}">
+      <span class="scard__q">“</span>
+      <h3>${a}</h3>
+      <p>${b}</p>
+      ${lk ? `<a href="${href(L, "services")}#${lk}" class="scard__link">${L.scenarios.linkLabel}${icon("arrow", "ic ic--dir")}</a>` : ""}
+      <a href="${wa(msg || L.waDefault)}" target="_blank" rel="noopener" class="scard__cta">${L.cta.whatsapp}${icon("arrow", "ic ic--dir")}</a>
+    </article>`).join("")}
+  </div>
+</section>
+
+<section class="sec sec--navy process" id="process">
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
+      ${kicker(L.process.kicker)}
+      <h2 class="display sec__t">${L.process.title}</h2>
+    </div>
+    <ol class="steps" data-steps>
+      <span class="steps__line" aria-hidden="true"><span></span></span>
+      ${L.process.steps.map(([a, b], i) => `<li class="step" data-reveal style="--d:${i * 0.1}s"><span class="step__n">${i + 1}</span><h3>${a}</h3><p>${b}</p></li>`).join("")}
+    </ol>
+  </div>
+</section>
+
+
+<section class="sec why">
+  <div class="wrap why__in">
+    <div class="why__lead" data-reveal>
+      ${kicker(L.why.kicker)}
+      <h2 class="display why__t">${L.why.title}</h2>
+      <img class="why__q" src="/assets/img/qaf.png" alt="" aria-hidden="true">
+    </div>
+    <div class="why__list">
+      ${L.why.items.map(([a, b], i) => `<div class="wi" data-reveal style="--d:${i * 0.08}s"><span class="wi__ic">${icon("check")}</span><div><h3>${a}</h3><p>${b}</p></div></div>`).join("")}
+    </div>
+  </div>
+</section>
+
+${faq(L)}
+${band(L)}`;
+};
+
+const faq = (L, only) => `<section class="sec faq" id="faq">
+  <div class="wrap faq__in">
+    <div class="sec__head" data-reveal>
+      ${kicker(L.faq.kicker)}
+      <h2 class="display sec__t">${L.faq.title}</h2>
+    </div>
+    <div class="faq__list">
+      ${L.faq.items.filter((_, i) => !only || only.includes(i)).map(([q, a]) => `<details class="qa" name="faq" data-reveal><summary><span>${q}</span><i>${icon("plus")}</i></summary><div class="qa__a"><p>${a}</p></div></details>`).join("")}
+    </div>
+  </div>
+</section>`;
+
+/* ---------- صفحة الخدمات ---------- */
+const servicesPage = (L) => `
+${pageHero(L, L.servicesPage.kicker, L.servicesPage.title, L.servicesPage.sub)}
+<section class="svc wrap">
+  <aside class="svc__nav" data-svcnav>
+    ${L.services.map((s, i) => `<a href="#${s.id}"><span>${String(i + 1).padStart(2, "0")}</span>${s.title}</a>`).join("")}
+  </aside>
+  <div class="svc__list">
+    ${L.services.map((s, i) => `<article class="svcb" id="${s.id}" data-reveal>
+      <div class="svcb__head">
+        <span class="card__ic">${icon(s.icon)}</span>
+        <div><span class="card__tag">${s.tag}</span><h2 class="display">${s.title}</h2></div>
+        <span class="svcb__n">${String(i + 1).padStart(2, "0")}</span>
+      </div>
+      <p class="svcb__lead">${s.lead}</p>
+      <ul class="svcb__items">${s.items.map((it) => typeof it === "object" ? `<li class="svcb__group">${it.group}</li>` : `<li>${icon("check")}<span>${it}</span></li>`).join("")}</ul>
+      ${s.id === "formation" ? `<a class="btn btn--yellow" href="${wa(L.startup.wa)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.startup.cta}</span></a>` : `<a class="btn btn--navy" href="${wa(`${L.waDefault} (${s.title})`)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.servicesPage.ask}</span></a>`}
+    </article>`).join("")}
+  </div>
+</section>
+${band(L)}`;
+
+/* ---------- من نحن ---------- */
+const aboutPage = (L) => {
+  const a = L.about;
+  return `
+${pageHero(L, a.kicker, a.title, a.lead)}
+<section class="sec">
+  <div class="wrap mv">
+    ${a.blocks.map(([h, p], i) => `<div class="mv__c${i ? " mv__c--y" : ""}" data-reveal style="--d:${i * 0.1}s"><span class="kicker">${h}</span><p class="display">${p}</p></div>`).join("")}
+  </div>
+</section>
+<section class="sec sec--navy">
+  <div class="wrap">
+    <div class="sec__head" data-reveal><h2 class="display sec__t">${a.valuesTitle}</h2></div>
+    <div class="vals">
+      ${a.values.map(([h, p], i) => `<div class="val" data-reveal style="--d:${i * 0.08}s"><h3 class="display">${h}</h3><p>${p}</p></div>`).join("")}
+    </div>
+  </div>
+</section>
+<section class="sec name">
+  <div class="wrap name__in">
+    <img class="name__q" src="/assets/img/qaf.png" alt="" aria-hidden="true" data-reveal>
+    <div data-reveal>
+      ${kicker(a.nameTitle)}
+      <p class="name__t display">${a.nameText}</p>
+    </div>
+  </div>
+</section>
+${band(L)}`;
+};
+
+/* ---------- تواصل معنا ---------- */
+const contactPage = (L) => {
+  const c = L.contact, f = c.form;
+  const cards = [
+    ["wa", c.cards.whatsapp, site.phoneDisplay, wa(L.waDefault)],
+    ["phone", c.cards.phone, site.phoneDisplay, `tel:+${site.whatsapp}`],
+    ["mail", c.cards.email, site.email, `mailto:${site.email}`],
+  ];
+  if (site.instagram) cards.push(["insta", c.cards.instagram, site.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, ""), site.instagram]);
+  return `
+${pageHero(L, c.kicker, c.title, c.sub, true)}
+<section class="sec">
+  <div class="wrap contact">
+    <form class="form" data-waform data-wa="${site.whatsapp}" data-intro="${esc(f.msgIntro)}" data-other="${esc(f.other)}" data-other-msg="${esc(f.otherMsg)}" data-other-wa="${esc(f.otherWa)}" data-msg="${esc(f.message)}" data-msg-required="${esc(f.msgRequired)}" data-phone-invalid="${esc(f.phoneInvalid)}" data-name-required="${esc(f.nameRequired)}">
+      <div class="field"><label for="f-name">${f.name}</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-phone">${f.phone}</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+      <div class="field field--full"><label for="f-svc">${f.service}</label>
+        <select id="f-svc" name="service" required><option value="">${f.choose}</option>${L.services.map((s) => `<option data-id="${s.id}">${s.title}</option>`).join("")}<option data-id="other">${f.other}</option></select>
+      </div>
+      <div class="field field--full"><label for="f-msg" data-msg-label>${f.message}</label><textarea id="f-msg" name="message" rows="5" aria-describedby="f-hint"></textarea><small class="field__hint" id="f-hint">${f.hint}</small></div>
+      <button class="btn btn--yellow btn--lg field--full" type="submit">${WA_ICON}<span>${f.send}</span></button>
+    </form>
+    <div class="ccards">
+      ${cards.map(([ic, h, v, link], i) => {
+        const inner = `<span class="ccard__ic">${ic === "wa" ? WA_ICON : icon(ic)}</span><span><small>${h}</small><b${/^[+@a-z0-9]/i.test(v) ? ' dir="ltr"' : ""}>${v}</b></span>`;
+        return link ? `<a class="ccard" href="${link}"${link.startsWith("http") ? ' target="_blank" rel="noopener"' : ""} >${inner}</a>` : `<div class="ccard">${inner}</div>`;
+      }).join("")}
+    </div>
+  </div>
+</section>
+${site.mapEmbed ? `<section class="sec sec--tight mapsec">
+  <div class="wrap">
+    <div class="mapbox" data-reveal>
+      <iframe src="${site.mapEmbed.replace("hl=ar", "hl=" + L.lang)}" title="${esc(c.cards.mapTitle)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="mapcard">
+        <span class="ccard__ic">${icon("pin")}</span>
+        <div><b class="display">${c.cards.mapTitle}</b><p>${c.cards.address}</p><small><strong>${c.cards.hours}:</strong> ${c.cards.hoursVal}</small></div>
+        <a class="btn btn--yellow" href="${site.mapUrl}" target="_blank" rel="noopener">${icon("arrow", "ic ic--dir")}<span>${c.cards.directions}</span></a>
+      </div>
+    </div>
+  </div>
+</section>` : ""}
+${faq(L, [3, 4])}`;
+};
+
+/* ---------- سياسة الخصوصية ---------- */
+const privacyPage = (L) => {
+  const p = L.privacy;
+  const block = (b) => typeof b === "string" ? `<p>${b}</p>`
+    : b.ul ? `<ul>${b.ul.map((li) => `<li>${li}</li>`).join("")}</ul>`
+    : b.cc && TRACK ? `<button type="button" class="btn btn--navy legal__cc" data-cc-open>${b.cc}</button>` : "";
+  return `
+${pageHero(L, p.kicker, p.title, p.sub, true)}
+<section class="legal-sec">
+  <div class="wrap legal">
+    <p class="legal__upd">${p.updated}</p>
+    ${p.sections.filter((s) => !s.when || s.when === (TRACK ? "on" : "off")).map((s) => `<section class="legal__s" id="${s.id}">
+      <h2 class="display">${s.h}</h2>
+      ${s.body.map(block).join("\n      ")}
+    </section>`).join("\n    ")}
+  </div>
+</section>`;
+};
+
+const notFound = (L) => `<section class="phero phero--404"><div class="phero__bg" aria-hidden="true"><img src="/assets/img/qaf.png" alt=""></div><div class="wrap phero__in">
+  <span class="kicker">404</span><h1 class="display phero__t">${L.notFound[0]}</h1><p class="phero__s">${L.notFound[1]}</p>
+  <div class="hero__ctas"><a class="btn btn--yellow btn--lg" href="${href(L, "home")}">${L.notFound[2]}</a><a class="btn btn--ghost btn--lg" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a></div>
+</div></section>`;
+
+/* ---------- الكتابة ---------- */
+const pages = { home, services: servicesPage, about: aboutPage, contact: contactPage, privacy: privacyPage };
+const urls = [];
+for (const lang of ["ar", "en"]) {
+  const L = t[lang];
+  for (const [page, fn] of Object.entries(pages)) {
+    const path = { ar: href(t.ar, page), en: href(t.en, page) };
+    const html = head(L, page, path) + header(L, page, path) + `<main id="main">${fn(L)}</main>` + footer(L) + end();
+    const out = join(ROOT, path[lang], "index.html");
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, html);
+    urls.push(path[lang]);
+  }
+}
+{
+  const L = t.ar, path = { ar: "/404.html", en: "/404.html" };
+  writeFileSync(join(ROOT, "404.html"), head(L, "home", path).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">') + header(L, "", { ar: "/", en: "/en/" }) + `<main id="main">${notFound(L)}</main>` + footer(L) + end());
+}
+writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${site.domain}${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+/* ملف التتبع مصدره src/assets/track.js، وينسخ هني. ما يتحمّل في الصفحات إلا إذا TRACK شغال */
+mkdirSync(join(ROOT, "assets", "js"), { recursive: true });
+copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.js"));
+writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /_source/\nDisallow: /_redirect-qissaclearance/\nSitemap: ${site.domain}/sitemap.xml\n`);
+console.log("تم بناء", urls.length, "صفحة في", ROOT, TRACK ? (GA4 ? `| التتبع شغال (${GA4})` : "| معاينة التتبع (بدون جوجل)") : "| بدون تتبع (ga4Id فاضي)");
