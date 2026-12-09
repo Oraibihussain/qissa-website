@@ -1,4 +1,4 @@
-/* قصة لإدارة الأعمال | الحركات والتفاعل */
+/* قصة لخدمات الأعمال | الحركات والتفاعل */
 (() => {
   const d = document, root = d.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
