@@ -15,6 +15,24 @@ if (GA4 && !/^G-[A-Z0-9]+$/.test(GA4)) throw new Error(`ga4Id غلط في conten
 const TRACK = Boolean(GA4) || process.env.TRACK_PREVIEW === "1";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// حماية المتصفح: GitHub Pages ما يسمح نضيف هيدرات، فنحط السياسة في <meta>.
+// تسمح بس بملفات الموقع نفسه، وخريطة جوجل، وتحليلات جوجل (لو انفعلت)، وفورم دخول الفريق.
+// أي مصدر خارجي جديد (سكربت، خط، iframe) لازم ينضاف هني وإلا المتصفح يمنعه.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https:",
+  "font-src 'self'",
+  "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+  "frame-src https://www.google.com",
+  "form-action 'self' https://qissa-team.qissa-clearance.workers.dev https://wa.me",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+const SECURITY_META = `<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">`;
 const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 const base = (L) => (L.lang === "ar" ? "" : "/en");
 const href = (L, page) => `${base(L)}/${page === "home" ? "" : page + "/"}`;
@@ -61,6 +79,7 @@ const head = (L, page, path) => {
 <html lang="${L.lang}" dir="${L.dir}">
 <head>
 <meta charset="utf-8">
+${SECURITY_META}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="facebook-domain-verification" content="bu4xl1va00he8e9znrv9tfwa9g3wci">
 <title>${esc(title)}</title>
