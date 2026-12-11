@@ -718,3 +718,7 @@ a.ccard:hover { transform: translateY(-4px); background: var(--yellow); }
 
 /* اللوجو الجديد: القاف دايماً يمين النص مثل الشعار المعتمد، حتى في الإنجليزي */
 html[dir="ltr"] .logo { flex-direction: row-reverse; }
+/* سطر «سابقًا قصة للتخليص» في الفوتر، وأزرار صفحة الاسم القديم */
+.ftr__brand p.ftr__former { margin-top: 10px; font-size: 13.5px; opacity: .8; }
+.ftr__grid .ftr__former a { padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.legal .hero__ctas { margin-top: 28px; }

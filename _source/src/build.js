@@ -7,7 +7,7 @@ import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "41"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "42"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -35,7 +35,8 @@ const SECURITY_META = `<meta http-equiv="Content-Security-Policy" content="${CSP
 <meta name="referrer" content="strict-origin-when-cross-origin">`;
 const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 const base = (L) => (L.lang === "ar" ? "" : "/en");
-const href = (L, page) => `${base(L)}/${page === "home" ? "" : page + "/"}`;
+const SLUG = { renamed: "qissa-clearance" }; // اسم الرابط لو يختلف عن اسم الصفحة
+const href = (L, page) => `${base(L)}/${page === "home" ? "" : (SLUG[page] || page) + "/"}`;
 
 /* ---------- الأيقونات ---------- */
 const I = {
@@ -69,11 +70,11 @@ const head = (L, page, path) => {
   const [title, desc] = L.meta[page] || L.meta.home;
   const arUrl = `${site.domain}${path.ar}`, enUrl = `${site.domain}${path.en}`;
   const self = L.lang === "ar" ? arUrl : enUrl;
-  const ld = page === "home" ? `<script type="application/ld+json">${JSON.stringify({
+  const ld = page === "home" || page === "renamed" ? `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "ProfessionalService", name: "Qissa Business Services", alternateName: ["قصة لخدمات الأعمال", "Qissa Clearance", "قصة للتخليص"],
     url: site.domain, logo: `${site.domain}/assets/img/qissa-logo.png`, image: `${site.domain}/assets/img/og-${L.lang}.png`,
     description: desc, areaServed: { "@type": "Country", name: "Bahrain" }, email: site.email,
-    telephone: `+${site.whatsapp}`, knowsLanguage: ["ar", "en"], sameAs: [site.instagram, "https://www.linkedin.com/company/qissa-clearancebh/", "https://maps.google.com/?cid=16254044247856478557", "https://www.bayt.com/en/company/qissa-clearance-2335036/"].filter(Boolean), foundingDate: "2018-02-01", founder: { "@type": "Person", name: "Husain Alaraibi", alternateName: "حسين العريبي", jobTitle: "CEO" }, hasMap: site.mapUrl, address: { "@type": "PostalAddress", streetAddress: "Office 51, Building 2791, Road 5764, Block 457", addressLocality: "Bu Quwah", addressCountry: "BH" }, geo: site.geo ? { "@type": "GeoCoordinates", latitude: site.geo[0], longitude: site.geo[1] } : undefined, openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "15:30" }],
+    telephone: `+${site.whatsapp}`, knowsLanguage: ["ar", "en"], sameAs: [site.instagram, "https://www.linkedin.com/company/qissabusiness/", "https://maps.google.com/?cid=16254044247856478557", "https://www.bayt.com/en/company/qissa-clearance-2335036/"].filter(Boolean), foundingDate: "2018-02-01", founder: { "@type": "Person", name: "Husain Alaraibi", alternateName: "حسين العريبي", jobTitle: "CEO" }, hasMap: site.mapUrl, address: { "@type": "PostalAddress", streetAddress: "Office 51, Building 2791, Road 5764, Block 457", addressLocality: "Bu Quwah", addressCountry: "BH" }, geo: site.geo ? { "@type": "GeoCoordinates", latitude: site.geo[0], longitude: site.geo[1] } : undefined, openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "15:30" }],
   })}</script>` : "";
   return `<!doctype html>
 <html lang="${L.lang}" dir="${L.dir}">
@@ -147,6 +148,7 @@ const footer = (L) => `<footer class="ftr">
     <div class="ftr__brand">
       <img class="ftr__logo" src="/assets/img/qissa-logo.png?v=3" alt="${esc(L.brand)}" width="120" height="150" loading="lazy">
       <p>${L.footer.about}</p>
+      <p class="ftr__former"><a href="${href(L, "renamed")}">${L.footer.formerly}</a></p>
     </div>
     <div>
       <h3>${L.footer.links}</h3>
@@ -481,13 +483,29 @@ ${pageHero(L, p.kicker, p.title, p.sub, true)}
 </section>`;
 };
 
+/* ---------- صفحة الاسم القديم: قصة للتخليص صارت قصة لخدمات الأعمال ---------- */
+const renamedPage = (L) => {
+  const r = L.renamed;
+  return `
+${pageHero(L, r.kicker, r.title, r.sub, true)}
+<section class="legal-sec">
+  <div class="wrap legal">
+    ${r.body.map((b) => `<p>${b}</p>`).join("\n    ")}
+    <div class="hero__ctas">
+      <a class="btn btn--yellow btn--lg" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a>
+      <a class="btn btn--navy btn--lg" href="${href(L, "services")}">${r.services}</a>
+    </div>
+  </div>
+</section>`;
+};
+
 const notFound = (L) => `<section class="phero phero--404"><div class="phero__bg" aria-hidden="true"><img src="/assets/img/qaf.png" alt=""></div><div class="wrap phero__in">
   <span class="kicker">404</span><h1 class="display phero__t">${L.notFound[0]}</h1><p class="phero__s">${L.notFound[1]}</p>
   <div class="hero__ctas"><a class="btn btn--yellow btn--lg" href="${href(L, "home")}">${L.notFound[2]}</a><a class="btn btn--ghost btn--lg" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a></div>
 </div></section>`;
 
 /* ---------- الكتابة ---------- */
-const pages = { home, services: servicesPage, about: aboutPage, contact: contactPage, privacy: privacyPage };
+const pages = { home, services: servicesPage, about: aboutPage, contact: contactPage, privacy: privacyPage, renamed: renamedPage };
 const urls = [];
 for (const lang of ["ar", "en"]) {
   const L = t[lang];
