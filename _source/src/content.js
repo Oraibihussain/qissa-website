@@ -6,7 +6,7 @@ export const site = {
   whatsapp: "97338177593",            // ← رقم الواتساب بدون + وبدون مسافات
   phoneDisplay: "38177593",           // ← الرقم مثل ما يطلع للزوار: متصل بدون مسافات ولا (973+)
   email: "info@qissabusiness.com",   // ← الإيميل الرسمي (تأكد منه)
-  instagram: "https://www.instagram.com/qissaclearance/", // ← رابط إنستقرام، إذا فاضي ما يطلع
+  instagram: "https://www.instagram.com/qissabusiness/", // ← رابط إنستقرام، إذا فاضي ما يطلع
   // موقع المكتب في قوقل ماب (بو قوة)
   mapUrl: "https://www.google.com/maps/dir/?api=1&destination=26.1884538,50.506003&destination_place_id=ChIJiXg_AACxST4RXXn3NCD3keE",
   mapEmbed: "https://www.google.com/maps?q=26.1884538,50.506003&z=16&hl=ar&output=embed",
@@ -34,6 +34,7 @@ export const t = {
       services: ["خدمات الشركات في البحرين | قصة لخدمات الأعمال", "تصفّح خدمات التأسيس وتجديد السجل وتصاريح العمل وبرامج تمكين والتأمينات والتسجيل في ضريبة القيمة المضافة."],
       about: ["من نحن | قصة لخدمات الأعمال في البحرين", "تعرّف على قصة لخدمات الأعمال وكيف نرافق أصحاب الأعمال من تأسيس شركاتهم إلى متابعة معاملاتهم لدى الجهات المختصة في البحرين."],
       contact: ["تواصل معنا | قصة لخدمات الأعمال", "تواصل مع فريق قصة عبر واتساب للاستفسار عن معاملتك، أو اطّلع على عنوان المكتب وساعات العمل في البحرين."],
+      renamed: ["قصة للتخليص صارت قصة لخدمات الأعمال | Qissa Clearance", "قصة للتخليص (Qissa Clearance) أصبح اسمها قصة لخدمات الأعمال. نفس الفريق ونفس الخدمات ونفس رقم الواتساب، في مكتبنا في بو قوة."],
       privacy: ["سياسة الخصوصية | قصة لخدمات الأعمال", "كيف يتعامل موقع قصة لخدمات الأعمال مع بياناتك: نموذج التواصل والواتساب، والكوكيز التحليلية بعد موافقتك، وحقوقك وطرق التواصل معنا."],
     },
     nav: { home: "الرئيسية", services: "خدماتنا", about: "من نحن", process: "طريقة العمل", faq: "الأسئلة الشائعة", contact: "تواصل معنا" },
@@ -178,6 +179,18 @@ export const t = {
       contactT: "تواصل",
       rights: "جميع الحقوق محفوظة.",
       privacy: "سياسة الخصوصية",
+      formerly: "سابقًا «قصة للتخليص»",
+    },
+    renamed: {
+      kicker: "اسمنا الجديد",
+      title: "قصة للتخليص صارت قصة لخدمات الأعمال",
+      sub: "نفس الفريق ونفس الخدمات، باسم يعبّر عن كل ما نقدّمه لأصحاب الأعمال في البحرين.",
+      body: [
+        "إذا كنت تعرفنا باسم «قصة للتخليص» (Qissa Clearance)، فأنت في المكان الصحيح. في ديسمبر 2026 أصبح اسمنا الرسمي «قصة لخدمات الأعمال» (Qissa Business Services).",
+        "لم يتغيّر شيء في تعاملك معنا: نفس الفريق، ونفس رقم الواتساب 38177593، ونفس المكتب في بو قوة. وموقعنا القديم qissaclearance.com ينقلك تلقائيًا إلى هذا الموقع.",
+        "نخدم أصحاب الأعمال في البحرين منذ 2018، وأنجزنا أكثر من 800 مشروع، من تأسيس الشركات إلى السجلات والتراخيص وتصاريح العمل ومتابعة المعاملات الحكومية.",
+      ],
+      services: "تصفّح خدماتنا",
     },
     privacy: {
       kicker: "الخصوصية",
@@ -265,6 +278,7 @@ export const t = {
       services: ["Business Services in Bahrain | Qissa Business Services", "Explore company setup, CR renewals, work permits, Tamkeen applications, social insurance and VAT registration support."],
       about: ["About Qissa Business Services | Bahrain", "Meet Qissa Business Services and learn how we help business owners in Bahrain, from setting up a company to managing applications and renewals."],
       contact: ["Contact Qissa Business Services | Bahrain", "Contact Qissa on WhatsApp about your business request, or find our office address, directions and opening hours in Bahrain."],
+      renamed: ["Qissa Clearance is now Qissa Business Services", "Qissa Clearance (قصة للتخليص) is now Qissa Business Services. Same team, same services and the same WhatsApp number, at our office in Bu Quwah."],
       privacy: ["Privacy Policy | Qissa Business Services", "How the Qissa Business Services website handles your data: the contact form and WhatsApp, analytics cookies only with your consent, and your rights."],
     },
     nav: { home: "Home", services: "Services", about: "About", process: "How it works", faq: "FAQ", contact: "Contact" },
@@ -409,6 +423,18 @@ export const t = {
       contactT: "Contact",
       rights: "All rights reserved.",
       privacy: "Privacy policy",
+      formerly: "Formerly Qissa Clearance",
+    },
+    renamed: {
+      kicker: "Our new name",
+      title: "Qissa Clearance is now Qissa Business Services",
+      sub: "Same team, same services, with a name that reflects everything we do for business owners in Bahrain.",
+      body: [
+        "If you know us as Qissa Clearance (قصة للتخليص), you are in the right place. In December 2026 our official name became Qissa Business Services (قصة لخدمات الأعمال).",
+        "Nothing has changed in how you work with us: the same team, the same WhatsApp number (38177593) and the same office in Bu Quwah. Our old website, qissaclearance.com, now brings you here automatically.",
+        "We have served business owners in Bahrain since 2018 and completed more than 800 projects, from company formation to commercial registrations, licences, work permits and government applications.",
+      ],
+      services: "Explore our services",
     },
     privacy: {
       kicker: "Privacy",
