@@ -7,7 +7,7 @@ import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "45"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "46"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -265,8 +265,8 @@ const home = (L) => {
       </div>
     </div>
     <div class="hero__art" aria-hidden="true" data-entities="${esc(JSON.stringify(L.entities.map(([ic, a, b]) => [I[ic], a, b])))}">
-      <div class="orbit orbit--1"><i></i></div>
-      <div class="orbit orbit--2"><i></i><i></i></div>
+      <div class="orbit orbit--1"><div class="orbit__r"><i></i></div></div>
+      <div class="orbit orbit--2"><div class="orbit__r"><i></i><i></i></div></div>
       <div class="hero__glow"></div>
       <img class="hero__q" src="/assets/img/qaf.png" alt="" width="480" height="1050">
       ${L.entities.slice(0, 3).map(([ic, a, b], i) => `<div class="chip chip--${i + 1}"><span class="chip__ic">${icon(ic)}</span><span><b>${a}</b><small>${b}</small></span></div>`).join("")}
