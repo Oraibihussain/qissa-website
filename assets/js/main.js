@@ -21,7 +21,7 @@
     let next = chips.length, inView = true;
     if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(art);
     if (list.length > chips.length) setInterval(() => {
-      if (d.hidden || !inView || art.classList.contains("is-paused")) return;
+      if (d.hidden || !inView) return;
       chips.forEach((c, i) => {
         const item = list[next++ % list.length];
         setTimeout(() => {
@@ -55,19 +55,7 @@
     size(); place(t0 + LAP * .08);
     addEventListener("resize", size);
     if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(art);
-    /* إذا المؤشر على بطاقة: البطاقات والدائرة الكبيرة يوقفون، ويكملون من نفس المكان */
-    let held = 0, heldAt = 0;
-    const hold = (on) => {
-      art.classList.toggle("is-paused", on);
-      if (on) heldAt = performance.now(); else if (heldAt) { held += performance.now() - heldAt; heldAt = 0; }
-    };
-    cs.forEach((c) => {
-      c.addEventListener("mouseenter", () => hold(true));
-      c.addEventListener("mouseleave", () => hold(false));
-      c.addEventListener("focus", () => hold(true));
-      c.addEventListener("blur", () => hold(false));
-    });
-    if (!reduce) { const loop = (now) => { if (seen && !heldAt) place(now - held); requestAnimationFrame(loop); }; requestAnimationFrame(loop); t0 -= LAP * .08; }
+    if (!reduce) { const loop = (now) => { if (seen) place(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop); t0 -= LAP * .08; }
   }
 
   /* الهيدر: يصير صلب بعد النزول، ويختفي وقت النزول السريع */
