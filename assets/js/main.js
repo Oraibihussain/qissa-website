@@ -58,6 +58,20 @@
     if (!reduce) { const loop = (now) => { if (seen) place(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop); t0 -= LAP * .08; }
   }
 
+  /* القاف يطفو: موجتين جيبيتين بسرعات مختلفة، فالحركة متصلة وناعمة وما توقف ولا تدور */
+  const qf = d.querySelectorAll(".hero__q > *");
+  if (qf.length && !reduce) {
+    const t0 = performance.now();
+    const float = (now) => {
+      const t = (now - t0) / 1000;
+      const x = Math.sin(t * 0.55) * 7, y = Math.sin(t * 0.8 + 1) * 6 - 5;
+      const v = `${x.toFixed(2)}px ${y.toFixed(2)}px`;
+      qf.forEach((el) => { el.style.translate = v; });
+      requestAnimationFrame(float);
+    };
+    requestAnimationFrame(float);
+  }
+
   /* الهيدر: يصير صلب بعد النزول، ويختفي وقت النزول السريع */
   const hdr = d.querySelector("[data-hdr]");
   let lastY = 0;
