@@ -130,7 +130,7 @@ export const services = {
     {
       id: "formation", icon: "build", tag: "Formation",
       title: "Company Formation",
-      short: "We help you choose a business activity and legal structure and prepare your registration application.",
+      short: "Sole proprietorship, company or foreign branch. We help you choose a business activity and legal structure and prepare your registration application.",
       lead: "We help you choose a business activity and legal structure, prepare your registration application, track its progress and explain any additional requirements.",
       items: [
         "Sole proprietorship registration",

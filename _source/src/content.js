@@ -172,7 +172,7 @@ export const t = {
         send: "متابعة إلى واتساب",
         msgIntro: "السلام عليكم، عندي استفسار بخصوص خدماتكم في قصة.",
       },
-      cards: { whatsapp: "واتساب", phone: "اتصال", email: "البريد الإلكتروني", hours: "ساعات العمل بتوقيت البحرين", hoursVal: "الأحد–الخميس: 9:00 ص–3:30 م", address: "مكتب 51، مبنى 2791، طريق 5764، مجمع 457، بو قوة، مملكة البحرين", directions: "الاتجاهات إلى المكتب", mapTitle: "زورونا في مكتبنا", instagram: "إنستغرام", map: "موقعنا" },
+      cards: { whatsapp: "واتساب", phone: "اتصال", email: "البريد الإلكتروني", hours: "ساعات العمل بتوقيت البحرين", hoursVal: "الأحد–الخميس: 8:00 ص–4:00 م", address: "مكتب 51، مبنى 2791، طريق 5764، مجمع 457، بو قوة، مملكة البحرين", directions: "الاتجاهات إلى المكتب", mapTitle: "زورونا في مكتبنا", instagram: "إنستغرام", map: "موقعنا" },
     },
     footer: {
       about: "الأقرب لك. مكتب محترف معتمد لتأسيس الشركات وتخليص معاملاتها في البحرين.",
@@ -277,7 +277,7 @@ export const t = {
     otherShort: "ع",
     brand: "Qissa Business Services",
     meta: {
-      home: ["Qissa Business Services | Company Formation & Business Services in Bahrain", "Set up your business in Bahrain with Qissa and get help managing commercial registration, licences, work permits and government applications."],
+      home: ["Qissa Business Services | Accredited Company Formation & Government Services in Bahrain", "Set up your business in Bahrain with Qissa and get help managing commercial registration, licences, work permits and government applications."],
       services: ["Business Services in Bahrain | Qissa Business Services", "Explore company setup, CR renewals, work permits, Tamkeen applications, social insurance and VAT registration support."],
       about: ["About Qissa Business Services | Bahrain", "Meet Qissa Business Services and learn how we help business owners in Bahrain, from setting up a company to managing applications and renewals."],
       contact: ["Contact Qissa Business Services | Bahrain", "Contact Qissa on WhatsApp about your business request, or find our office address, directions and opening hours in Bahrain."],
@@ -289,8 +289,11 @@ export const t = {
     cta: { whatsapp: "Chat on WhatsApp", services: "Explore our services", start: "Discuss your request", more: "Details" },
     hero: {
       eyebrow: "The leading support partner for companies in the Kingdom of Bahrain",
-      title: ["Company paperwork, <span class=\"hl\">handled.</span>", "From formation to expansion."],
-      sub: "We help you set up your business in Bahrain and manage your commercial registration (CR), licences and work permit applications. If an application is returned, we explain what needs to change and help you resubmit it.",
+      cert: "Professional office officially accredited by the Ministry of Industry and Commerce",
+      title: ["We set up your <span class=\"hl\">company,</span>", "and handle all your paperwork."],
+      sub: "An accredited professional office for company formation in Bahrain: sole proprietorship, company, or branch of a foreign company. After formation, we handle all your company's government paperwork: CR renewals and amendments, work permits, Tamkeen programmes, social insurance and municipal licences.",
+      start: "Start your company",
+      secondary: "Government services",
       scroll: "Scroll",
       chipsLabel: "Examples of requests we handle",
     },
@@ -303,7 +306,7 @@ export const t = {
       ["shop", "Ministry of Municipalities Affairs and Agriculture", "Signboard licence · Under review"],
       ["health", "Ministry of Health", "Health approval · Under review"],
     ],
-    marquee: ["Company formation", "CR renewals", "Work permits", "Tamkeen programmes", "Social insurance", "Municipal licences", "VAT registration", "Branch registration"],
+    marquee: ["Company formation", "Government services", "CR renewals", "Work permits", "Tamkeen programmes", "Social insurance", "Municipal licences", "VAT registration", "Branch registration"],
     servicesSec: {
       kicker: "Services",
       title: "How we can help your business",
@@ -360,7 +363,7 @@ export const t = {
     startup: {
       kicker: "Company formation",
       title: "Starting a business in Bahrain?",
-      lead: "We're your best choice for setting up a company in the Kingdom of Bahrain. We help you choose a business activity and legal structure, identify the documents and licences you need, and follow them up with you until you're open for business.",
+      lead: "As a professional office accredited by the Ministry of Industry and Commerce, we set up your sole proprietorship, company or foreign company branch in Bahrain. We help you choose a business activity and legal structure, identify the documents and licences you need, and follow them up with you until you're open for business.",
       points: [
         "We choose the right activity and legal structure with you",
         "We follow up on your CR application and help with the corporate banking steps",
@@ -416,10 +419,10 @@ export const t = {
         send: "Continue to WhatsApp",
         msgIntro: "Hello, I have a question about Qissa Business Services services.",
       },
-      cards: { whatsapp: "WhatsApp", phone: "Call", email: "Email", hours: "Office hours (Bahrain time)", hoursVal: "Sunday–Thursday, 9:00 am–3:30 pm", address: "Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain", directions: "Get directions to our office", mapTitle: "Visit our office", instagram: "Instagram", map: "Find us" },
+      cards: { whatsapp: "WhatsApp", phone: "Call", email: "Email", hours: "Office hours (Bahrain time)", hoursVal: "Sunday–Thursday, 8:00 am–4:00 pm", address: "Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain", directions: "Get directions to our office", mapTitle: "Visit our office", instagram: "Instagram", map: "Find us" },
     },
     footer: {
-      about: "Company formation and government services support for businesses in Bahrain.",
+      about: "Closer to you. An accredited professional office for company formation and government services in Bahrain.",
       links: "Links",
       servicesT: "Featured services",
       allServices: "View all services",
