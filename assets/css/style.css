@@ -749,3 +749,13 @@ html[dir="ltr"] .logo { flex-direction: row-reverse; }
 /* البطاقات روابط لصفحة الخدمة */
 a.chip { color: inherit; text-decoration: none; cursor: pointer; transition: background .25s, border-color .25s, box-shadow .25s; }
 a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); border-color: rgba(253, 181, 21, .6); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .6), 0 0 0 3px rgba(253, 181, 21, .18); outline: none; }
+
+/* القاف في النص: حاوية للصورة واللمعة، واللمعة تمر عليه بالقطري كل ٥ ثواني */
+.hero__q { aspect-ratio: 480 / 1050; }
+.hero__q img { display: block; width: 100%; height: 100%; }
+.hero__shine { position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url(/assets/img/qaf.png) center / 100% 100% no-repeat; mask: url(/assets/img/qaf.png) center / 100% 100% no-repeat;
+  background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, .15) 45%, rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, .15) 55%, transparent 60%) 100% 100% / 300% 300% no-repeat;
+  animation: qShine 5s ease-in-out infinite 2.6s; }
+@keyframes qShine { 0% { background-position: 100% 100%; } 32%, 100% { background-position: 0% 0%; } }
+@media (prefers-reduced-motion: reduce) { .hero__shine { animation: none; opacity: 0; } }
