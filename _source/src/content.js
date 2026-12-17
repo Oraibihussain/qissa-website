@@ -429,6 +429,7 @@ export const t = {
         ["Professionalism", "We check documents before submission, track the application and respond to any issues the authority raises."],
         ["Respect for your time", "We tell you what we need from you from the start, and handle submission and follow-up to spare you repeated visits."],
       ],
+      trust: "We’re proud to be a <b>professional office</b> trusted by the <b>Ministry of Industry and Commerce</b>.",
       nameTitle: "Why did we choose the name “Qissa”?",
       nameText: "Qissa means “story” in Arabic, and every business has a story written by its owners. We chose the name because we accompany business owners through meaningful milestones, from setting up the company to hiring the first employee or opening a new branch. Our logo is inspired by qāf (ق), the first letter of Qissa in Arabic.",
     },
