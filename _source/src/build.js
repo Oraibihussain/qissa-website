@@ -7,7 +7,7 @@ import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "43"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "44"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -314,8 +314,13 @@ ${startupBlock(L)}
       <button class="rnd" data-scroll="1" aria-label="next">${icon("arrow", "ic ic--dir")}</button>
     </div>
   </div>
-  <div class="scen__track" data-track>
-    ${L.scenarios.items.map(([a, b, lk, msg], i) => `<article class="scard${i % 3 === 1 ? " scard--y" : i % 3 === 2 ? " scard--n" : ""}">
+  <div class="scen__track" data-track${L.scenarios.faqs ? " data-shuffle" : ""}>
+    ${L.scenarios.faqs ? L.scenarios.faqs.map(([c, q, ans], i) => `<article class="scard scard--faq${i % 3 === 1 ? " scard--y" : i % 3 === 2 ? " scard--n" : ""}">
+      <span class="scard__cat">${c}</span>
+      <h3>${q}</h3>
+      <p>${ans}</p>
+      <a href="${wa(L.waDefault)}" target="_blank" rel="noopener" class="scard__cta">${L.cta.whatsapp}${icon("arrow", "ic ic--dir")}</a>
+    </article>`).join("") : L.scenarios.items.map(([a, b, lk, msg], i) => `<article class="scard${i % 3 === 1 ? " scard--y" : i % 3 === 2 ? " scard--n" : ""}">
       <span class="scard__q">“</span>
       <h3>${a}</h3>
       <p>${b}</p>
@@ -323,6 +328,7 @@ ${startupBlock(L)}
       <a href="${wa(msg || L.waDefault)}" target="_blank" rel="noopener" class="scard__cta">${L.cta.whatsapp}${icon("arrow", "ic ic--dir")}</a>
     </article>`).join("")}
   </div>
+  ${L.scenarios.faqs ? `<script>(()=>{const t=document.querySelector("[data-shuffle]");if(!t)return;const c=[...t.children];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}c.forEach((e,i)=>{e.classList.remove("scard--y","scard--n");if(i%3===1)e.classList.add("scard--y");else if(i%3===2)e.classList.add("scard--n");t.appendChild(e)})})()</script>` : ""}
 </section>
 
 <section class="sec sec--navy process" id="process">
