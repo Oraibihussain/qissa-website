@@ -730,3 +730,11 @@ html[dir="ltr"] .logo { flex-direction: row-reverse; }
 @keyframes certBlink{0%,100%{opacity:1;box-shadow:0 0 18px rgba(253,185,19,.35)}50%{opacity:.35;box-shadow:none}}
 @keyframes certPulse{0%{box-shadow:0 0 0 0 rgba(253,185,19,.7)}100%{box-shadow:0 0 0 12px rgba(253,185,19,0)}}
 @media (prefers-reduced-motion:reduce){.cert,.cert__dot{animation:none}}
+
+/* أسئلة أصحاب الأعمال: بطاقات سؤال وجواب تطلع عشوائي */
+.scard--faq{min-height:380px}
+.scard__cat{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(253,181,21,.18);color:var(--navy);margin-bottom:16px}
+.scard--y .scard__cat{background:rgba(255,255,255,.45)}
+.scard--n .scard__cat{background:rgba(253,181,21,.2);color:var(--yellow)}
+.scard--faq h3{font-size:22px;line-height:1.45}
+.scard--faq p{font-size:15.5px;line-height:1.8}
