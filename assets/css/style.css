@@ -120,9 +120,9 @@ ul, ol { list-style: none; }
 .orbit__r { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed rgba(253, 181, 21, .35); animation: spin 38s linear infinite; }
 .orbit--2 .orbit__r { border-style: solid; border-color: rgba(255, 255, 255, .1); animation-direction: reverse; }
 /* الدائرة الثالثة الأصغر: معيّن أبيض صغير، مع عقارب الساعة بنفس السرعة */
-.orbit--3 { inset: 38%; }
-.orbit--3 .orbit__r { border-style: solid; border-color: rgba(255, 255, 255, .45); animation-duration: 28s; }
-.orbit.orbit--3 i { width: 6px; height: 6px; top: -3px; left: calc(50% - 3px); border-radius: 2px; background: #fff; box-shadow: 0 0 10px #fff; }
+.orbit--3 { inset: 34%; }
+.orbit--3 .orbit__r { border-style: solid; border-color: rgba(255, 255, 255, .18); animation-duration: 28s; }
+.orbit.orbit--3 i { width: 6px; height: 6px; top: -3px; left: calc(50% - 3px); border-radius: 2px; background: rgba(255, 255, 255, .55); box-shadow: 0 0 8px rgba(255, 255, 255, .35); }
 .orbit i { position: absolute; top: -7px; left: calc(50% - 7px); width: 14px; height: 14px; background: var(--yellow); transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 22px var(--yellow); }
 .orbit--2 i { width: 9px; height: 9px; top: -5px; left: calc(50% - 5px); background: #fff; box-shadow: 0 0 14px #fff; }
 .orbit--2 i + i { top: auto; bottom: -5px; background: var(--yellow); }
