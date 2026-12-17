@@ -7,7 +7,7 @@ import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "55"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "56"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -200,15 +200,20 @@ ${TRACK ? `<script src="/assets/js/track.js?v=${V}" data-ga4="${esc(GA4)}" defer
 </html>`;
 
 const kicker = (s) => `<span class="kicker">${s}</span>`;
-const pageHero = (L, k, title, sub, compact) => `<section class="phero${compact ? " phero--compact" : ""}">
+const pageHero = (L, k, title, sub, compact, extra = "") => `<section class="phero${compact ? " phero--compact" : ""}">
   <div class="phero__bg" aria-hidden="true"><img src="/assets/img/qaf.png" alt=""></div>
   <div class="wrap phero__in">
     ${kicker(k)}
     <h1 class="display phero__t" data-split>${title}</h1>
     ${sub ? `<p class="phero__s" data-reveal>${sub}</p>` : ""}
+    ${extra}
   </div>
 </section>`;
 
+
+/* ختم «مكتب محترف» مع لمعة تمر عليه (بدون رقم السجل بقرار حسين) */
+const SEAL = `<span class="mseal" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="#fdb515" stroke-opacity=".55" stroke-width="1.5"/><circle cx="100" cy="100" r="92" fill="#1f2a44"/><circle cx="100" cy="100" r="88" fill="none" stroke="#fdb515" stroke-width="7"/><circle cx="100" cy="100" r="76" fill="none" stroke="#fdb515" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="4 4"/><g fill="#fdb515">${[-2, -1, 0, 1, 2].map((k) => `<path transform="translate(${100 + k * 13} ${62 - (k === 0 ? 4 : Math.abs(k) === 1 ? 2.5 : 0)}) scale(.55)" d="M0-9 2.6-3 9-2.8 4-1 5.6 7 0 3 -5.6 7 -4 -1 -9-2.8 -2.6-3Z"/>`).join("")}</g><text x="100" y="108" text-anchor="middle" fill="#fff" font-size="24" font-weight="800" font-family="inherit">مكتب محترف</text><text x="100" y="132" text-anchor="middle" fill="#fdb515" font-size="8.6" font-weight="700" letter-spacing="2" font-family="inherit">PROFESSIONAL OFFICE</text></svg><span class="mseal__shine"></span></span>`;
+const trustRow = (t) => `<div class="trust" data-reveal>${SEAL}<p class="trust__t">${t}</p></div>`;
 
 /* ---------- قسم المؤسس ---------- */
 const founderBlock = (L, dark) => `<section class="sec founder${dark ? " founder--dark" : ""}" id="founder">
@@ -404,7 +409,7 @@ ${band(L)}`;
 const aboutPage = (L) => {
   const a = L.about;
   return `
-${pageHero(L, a.kicker, a.title, a.lead)}
+${pageHero(L, a.kicker, a.title, a.lead, false, a.trust ? trustRow(a.trust) : "")}
 <section class="sec">
   <div class="wrap mv">
     ${a.blocks.map(([h, p], i) => `<div class="mv__c${i ? " mv__c--y" : ""}" data-reveal style="--d:${i * 0.1}s"><span class="kicker">${h}</span><p class="display">${p}</p></div>`).join("")}
