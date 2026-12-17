@@ -7,7 +7,7 @@ import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "47"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "48"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -37,6 +37,9 @@ const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t
 const base = (L) => (L.lang === "ar" ? "" : "/en");
 const SLUG = { renamed: "qissa-clearance" }; // اسم الرابط لو يختلف عن اسم الصفحة
 const href = (L, page) => `${base(L)}/${page === "home" ? "" : (SLUG[page] || page) + "/"}`;
+// بطاقات الجهات حول القاف: كل أيقونة توصل لقسم خدمتها في صفحة الخدمات
+const SVC_BY_ICON = { doc: "moic", people: "labour", build: "labour", growth: "tamkeen", shield: "sio", shop: "municipality", health: "health" };
+const svcLink = (L, ic) => `${href(L, "services")}#${SVC_BY_ICON[ic] || ""}`.replace(/#$/, "");
 
 /* ---------- الأيقونات ---------- */
 const I = {
@@ -264,13 +267,13 @@ const home = (L) => {
         <a class="btn btn--ghost btn--lg" href="${href(L, "services")}"><span>${h.secondary || L.cta.services}</span>${icon("arrow", "ic ic--dir")}</a>
       </div>
     </div>
-    <div class="hero__art" aria-hidden="true" data-entities="${esc(JSON.stringify(L.entities.map(([ic, a, b]) => [I[ic], a, b])))}">
-      <div class="orbit orbit--1"><div class="orbit__r"><i></i></div></div>
-      <div class="orbit orbit--2"><div class="orbit__r"><i></i><i></i></div></div>
-      <div class="orbit orbit--3"><div class="orbit__r"><i></i></div></div>
-      <div class="hero__glow"></div>
-      <img class="hero__q" src="/assets/img/qaf.png" alt="" width="480" height="1050">
-      ${L.entities.slice(0, 3).map(([ic, a, b], i) => `<div class="chip chip--${i + 1}"><span class="chip__ic">${icon(ic)}</span><span><b>${a}</b><small>${b}</small></span></div>`).join("")}
+    <div class="hero__art" data-entities="${esc(JSON.stringify(L.entities.map(([ic, a, b]) => [I[ic], a, b, svcLink(L, ic)])))}">
+      <div class="orbit orbit--1" aria-hidden="true"><div class="orbit__r"><i></i></div></div>
+      <div class="orbit orbit--2" aria-hidden="true"><div class="orbit__r"><i></i><i></i></div></div>
+      <div class="orbit orbit--3" aria-hidden="true"><div class="orbit__r"><i></i></div></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <img class="hero__q" src="/assets/img/qaf.png" alt="" aria-hidden="true" width="480" height="1050">
+      ${L.entities.slice(0, 3).map(([ic, a, b], i) => `<a class="chip chip--${i + 1}" href="${svcLink(L, ic)}"><span class="chip__ic">${icon(ic)}</span><span><b>${a}</b><small>${b}</small></span></a>`).join("")}
     </div>
   </div>
   <div class="hero__scroll" aria-hidden="true"><span></span>${h.scroll}</div>

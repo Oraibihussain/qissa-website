@@ -121,8 +121,8 @@ ul, ol { list-style: none; }
 .orbit--2 .orbit__r { border-style: solid; border-color: rgba(255, 255, 255, .1); animation-direction: reverse; }
 /* الدائرة الثالثة الأصغر: معيّن أبيض صغير، مع عقارب الساعة بنفس السرعة */
 .orbit--3 { inset: 33%; }
-.orbit--3 .orbit__r { border-style: solid; border-color: rgba(255, 255, 255, .08); }
-.orbit--3 i { width: 9px; height: 9px; top: -5px; left: calc(50% - 5px); background: #fff; box-shadow: 0 0 14px #fff; }
+.orbit--3 .orbit__r { border-style: solid; border-color: rgba(255, 255, 255, .08); animation-duration: 28s; }
+.orbit--3 i { width: 6px; height: 6px; top: -3px; left: calc(50% - 3px); border-radius: 2px; background: #fff; box-shadow: 0 0 10px #fff; }
 .orbit i { position: absolute; top: -7px; left: calc(50% - 7px); width: 14px; height: 14px; background: var(--yellow); transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 22px var(--yellow); }
 .orbit--2 i { width: 9px; height: 9px; top: -5px; left: calc(50% - 5px); background: #fff; box-shadow: 0 0 14px #fff; }
 .orbit--2 i + i { top: auto; bottom: -5px; background: var(--yellow); }
@@ -745,3 +745,8 @@ html[dir="ltr"] .logo { flex-direction: row-reverse; }
 .scard--n .scard__cat{background:rgba(253,181,21,.2);color:var(--yellow)}
 .scard--faq h3{font-size:22px;line-height:1.45}
 .scard--faq p{font-size:15.5px;line-height:1.8}
+
+/* البطاقات روابط لصفحة الخدمة، ووقت التأشير عليها توقف هي والدائرة الكبيرة */
+a.chip { color: inherit; text-decoration: none; cursor: pointer; transition: background .25s, border-color .25s, box-shadow .25s; }
+a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); border-color: rgba(253, 181, 21, .6); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .6), 0 0 0 3px rgba(253, 181, 21, .18); outline: none; }
+.hero__art.is-paused .orbit--1 .orbit__r { animation-play-state: paused; }
