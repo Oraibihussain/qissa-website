@@ -7,7 +7,7 @@ import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "42"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "43"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -256,11 +256,12 @@ const home = (L) => {
   <div class="wrap hero__in">
     <div class="hero__copy">
       ${kicker(h.eyebrow)}
+      ${h.cert ? `<span class="cert"><span class="cert__dot"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>${h.cert}</span>` : ""}
       <h1 class="display hero__t">${h.title.map((l, i) => `<span class="line"><span class="line__in${i === h.highlight ? " hl" : ""}">${l}</span></span>`).join("")}</h1>
       <p class="hero__s">${h.sub}</p>
       <div class="hero__ctas">
-        <a class="btn btn--yellow btn--lg" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.start}</span></a>
-        <a class="btn btn--ghost btn--lg" href="${href(L, "services")}"><span>${L.cta.services}</span>${icon("arrow", "ic ic--dir")}</a>
+        <a class="btn btn--yellow btn--lg" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${h.start || L.cta.start}</span></a>
+        <a class="btn btn--ghost btn--lg" href="${href(L, "services")}"><span>${h.secondary || L.cta.services}</span>${icon("arrow", "ic ic--dir")}</a>
       </div>
     </div>
     <div class="hero__art" aria-hidden="true" data-entities="${esc(JSON.stringify(L.entities.map(([ic, a, b]) => [I[ic], a, b])))}">
