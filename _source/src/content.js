@@ -41,7 +41,6 @@ export const t = {
     menu: "القائمة الرئيسية",
     cta: { whatsapp: "كلّمنا واتساب", services: "تصفّح خدماتنا", start: "تحدّث معنا عن معاملتك", more: "التفاصيل" },
     hero: {
-      eyebrow: "المساند الأبرز للشركات والمؤسسات في مملكة البحرين",
       cert: "مكتب محترف معتمد رسميًا من وزارة الصناعة والتجارة",
       title: ["نأسّس <span class=\"hl\">شركتك،</span>", "ونخلّص كل معاملاتك."],
       sub: "مكتب محترف معتمد لتأسيس الشركات في البحرين: مؤسسة فردية، أو شركة، أو فرع لشركة أجنبية. وبعد التأسيس نخلّص كل معاملات شركتك الحكومية: تجديد السجل وتعديله، وتصاريح العمالة، وبرامج تمكين، والتأمينات والبلدية.",
@@ -288,7 +287,6 @@ export const t = {
     menu: "Main menu",
     cta: { whatsapp: "Chat on WhatsApp", services: "Explore our services", start: "Discuss your request", more: "Details" },
     hero: {
-      eyebrow: "The leading support partner for companies in the Kingdom of Bahrain",
       cert: "Professional office officially accredited by the Ministry of Industry and Commerce",
       title: ["We set up your <span class=\"hl\">company,</span>", "and handle all your paperwork."],
       sub: "An accredited professional office for company formation in Bahrain: sole proprietorship, company, or branch of a foreign company. After formation, we handle all your company's government paperwork: CR renewals and amendments, work permits, Tamkeen programmes, social insurance and municipal licences.",
