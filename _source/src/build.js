@@ -255,7 +255,7 @@ const home = (L) => {
   <div class="hero__grid" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <div class="hero__copy">
-      ${kicker(h.eyebrow)}
+      ${h.eyebrow ? kicker(h.eyebrow) : ""}
       ${h.cert ? `<span class="cert"><span class="cert__dot"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>${h.cert}</span>` : ""}
       <h1 class="display hero__t">${h.title.map((l, i) => `<span class="line"><span class="line__in${i === h.highlight ? " hl" : ""}">${l}</span></span>`).join("")}</h1>
       <p class="hero__s">${h.sub}</p>
