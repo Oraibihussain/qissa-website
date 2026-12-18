@@ -72,8 +72,22 @@ def link_first(blocks, needle, url):
                 return True
     return False
 
-# أسئلة تنشال بقرار حسين (١٨ ديسمبر): الديوان نفسه كتب عليها «يحتاج تحقق»
-DROP_FAQ = {"How do I check my visa or work permit status?"}
+# تعديلات معتمدة من حسين والديوان (١٨ ديسمبر) فوق ملفات الديوان
+# ٣) صيغة «معتمد» موحدة مثل الرئيسية
+TEXT_FIX = [
+    ("مكتب محترف معتمد", "مكتب محترف معتمد لدى وزارة الصناعة والتجارة"),
+    ("an accredited professional office", "an accredited professional office with the Ministry of Industry and Commerce"),
+]
+# ٤) سؤال الاستعلام عن التصريح أونلاين (تأكد منه الديوان من البوابة الوطنية)
+CHECK_AR = ("كيف أتحقق من صلاحية تصريح العمل أونلاين؟", "يستطيع العامل الاطلاع على حالة تصريحه وصلاحيته من «بوابة العامل الأجنبي» في موقع هيئة تنظيم سوق العمل lmra.gov.bh، بإدخال الرقم الشخصي وتاريخ انتهاء الجواز. أدخل بياناتك في موقع الهيئة مباشرة، فنحن لا نطلبها في موقعنا.")
+CHECK_EN = ("How can I check my work permit online?", "Workers can check their permit's status and validity on the LMRA's Expatriate Portal at lmra.gov.bh by entering their personal number and passport expiry date. Enter your details on the LMRA site directly; we never ask for them on ours.")
+FAQ_REPLACE = {"How do I check my visa or work permit status?": CHECK_EN}
+FAQ_INSERT_AFTER = {"كم رسوم تصريح العمل في البحرين؟": CHECK_AR}
+# ٢) صفحة السجل التجاري: سؤال الغرامة يربط بوضوح لدليل الغرامة
+FAQ_LINK = {
+    "ما غرامة تأخير تجديد السجل التجاري؟": ' <a href="/guides/cr-renewal-late-fine/">اقرأ دليل غرامة التأخير بالمبالغ والتفاصيل</a>',
+    "Is there a penalty for late CR renewal?": ' <a href="/en/guides/cr-renewal-late-fine/">Read our guide to the late renewal fine</a>',
+}
 
 QUOTES = r"«([^»]+)»|\"([^\"]+)\""
 
@@ -129,8 +143,13 @@ def meta(block, keys):
     return out
 
 pages = []
+def fix(text):
+    for a, b in TEXT_FIX:
+        text = re.sub(re.escape(a) + "(?! لدى| with the Ministry)", b, text)
+    return text
+
 for f in SERVICES:
-    text = f.read_text()
+    text = fix(f.read_text())
     slug = None
     for lang, part_start, part_end, data_h, copy_h, links_h, ld_h in [
         ("ar", "## الصفحة العربية", "## English page", "### بيانات الصفحة", "### نص الصفحة", "### الروابط الداخلية المقترحة", "### البيانات المنظمة (JSON-LD)"),
@@ -150,19 +169,25 @@ for f in SERVICES:
             if title in ("الأسئلة الشائعة", "Frequently asked questions"): faqs = faq_parse(chunk); faq_title = title
             elif title in ("دعوة للتواصل", "Call to action"): cta = cta_parse(chunk)
             else: secs += [f"<h2>{inline(title)}</h2>"] + md(chunk)
-        faqs = [f for f in faqs if f[0] not in DROP_FAQ]
+        out = []
+        for q, a in faqs:
+            if q in FAQ_REPLACE: q, a = FAQ_REPLACE[q]; a = f"<p>{inline(a)}</p>"
+            if q in FAQ_LINK: a = re.sub(r"</p>$", FAQ_LINK[q] + "</p>", a)
+            out.append((q, a))
+            if q in FAQ_INSERT_AFTER: out.append((FAQ_INSERT_AFTER[q][0], f"<p>{inline(FAQ_INSERT_AFTER[q][1])}</p>"))
+        faqs = out
         related = apply_links(section(part, links_h, [ld_h]), intro, secs, faqs)
         ld = re.search(r"<script type=\"application/ld\+json\">\s*(.+?)\s*</script>", section(part, ld_h, ["\n---", "## "]), re.S).group(1)
         ldj = json.loads(ld)  # يتأكد إن البلوك سليم
         for node in ldj.get("@graph", []):
             if node.get("@type") == "FAQPage":
-                node["mainEntity"] = [q for q in node["mainEntity"] if q["name"] not in DROP_FAQ]
-                assert [q["name"] for q in node["mainEntity"]] == [q for q, _ in faqs], f.name
+                # الأسئلة في البيانات المنظمة نفسها اللي في الصفحة (نص بدون روابط)
+                node["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", re.sub(r" <a [^>]+>[^<]*</a>", "", a)).strip())}} for q, a in faqs]
         ld = json.dumps(ldj, ensure_ascii=False)
         pages.append({"kind": "service", "lang": lang, "file": f.name, **m, "intro": intro, "body": secs, "faqTitle": faq_title, "faqs": faqs, "cta": cta, "related": related, "ld": ld})
 
 for f in GUIDES:
-    text = f.read_text()
+    text = fix(f.read_text())
     paths = re.search(r"\*\*الرابط المقترح:\*\*\s*(\S+)\s+و\s+(\S+)", text)
     for lang, start, stops, path in [("ar", "## العربي", ["## English"], paths.group(1)), ("en", "## English", ["## ملاحظات للمراجعة"], paths.group(2))]:
         part = section(text, start, stops)
