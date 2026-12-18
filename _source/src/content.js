@@ -208,7 +208,7 @@ export const t = {
       contactT: "تواصل",
       rights: "جميع الحقوق محفوظة.",
       privacy: "سياسة الخصوصية",
-      formerly: "سابقًا «قصة للتخليص»",
+      formerly: "سابقاً قصة للتخليص - formerly Qissa Clearance",
     },
     renamed: {
       kicker: "اسمنا الجديد",
@@ -455,7 +455,7 @@ export const t = {
       contactT: "Contact",
       rights: "All rights reserved.",
       privacy: "Privacy policy",
-      formerly: "Formerly Qissa Clearance",
+      formerly: "سابقاً قصة للتخليص - formerly Qissa Clearance",
     },
     renamed: {
       kicker: "Our new name",

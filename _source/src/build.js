@@ -1,13 +1,15 @@
 // يبني صفحات الموقع في مجلد site/ من النصوص في content.js
 // التشغيل: node src/build.js
-import { writeFileSync, mkdirSync, copyFileSync } from "node:fs";
+import { writeFileSync, mkdirSync, copyFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { site, t } from "./content.js";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
+/* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
+const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "57"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "58"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -69,12 +71,12 @@ const icon = (n, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hi
 const WA_ICON = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>`;
 
 /* ---------- أجزاء مشتركة ---------- */
-const head = (L, page, path) => {
-  const [title, desc] = L.meta[page] || L.meta.home;
+const head = (L, page, path, custom) => {
+  const [title, desc] = custom ? [custom.title, custom.desc] : L.meta[page] || L.meta.home;
   const arUrl = `${site.domain}${path.ar}`, enUrl = `${site.domain}${path.en}`;
   const self = L.lang === "ar" ? arUrl : enUrl;
   const ld = page === "home" || page === "renamed" ? `<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org", "@type": "ProfessionalService", name: "Qissa Business Services", alternateName: ["قصة لخدمات الأعمال", "Qissa Clearance", "قصة للتخليص"],
+    "@context": "https://schema.org", "@type": "ProfessionalService", "@id": `${site.domain}/#business`, name: "Qissa Business Services", alternateName: ["قصة لخدمات الأعمال", "Qissa Clearance", "قصة للتخليص"],
     url: site.domain, logo: `${site.domain}/assets/img/qissa-logo.png`, image: `${site.domain}/assets/img/og-${L.lang}.png`,
     description: desc, areaServed: { "@type": "Country", name: "Bahrain" }, email: site.email,
     telephone: `+${site.whatsapp}`, knowsLanguage: ["ar", "en"], sameAs: [site.instagram, "https://www.linkedin.com/company/qissabusiness/", "https://maps.google.com/?cid=16254044247856478557", "https://www.bayt.com/en/company/qissa-clearance-2335036/"].filter(Boolean), foundingDate: "2018-02-01", founder: { "@type": "Person", name: "Husain Alaraibi", alternateName: "حسين العريبي", jobTitle: "CEO" }, hasMap: site.mapUrl, address: { "@type": "PostalAddress", streetAddress: "Office 51, Building 2791, Road 5764, Block 457", addressLocality: "Bu Quwah", addressCountry: "BH" }, geo: site.geo ? { "@type": "GeoCoordinates", latitude: site.geo[0], longitude: site.geo[1] } : undefined, openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "16:00" }],
@@ -106,7 +108,7 @@ ${SECURITY_META}
 <link rel="preload" href="/assets/fonts/hayyakum.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=${V}">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__qissaReady)document.documentElement.classList.remove("js")},2500)</script>
-${ld}
+${ld}${custom && custom.ld ? `<script type="application/ld+json">${custom.ld}</script>` : ""}
 </head>
 <body class="lang-${L.lang} page-${page}">
 <a class="skip" href="#main">${L.lang === "ar" ? "انتقل للمحتوى" : "Skip to content"}</a>`;
@@ -159,7 +161,7 @@ const footer = (L) => `<footer class="ftr">
     </div>
     <div>
       <h3>${L.footer.servicesT}</h3>
-      ${L.services.slice(0, 6).map((s) => `<a href="${href(L, "services")}#${s.id}">${s.title}</a>`).join("")}
+      ${L.services.slice(0, 6).map((s) => `<a href="${svcPage(L, s.id) || href(L, "services") + "#" + s.id}">${s.title}</a>`).join("")}
       <a class="ftr__all" href="${href(L, "services")}">${L.footer.allServices} ${L.lang === "ar" ? "←" : "→"}</a>
     </div>
     <div>
@@ -399,7 +401,10 @@ ${pageHero(L, L.servicesPage.kicker, L.servicesPage.title, L.servicesPage.sub)}
       </div>
       <p class="svcb__lead">${s.lead}</p>
       <ul class="svcb__items">${s.items.map((it) => typeof it === "object" ? `<li class="svcb__group">${it.group}</li>` : `<li>${icon("check")}<span>${it}</span></li>`).join("")}</ul>
+      <div class="svcb__ctas">
+      ${svcPage(L, s.id) ? `<a class="btn btn--ghost-navy" href="${svcPage(L, s.id)}"><span>${L.lang === "ar" ? "التفاصيل" : "Details"}</span>${icon("arrow", "ic ic--dir")}</a>` : ""}
       ${s.id === "formation" ? `<a class="btn btn--yellow" href="${wa(L.startup.wa)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.startup.cta}</span></a>` : `<a class="btn btn--navy" href="${wa(`${L.waDefault} (${s.title})`)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.servicesPage.ask}</span></a>`}
+      </div>
     </article>`).join("")}
   </div>
 </section>
@@ -520,6 +525,78 @@ const notFound = (L) => `<section class="phero phero--404"><div class="phero__bg
   <div class="hero__ctas"><a class="btn btn--yellow btn--lg" href="${href(L, "home")}">${L.notFound[2]}</a><a class="btn btn--ghost btn--lg" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a></div>
 </div></section>`;
 
+/* ---------- صفحات الخدمات المفصّلة والأدلة ---------- */
+const SVC_SLUG = { formation: "company-formation", moic: "commercial-registration", labour: "work-permits", tamkeen: "tamkeen-support", sio: "social-insurance", municipality: "municipality-licensing", health: "health-approvals", vat: "vat-registration", retainer: "company-file-management" };
+function svcPage(L, id) { return SVC_SLUG[id] ? `${base(L)}/services/${SVC_SLUG[id]}/` : ""; }
+const seoFind = (path) => SEO.find((p) => p.path === path);
+const seoTwin = (p) => SEO.find((q) => q !== p && q.kind === p.kind && q.file === p.file);
+const guidesOf = (lang) => SEO.filter((p) => p.kind === "guide" && p.lang === lang);
+const linkCards = (items) => `<div class="rel">${items.map(([t, u]) => `<a class="rel__a" href="${u}"><span>${t}</span>${icon("arrow", "ic ic--dir")}</a>`).join("")}</div>`;
+
+const seoServicePage = (L, p) => {
+  const ar = L.lang === "ar";
+  const guides = p.path.endsWith("/commercial-registration/") ? guidesOf(L.lang).map((g) => [g.h1, g.path]) : [];
+  return `
+${pageHero(L, L.nav.services, p.h1, p.intro.map((x) => x.replace(/^<p>|<\/p>$/g, "")).join("<br>"), true)}
+<section class="legal-sec">
+  <div class="wrap legal prose">
+    ${p.body.join("\n    ")}
+    ${p.related.length ? `<h2>${ar ? "خدمات مرتبطة" : "Related services"}</h2>${linkCards(p.related)}` : ""}
+    ${guides.length ? `<h2>${ar ? "أدلة السجل التجاري" : "Commercial registration guides"}</h2>${linkCards(guides)}` : ""}
+  </div>
+</section>
+<section class="sec faq" id="faq">
+  <div class="wrap faq__in">
+    <div class="sec__head" data-reveal>
+      <h2 class="display sec__t">${p.faqTitle}</h2>
+    </div>
+    <div class="faq__list">
+      ${p.faqs.map(([q, a]) => `<details class="qa" name="faq"><summary><h3>${q}</h3><i>${icon("plus")}</i></summary><div class="qa__a">${a.startsWith("<") ? a : `<p>${a}</p>`}</div></details>`).join("")}
+    </div>
+  </div>
+</section>
+${seoCta(L, p.cta)}`;
+};
+
+const seoCta = (L, c) => `<section class="band" data-reveal>
+  <div class="wrap band__in">
+    <img class="band__q" src="/assets/img/qaf.png" alt="" aria-hidden="true">
+    <div>
+      <h2 class="display band__t">${c ? c.head : L.band.title}</h2>
+      ${c ? `<p class="band__s">${c.phone}<br>${c.addr}</p>` : `<p class="band__s">${L.band.sub}</p>`}
+    </div>
+    <a class="btn btn--navy btn--lg" href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${WA_ICON}<span>${c ? c.button : L.cta.whatsapp}</span></a>
+  </div>
+</section>`;
+
+const seoGuidePage = (L, p) => {
+  const ar = L.lang === "ar";
+  const svc = seoFind(`${base(L)}/services/commercial-registration/`);
+  const others = guidesOf(L.lang).filter((g) => g !== p).map((g) => [g.h1, g.path]);
+  return `
+${pageHero(L, ar ? "أدلة" : "Guides", p.h1, p.intro.map((x) => x.replace(/^<p>|<\/p>$/g, "")).join("<br>"), true)}
+<section class="legal-sec">
+  <div class="wrap legal prose">
+    ${p.body.join("\n    ")}
+    ${p.sources ? `<p class="prose__src"><strong>${p.sources.label}:</strong> ${p.sources.items.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</p>` : ""}
+    <h2>${ar ? "الخدمة المرتبطة" : "Related service"}</h2>${linkCards([[svc.h1, svc.path], ...others])}
+  </div>
+</section>
+${seoCta(L)}`;
+};
+
+const guidesIndex = (L) => {
+  const ar = L.lang === "ar";
+  return `
+${pageHero(L, ar ? "أدلة" : "Guides", ar ? "أدلة السجل التجاري في البحرين" : "Commercial registration guides for Bahrain", "", true)}
+<section class="legal-sec">
+  <div class="wrap legal prose">
+    ${guidesOf(L.lang).map((g) => `<h2><a href="${g.path}">${g.h1}</a></h2><p>${g.desc}</p>`).join("\n    ")}
+  </div>
+</section>
+${seoCta(L)}`;
+};
+
 /* ---------- الكتابة ---------- */
 const pages = { home, services: servicesPage, about: aboutPage, contact: contactPage, privacy: privacyPage, renamed: renamedPage };
 const urls = [];
@@ -534,13 +611,33 @@ for (const lang of ["ar", "en"]) {
     urls.push(path[lang]);
   }
 }
+const alt = {}; // روابط اللغة الثانية لخريطة الموقع
+for (const p of SEO) {
+  const L = t[p.lang], twin = seoTwin(p);
+  const path = { [p.lang]: p.path, [twin.lang]: twin.path };
+  const fn = p.kind === "service" ? seoServicePage : seoGuidePage;
+  const html = head(L, "services", path, p) + header(L, "services", path) + `<main id="main">${fn(L, p)}</main>` + footer(L) + end();
+  const out = join(ROOT, p.path, "index.html");
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  urls.push(p.path); alt[p.path] = path;
+}
+for (const lang of ["ar", "en"]) {
+  const L = t[lang], path = { ar: "/guides/", en: "/en/guides/" };
+  const custom = { title: lang === "ar" ? "أدلة السجل التجاري في البحرين | قصة" : "Commercial Registration Guides for Bahrain | Qissa", desc: guidesOf(lang).map((g) => g.h1).join(lang === "ar" ? "، " : ", ") };
+  const html = head(L, "services", path, custom) + header(L, "services", path) + `<main id="main">${guidesIndex(L)}</main>` + footer(L) + end();
+  mkdirSync(join(ROOT, path[lang]), { recursive: true });
+  writeFileSync(join(ROOT, path[lang], "index.html"), html);
+  urls.push(path[lang]); alt[path[lang]] = path;
+}
+for (const page of Object.keys(pages)) { const path = { ar: href(t.ar, page), en: href(t.en, page) }; alt[path.ar] = path; alt[path.en] = path; }
 {
   const L = t.ar, path = { ar: "/404.html", en: "/404.html" };
   writeFileSync(join(ROOT, "404.html"), head(L, "home", path).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">') + header(L, "", { ar: "/", en: "/en/" }) + `<main id="main">${notFound(L)}</main>` + footer(L) + end());
 }
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${site.domain}${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map((u) => `  <url><loc>${site.domain}${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod>${alt[u] ? `<xhtml:link rel="alternate" hreflang="ar" href="${site.domain}${alt[u].ar}"/><xhtml:link rel="alternate" hreflang="en" href="${site.domain}${alt[u].en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${site.domain}${alt[u].ar}"/>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 /* ملف التتبع مصدره src/assets/track.js، وينسخ هني. ما يتحمّل في الصفحات إلا إذا TRACK شغال */

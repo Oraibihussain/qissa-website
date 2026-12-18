@@ -773,3 +773,28 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
   animation: msealShine 4s ease-in-out infinite 1.2s; }
 @keyframes msealShine { 0% { background-position: 100% 100%; } 35%, 100% { background-position: 0% 0%; } }
 @media (prefers-reduced-motion: reduce) { .mseal__shine { animation: none; opacity: 0; } }
+
+/* صفحات الخدمات المفصّلة والأدلة */
+.svcb__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.btn--ghost-navy { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+.btn--ghost-navy:hover { background: var(--navy); color: #fff; }
+.phero__s a { color: var(--yellow); text-decoration: underline; text-underline-offset: 4px; }
+.prose a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.prose h2 { margin-top: 44px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h2 a { text-decoration: none; }
+.prose p + p, .prose p + ul, .prose ul + p, .prose p + ol, .prose ol + p, .prose p + .prose__table, .prose .prose__table + p { margin-top: 14px; }
+.prose ol { list-style: none; counter-reset: pr; display: grid; gap: 10px; }
+.prose ol li { counter-increment: pr; position: relative; padding-inline-start: 44px; font-size: 17.5px; line-height: 1.9; }
+.prose ol li::before { content: counter(pr); transform: none; position: absolute; inset-inline-start: 0; top: 4px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 15px; line-height: 1; }
+.prose__table { overflow-x: auto; margin-block: 18px; border-radius: 16px; border: 1px solid var(--line); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16.5px; }
+.prose th { background: var(--navy); color: #fff; font-weight: 700; text-align: start; padding: 12px 16px; }
+.prose td { padding: 12px 16px; border-top: 1px solid var(--line); }
+.prose__src { font-size: 15px !important; opacity: .8; margin-top: 26px; }
+.rel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 6px; }
+.prose .rel__a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--navy); font-weight: 700; transition: border-color .25s, transform .25s; }
+.prose .rel__a:hover { border-color: var(--yellow); transform: translateY(-2px); }
+.rel__a .ic { flex: none; width: 18px; height: 18px; color: var(--yellow); }
+.qa summary h3 { font: inherit; margin: 0; }
+.qa__a p + p, .qa__a p + ul, .qa__a ul + p { margin-top: 10px; }
