@@ -72,6 +72,9 @@ def link_first(blocks, needle, url):
                 return True
     return False
 
+# أسئلة تنشال بقرار حسين (١٨ ديسمبر): الديوان نفسه كتب عليها «يحتاج تحقق»
+DROP_FAQ = {"How do I check my visa or work permit status?"}
+
 QUOTES = r"«([^»]+)»|\"([^\"]+)\""
 
 def apply_links(rules_text, intro, body, faqs):
@@ -147,9 +150,15 @@ for f in SERVICES:
             if title in ("الأسئلة الشائعة", "Frequently asked questions"): faqs = faq_parse(chunk); faq_title = title
             elif title in ("دعوة للتواصل", "Call to action"): cta = cta_parse(chunk)
             else: secs += [f"<h2>{inline(title)}</h2>"] + md(chunk)
+        faqs = [f for f in faqs if f[0] not in DROP_FAQ]
         related = apply_links(section(part, links_h, [ld_h]), intro, secs, faqs)
         ld = re.search(r"<script type=\"application/ld\+json\">\s*(.+?)\s*</script>", section(part, ld_h, ["\n---", "## "]), re.S).group(1)
-        json.loads(ld)  # يتأكد إن البلوك سليم
+        ldj = json.loads(ld)  # يتأكد إن البلوك سليم
+        for node in ldj.get("@graph", []):
+            if node.get("@type") == "FAQPage":
+                node["mainEntity"] = [q for q in node["mainEntity"] if q["name"] not in DROP_FAQ]
+                assert [q["name"] for q in node["mainEntity"]] == [q for q, _ in faqs], f.name
+        ld = json.dumps(ldj, ensure_ascii=False)
         pages.append({"kind": "service", "lang": lang, "file": f.name, **m, "intro": intro, "body": secs, "faqTitle": faq_title, "faqs": faqs, "cta": cta, "related": related, "ld": ld})
 
 for f in GUIDES:
