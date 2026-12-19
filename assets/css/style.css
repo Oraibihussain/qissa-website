@@ -798,3 +798,5 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 .rel__a .ic { flex: none; width: 18px; height: 18px; color: var(--yellow); }
 .qa summary h3 { font: inherit; margin: 0; }
 .qa__a p + p, .qa__a p + ul, .qa__a ul + p { margin-top: 10px; }
+.ftr__brand p.ftr__facts { margin-top: 10px; font-size: 13.5px; opacity: .85; }
+.ftr__grid .ftr__hours { display: block; padding-block: 5px; font-size: 14px; opacity: .85; }

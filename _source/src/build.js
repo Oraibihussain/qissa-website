@@ -9,7 +9,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
 const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "58"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "59"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -41,7 +41,7 @@ const SLUG = { renamed: "qissa-clearance" }; // اسم الرابط لو يخت�
 const href = (L, page) => `${base(L)}/${page === "home" ? "" : (SLUG[page] || page) + "/"}`;
 // بطاقات الجهات حول القاف: كل أيقونة توصل لقسم خدمتها في صفحة الخدمات
 const SVC_BY_ICON = { doc: "moic", people: "labour", build: "labour", growth: "tamkeen", shield: "sio", shop: "municipality", health: "health" };
-const svcLink = (L, ic) => `${href(L, "services")}#${SVC_BY_ICON[ic] || ""}`.replace(/#$/, "");
+const svcLink = (L, ic) => (SVC_BY_ICON[ic] && svcPage(L, SVC_BY_ICON[ic])) || href(L, "services");
 
 /* ---------- الأيقونات ---------- */
 const I = {
@@ -153,6 +153,7 @@ const footer = (L) => `<footer class="ftr">
     <div class="ftr__brand">
       <img class="ftr__logo" src="/assets/img/qissa-logo.png?v=3" alt="${esc(L.brand)}" width="120" height="150" loading="lazy">
       <p>${L.footer.about}</p>
+      <p class="ftr__facts">${L.footer.facts}</p>
       <p class="ftr__former"><a href="${href(L, "renamed")}">${L.footer.formerly}</a></p>
     </div>
     <div>
@@ -161,7 +162,7 @@ const footer = (L) => `<footer class="ftr">
     </div>
     <div>
       <h3>${L.footer.servicesT}</h3>
-      ${L.services.slice(0, 6).map((s) => `<a href="${svcPage(L, s.id) || href(L, "services") + "#" + s.id}">${s.title}</a>`).join("")}
+      ${L.services.map((s) => `<a href="${svcPage(L, s.id) || href(L, "services") + "#" + s.id}">${s.title}</a>`).join("")}
       <a class="ftr__all" href="${href(L, "services")}">${L.footer.allServices} ${L.lang === "ar" ? "←" : "→"}</a>
     </div>
     <div>
@@ -169,6 +170,7 @@ const footer = (L) => `<footer class="ftr">
       <a href="${wa(L.waDefault)}" target="_blank" rel="noopener">${L.contact.cards.whatsapp}</a>
       <a href="tel:+${site.whatsapp}" dir="ltr">${site.phoneDisplay}</a>
       <a href="mailto:${site.email}">${site.email}</a>
+      <span class="ftr__hours">${L.contact.cards.hoursVal}</span>
       ${site.instagram ? `<a href="${site.instagram}" target="_blank" rel="noopener">${L.contact.cards.instagram}</a>` : ""}
       ${site.mapPlace ? `<a class="ftr__map" href="${site.mapPlace}" target="_blank" rel="noopener" aria-label="${esc(L.contact.cards.mapTitle)}">
         <iframe src="${site.mapEmbed.replace("hl=ar", "hl=" + L.lang).replace("z=16", "z=15")}" title="${esc(L.contact.cards.mapTitle)}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
@@ -302,7 +304,7 @@ ${startupBlock(L)}
       <div class="paths">${L.servicesSec.paths.map(([t, h], i) => `<a class="btn ${i ? "btn--navy" : "btn--yellow"}" href="${h.includes("#") ? href(L, h.split("#")[0]) + "#" + h.split("#")[1] : href(L, h)}"><span>${t}</span>${icon("arrow", "ic ic--dir")}</a>`).join("")}</div>
     </div>
     <div class="cards">
-      ${L.services.map((s, i) => `<a class="card${s.id === "retainer" ? " card--feature" : ""}" href="${href(L, "services")}#${s.id}" aria-label="${esc(s.title)}: ${esc(L.cta.more)}" data-reveal style="--d:${(i % 4) * 0.06}s">
+      ${L.services.map((s, i) => `<a class="card${s.id === "retainer" ? " card--feature" : ""}" href="${svcPage(L, s.id) || href(L, "services") + "#" + s.id}" aria-label="${esc(s.title)}: ${esc(L.cta.more)}" data-reveal style="--d:${(i % 4) * 0.06}s">
         <span class="card__num">${String(i + 1).padStart(2, "0")}</span>
         <span class="card__ic">${icon(s.icon)}</span>
         <span class="card__tag">${s.tag}</span>
@@ -643,5 +645,36 @@ ${urls.map((u) => `  <url><loc>${site.domain}${u}</loc><lastmod>${new Date().toI
 /* ملف التتبع مصدره src/assets/track.js، وينسخ هني. ما يتحمّل في الصفحات إلا إذا TRACK شغال */
 mkdirSync(join(ROOT, "assets", "js"), { recursive: true });
 copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.js"));
-writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /_source/\nDisallow: /_redirect-qissaclearance/\nSitemap: ${site.domain}/sitemap.xml\n`);
+const BOTS = ["Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "PerplexityBot", "Google-Extended", "*"];
+writeFileSync(join(ROOT, "robots.txt"), BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /_source/\nDisallow: /_redirect-qissaclearance/\n`).join("\n") + `\nSitemap: ${site.domain}/sitemap.xml\n`);
 console.log("تم بناء", urls.length, "صفحة في", ROOT, TRACK ? (GA4 ? `| التتبع شغال (${GA4})` : "| معاينة التتبع (بدون جوجل)") : "| بدون تتبع (ga4Id فاضي)");
+/* llms.txt: تعريف قصير بقصة وروابط الخدمات والأدلة لمحركات الذكاء الاصطناعي */
+{
+  const D = site.domain, list = (kind, lang) => SEO.filter((p) => p.kind === kind && p.lang === lang).map((p) => `- [${p.h1.replace(/<[^>]+>/g, "")}](${D}${p.path}): ${p.desc}`).join("\n");
+  writeFileSync(join(ROOT, "llms.txt"), `# قصة لخدمات الأعمال - Qissa Business Services
+
+> مكتب محترف معتمد لدى وزارة الصناعة والتجارة في البحرين. نأسّس الشركات ونخلّص معاملاتها الحكومية: السجل التجاري، وتصاريح العمل، وتمكين، والتأمينات الاجتماعية، والبلدية، ووزارة الصحة، وضريبة القيمة المضافة. من ٢٠١٨، وأكثر من ٨٠٠ مشروع.
+> A professional office accredited with the Ministry of Industry and Commerce in Bahrain. We set up companies and handle their government paperwork. Serving Bahrain since 2018, with more than 800 projects.
+
+- WhatsApp / واتساب: 38177593 (https://wa.me/${site.whatsapp})
+- Address / العنوان: Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain
+- Hours / الدوام: Sunday–Thursday, 8:00–4:00 (Bahrain time) · الأحد–الخميس ٨:٠٠–٤:٠٠
+- Website: ${D}/ · English: ${D}/en/
+- Formerly / سابقاً: قصة للتخليص - Qissa Clearance
+
+## الخدمات (عربي)
+${list("service", "ar")}
+
+## Services (English)
+${list("service", "en")}
+
+## الأدلة (عربي)
+${list("guide", "ar")}
+
+## Guides (English)
+${list("guide", "en")}
+
+## Optional
+- [Sitemap](${D}/sitemap.xml)
+`);
+}
