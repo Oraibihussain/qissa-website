@@ -653,8 +653,8 @@ console.log("تم بناء", urls.length, "صفحة في", ROOT, TRACK ? (GA4 ? 
   const D = site.domain, list = (kind, lang) => SEO.filter((p) => p.kind === kind && p.lang === lang).map((p) => `- [${p.h1.replace(/<[^>]+>/g, "")}](${D}${p.path}): ${p.desc}`).join("\n");
   writeFileSync(join(ROOT, "llms.txt"), `# قصة لخدمات الأعمال - Qissa Business Services
 
-> مكتب محترف معتمد لدى وزارة الصناعة والتجارة في البحرين. نأسّس الشركات ونخلّص معاملاتها الحكومية: السجل التجاري، وتصاريح العمل، وتمكين، والتأمينات الاجتماعية، والبلدية، ووزارة الصحة، وضريبة القيمة المضافة. من ٢٠١٨، وأكثر من ٨٠٠ مشروع.
-> A professional office accredited with the Ministry of Industry and Commerce in Bahrain. We set up companies and handle their government paperwork. Serving Bahrain since 2018, with more than 800 projects.
+> مكتب محترف لدى وزارة الصناعة والتجارة في البحرين. نأسّس الشركات ونخلّص معاملاتها الحكومية: السجل التجاري، وتصاريح العمل، وتمكين، والتأمينات الاجتماعية، والبلدية، ووزارة الصحة، وضريبة القيمة المضافة. من ٢٠١٨، وأكثر من ٨٠٠ مشروع.
+> A professional office with the Ministry of Industry and Commerce in Bahrain. We set up companies and handle their government paperwork. Serving Bahrain since 2018, with more than 800 projects.
 
 - WhatsApp / واتساب: 38177593 (https://wa.me/${site.whatsapp})
 - Address / العنوان: Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain
