@@ -44,7 +44,7 @@ header{width:100%;display:flex;justify-content:space-between;align-items:center}
 #flip{min-height:44px;padding:0 18px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
 .do{width:100%;display:grid;gap:12px;max-width:420px}
 .big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:18px;background:var(--n);color:var(--w);font-size:20px;font-weight:800;width:100%}
-.big svg{color:var(--y)}
+.big svg{color:var(--y)}#save{border:3px solid var(--n);animation:saveblink 2.4s ease-in-out infinite}#save svg{animation:saveicon 2.4s ease-in-out infinite}@keyframes saveblink{0%,40%{background:var(--n);color:var(--w)}50%,90%{background:var(--y);color:var(--n)}100%{background:var(--n);color:var(--w)}}@keyframes saveicon{0%,40%{color:var(--y)}50%,90%{color:var(--n)}100%{color:var(--y)}}@media (prefers-reduced-motion:reduce){#save,#save svg{animation:none}}
 .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .row>*{display:grid;justify-items:center;gap:6px;padding:8px 0;font-size:14px;font-weight:700;border-radius:14px}
 .row svg{box-sizing:content-box;padding:14px;border-radius:16px;background:#fff}
