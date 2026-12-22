@@ -204,6 +204,7 @@ ${TRACK ? `<script src="/assets/js/track.js?v=${V}" data-ga4="${esc(GA4)}" defer
 </html>`;
 
 const kicker = (s) => `<span class="kicker">${s}</span>`;
+const WAVE = `<div class="wave" aria-hidden="true"><div class="wave__l w1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 16, 540 104, 720 60 S 1260 104, 1440 60 S 1980 104, 2160 60 S 2700 104, 2880 60"/></svg></div><div class="wave__l w2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 38, 540 82, 720 60 S 1260 82, 1440 60 S 1980 82, 2160 60 S 2700 82, 2880 60"/></svg></div><div class="wave__l w3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 48, 540 72, 720 60 S 1260 72, 1440 60 S 1980 72, 2160 60 S 2700 72, 2880 60"/></svg></div></div>`;
 const pageHero = (L, k, title, sub, compact, extra = "") => `<section class="phero${compact ? " phero--compact" : ""}">
   <div class="phero__bg" aria-hidden="true"><img src="/assets/img/qaf.png" alt=""></div>
   <div class="wrap phero__in">
@@ -212,7 +213,8 @@ const pageHero = (L, k, title, sub, compact, extra = "") => `<section class="phe
     ${sub ? `<p class="phero__s" data-reveal>${sub}</p>` : ""}
     ${extra}
   </div>
-</section>`;
+</section>
+${WAVE}`;
 
 
 /* ختم «مكتب محترف» مع لمعة تمر عليه (بدون رقم السجل بقرار حسين) */
@@ -288,7 +290,7 @@ const home = (L) => {
   <div class="hero__scroll" aria-hidden="true"><span></span>${h.scroll}</div>
 </section>
 
-<div class="wave" aria-hidden="true"><div class="wave__l w1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 16, 540 104, 720 60 S 1260 104, 1440 60 S 1980 104, 2160 60 S 2700 104, 2880 60"/></svg></div><div class="wave__l w2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 38, 540 82, 720 60 S 1260 82, 1440 60 S 1980 82, 2160 60 S 2700 82, 2880 60"/></svg></div><div class="wave__l w3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 48, 540 72, 720 60 S 1260 72, 1440 60 S 1980 72, 2160 60 S 2700 72, 2880 60"/></svg></div></div>
+${WAVE}
 
 ${founderBlock(L, true)}
 
