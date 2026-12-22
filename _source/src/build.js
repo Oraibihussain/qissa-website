@@ -9,7 +9,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
 const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "59"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "60"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -288,7 +288,7 @@ const home = (L) => {
   <div class="hero__scroll" aria-hidden="true"><span></span>${h.scroll}</div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee__track">${[...L.marquee, ...L.marquee].map((m) => `<span>${m}</span><img src="/assets/img/qaf.png" alt="">`).join("")}</div></div>
+<div class="wave" aria-hidden="true"><div class="wave__l w1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 16, 540 104, 720 60 S 1260 104, 1440 60 S 1980 104, 2160 60 S 2700 104, 2880 60"/></svg></div><div class="wave__l w2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 38, 540 82, 720 60 S 1260 82, 1440 60 S 1980 82, 2160 60 S 2700 82, 2880 60"/></svg></div><div class="wave__l w3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 C 180 48, 540 72, 720 60 S 1260 72, 1440 60 S 1980 72, 2160 60 S 2700 72, 2880 60"/></svg></div></div>
 
 ${founderBlock(L, true)}
 
