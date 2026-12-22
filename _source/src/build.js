@@ -213,8 +213,7 @@ const pageHero = (L, k, title, sub, compact, extra = "") => `<section class="phe
     ${sub ? `<p class="phero__s" data-reveal>${sub}</p>` : ""}
     ${extra}
   </div>
-</section>
-${WAVE}`;
+</section>`;
 
 
 /* ختم «مكتب محترف» مع لمعة تمر عليه (بدون رقم السجل بقرار حسين) */
