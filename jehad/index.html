@@ -61,7 +61,7 @@ footer{background:var(--n);color:#fff;text-align:center;padding:20px;font-weight
 @media(min-width:760px){main{grid-template-columns:360px minmax(0,1fr);column-gap:56px;align-items:center;padding-block:24px 56px}header{grid-column:1/-1}.left{justify-self:center}.do{max-width:none}.white>div{grid-template-columns:1.2fr 1fr;gap:56px}}
 .left{width:100%;display:grid;justify-items:center;gap:10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.mseal{position:absolute;z-index:2;inset-inline-end:18px;bottom:22%;width:112px;height:112px;border-radius:50%;overflow:hidden;transform:rotate(-8deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}.mseal svg{display:block;width:100%;height:100%}.mseal__shine{position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.12) 45%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.12) 55%,transparent 60%) 100% 100%/300% 300% no-repeat;animation:ms 4s ease-in-out infinite 1.2s}@media(max-width:359px){.mseal{width:84px;height:84px;bottom:36%}}@keyframes ms{0%{background-position:100% 100%}35%,100%{background-position:0 0}}@media(prefers-reduced-motion:reduce){.mseal__shine{animation:none;opacity:0}}
+.mseal{position:absolute;z-index:2;inset-inline-end:18px;bottom:22%;width:112px;height:112px;border-radius:50%;overflow:hidden;transform:rotate(-8deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.4));transition:visibility 0s .12s}.mseal svg{display:block;width:100%;height:100%}.mseal__shine{position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.12) 45%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.12) 55%,transparent 60%) 100% 100%/300% 300% no-repeat;animation:ms 4s ease-in-out infinite 1.2s}@media(max-width:359px){.mseal{width:84px;height:84px;bottom:36%}}.flipped .mseal{visibility:hidden}.flipped .mseal__shine{animation:none}@keyframes ms{0%{background-position:100% 100%}35%,100%{background-position:0 0}}@media(prefers-reduced-motion:reduce){.mseal__shine{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -123,7 +123,7 @@ function draw(){
   status();
 }
 $('#lang').onclick=()=>{L=L==='ar'?'en':'ar';draw()};
-const flip=()=>{flipped=!flipped;card.style.setProperty('--flip',flipped?'180deg':'0deg')};
+const flip=()=>{flipped=!flipped;card.classList.toggle('flipped',flipped);card.style.setProperty('--flip',flipped?'180deg':'0deg')};
 card.onclick=flip;$('#flip').onclick=flip;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!calm){
