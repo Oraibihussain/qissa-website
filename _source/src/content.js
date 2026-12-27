@@ -5,6 +5,7 @@ export const site = {
   domain: "https://qissabusiness.com",
   whatsapp: "97338177593",            // ← رقم الواتساب بدون + وبدون مسافات
   phoneDisplay: "38177593",           // ← الرقم مثل ما يطلع للزوار: متصل بدون مسافات ولا (973+)
+  cr: "172906-4",                    // ← رقم السجل التجاري
   email: "info@qissabusiness.com",   // ← الإيميل الرسمي (تأكد منه)
   instagram: "https://www.instagram.com/qissabusiness/", // ← رابط إنستقرام، إذا فاضي ما يطلع
   // موقع المكتب في قوقل ماب (بو قوة)
@@ -203,6 +204,7 @@ export const t = {
     footer: {
       about: "الأقرب لك. مكتب محترف لدى وزارة الصناعة والتجارة لتأسيس الشركات وتخليص معاملاتها في البحرين.",
       facts: "قصة لخدمات الأعمال - Qissa Business Services · من ٢٠١٨ · أكثر من ٨٠٠ مشروع",
+      cr: "سجل تجاري رقم",
       links: "روابط",
       servicesT: "خدماتنا",
       allServices: "عرض الخدمات التسع",
@@ -451,6 +453,7 @@ export const t = {
     footer: {
       about: "Closer to you. A professional office with the Ministry of Industry and Commerce for company formation and government services in Bahrain.",
       facts: "قصة لخدمات الأعمال - Qissa Business Services · Since 2018 · 800+ projects",
+      cr: "CR No.",
       links: "Links",
       servicesT: "Our services",
       allServices: "View all services",

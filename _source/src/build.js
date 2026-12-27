@@ -9,7 +9,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
 const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "60"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "61"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -76,7 +76,7 @@ const head = (L, page, path, custom) => {
   const arUrl = `${site.domain}${path.ar}`, enUrl = `${site.domain}${path.en}`;
   const self = L.lang === "ar" ? arUrl : enUrl;
   const ld = page === "home" || page === "renamed" ? `<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org", "@type": "ProfessionalService", "@id": `${site.domain}/#business`, name: "Qissa Business Services", alternateName: ["قصة لخدمات الأعمال", "Qissa Clearance", "قصة للتخليص"],
+    "@context": "https://schema.org", "@type": "ProfessionalService", "@id": `${site.domain}/#business`, identifier: { "@type": "PropertyValue", propertyID: "Bahrain CR", value: site.cr }, name: "Qissa Business Services", alternateName: ["قصة لخدمات الأعمال", "Qissa Clearance", "قصة للتخليص"],
     url: site.domain, logo: `${site.domain}/assets/img/qissa-logo.png`, image: `${site.domain}/assets/img/og-${L.lang}.png`,
     description: desc, areaServed: { "@type": "Country", name: "Bahrain" }, email: site.email,
     telephone: `+${site.whatsapp}`, knowsLanguage: ["ar", "en"], sameAs: [site.instagram, "https://www.linkedin.com/company/qissabusiness/", "https://maps.google.com/?cid=16254044247856478557", "https://www.bayt.com/en/company/qissa-clearance-2335036/"].filter(Boolean), foundingDate: "2018-02-01", founder: { "@type": "Person", name: "Husain Alaraibi", alternateName: "حسين العريبي", jobTitle: "CEO" }, hasMap: site.mapUrl, address: { "@type": "PostalAddress", streetAddress: "Office 51, Building 2791, Road 5764, Block 457", addressLocality: "Bu Quwah", addressCountry: "BH" }, geo: site.geo ? { "@type": "GeoCoordinates", latitude: site.geo[0], longitude: site.geo[1] } : undefined, openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "16:00" }],
@@ -154,6 +154,7 @@ const footer = (L) => `<footer class="ftr">
       <img class="ftr__logo" src="/assets/img/qissa-logo.png?v=3" alt="${esc(L.brand)}" width="120" height="150" loading="lazy">
       <p>${L.footer.about}</p>
       <p class="ftr__facts">${L.footer.facts}</p>
+      <p class="ftr__facts">${L.footer.cr} <span dir="ltr">${site.cr}</span></p>
       <p class="ftr__former"><a href="${href(L, "renamed")}">${L.footer.formerly}</a></p>
     </div>
     <div>
@@ -218,7 +219,7 @@ const pageHero = (L, k, title, sub, compact, extra = "") => `<section class="phe
 
 /* ختم «مكتب محترف» مع لمعة تمر عليه (بدون رقم السجل بقرار حسين) */
 const SEAL = `<span class="mseal" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="#fdb515" stroke-opacity=".55" stroke-width="1.5"/><circle cx="100" cy="100" r="92" fill="#1f2a44"/><circle cx="100" cy="100" r="88" fill="none" stroke="#fdb515" stroke-width="7"/><circle cx="100" cy="100" r="76" fill="none" stroke="#fdb515" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="4 4"/><g fill="#fdb515">${[-2, -1, 0, 1, 2].map((k) => `<path transform="translate(${100 + k * 13} ${62 - (k === 0 ? 4 : Math.abs(k) === 1 ? 2.5 : 0)}) scale(.55)" d="M0-9 2.6-3 9-2.8 4-1 5.6 7 0 3 -5.6 7 -4 -1 -9-2.8 -2.6-3Z"/>`).join("")}</g><text x="100" y="108" text-anchor="middle" fill="#fff" font-size="24" font-weight="800" font-family="inherit">مكتب محترف</text><text x="100" y="132" text-anchor="middle" fill="#fdb515" font-size="8.6" font-weight="700" letter-spacing="2" font-family="inherit">PROFESSIONAL OFFICE</text></svg><span class="mseal__shine"></span></span>`;
-const trustRow = (t) => `<div class="trust" data-reveal>${SEAL}<p class="trust__t">${t}</p></div>`;
+const trustRow = (t, cr) => `<div class="trust" data-reveal>${SEAL}<p class="trust__t">${t}${cr ? `<span class="trust__cr">${cr} <span dir="ltr">${site.cr}</span></span>` : ""}</p></div>`;
 
 /* ---------- قسم المؤسس ---------- */
 const founderBlock = (L, dark) => `<section class="sec founder${dark ? " founder--dark" : ""}" id="founder">
@@ -417,7 +418,7 @@ ${band(L)}`;
 const aboutPage = (L) => {
   const a = L.about;
   return `
-${pageHero(L, a.kicker, a.title, a.lead, false, a.trust ? trustRow(a.trust) : "")}
+${pageHero(L, a.kicker, a.title, a.lead, false, a.trust ? trustRow(a.trust, L.footer.cr) : "")}
 <section class="sec">
   <div class="wrap mv">
     ${a.blocks.map(([h, p], i) => `<div class="mv__c${i ? " mv__c--y" : ""}" data-reveal style="--d:${i * 0.1}s"><span class="kicker">${h}</span><p class="display">${p}</p></div>`).join("")}
@@ -661,6 +662,7 @@ console.log("تم بناء", urls.length, "صفحة في", ROOT, TRACK ? (GA4 ? 
 - Address / العنوان: Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain
 - Hours / الدوام: Sunday–Thursday, 8:00–4:00 (Bahrain time) · الأحد–الخميس ٨:٠٠–٤:٠٠
 - Website: ${D}/ · English: ${D}/en/
+- CR / السجل التجاري: ${site.cr}
 - Formerly / سابقاً: قصة للتخليص - Qissa Clearance
 
 ## الخدمات (عربي)

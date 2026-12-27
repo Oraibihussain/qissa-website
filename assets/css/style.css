@@ -812,3 +812,4 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 @keyframes waveMove { to { transform: translateX(-50%); } }
 @media (max-width: 720px) { .wave { height: 90px; margin-block: -45px; } .wave__l { width: 400%; } }
 @media (prefers-reduced-motion: reduce) { .wave__l { animation: none; } }
+.trust__cr { display: block; margin-top: 6px; font-size: .85em; opacity: .85; }
