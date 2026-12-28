@@ -13,7 +13,7 @@
   const $ = (s) => root.querySelector(s);
   const msg = (t, bad) => { const all = [...root.querySelectorAll("[data-msg]")]; const m = all.find((x) => x.offsetParent !== null) || all[0]; if (m) { m.textContent = t || ""; m.classList.toggle("is-bad", !!bad); } };
   if (!cfg.url || !cfg.anon || !window.supabase) { msg(tr("التسجيل يشتغل قريباً."), true); return; }
-  const sb = window.supabase.createClient(cfg.url, cfg.anon);
+  const sb = window.supabase.createClient(cfg.url, cfg.anon, { db: { schema: "members" } });
   const home = P + "/account/";
 
   async function profile(uid) {
@@ -63,6 +63,17 @@
 
   if (view === "account") {
     const show = (name) => root.querySelectorAll("[data-step]").forEach((el) => { el.hidden = el.getAttribute("data-step") !== name; });
+    // جمل تتبدّل وقت التحميل
+    const tip = $("[data-tips]");
+    if (tip) {
+      let list = []; try { list = JSON.parse(tip.getAttribute("data-tips")); } catch (e) {}
+      let i = 0;
+      const tick = setInterval(() => {
+        if (tip.closest("[data-step]").hidden || list.length < 2) { clearInterval(tick); return; }
+        tip.classList.add("is-out");
+        setTimeout(() => { i = (i + 1) % list.length; tip.textContent = list[i]; tip.classList.remove("is-out"); }, 350);
+      }, 2600);
+    }
     (async () => {
       const { data: { session } } = await sb.auth.getSession();
       if (!session) { location.replace(P + "/join/#login"); return; }
