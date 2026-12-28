@@ -826,6 +826,8 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 .mfl { display: block; font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
 .mfi { width: 100%; height: 52px; border: 1.5px solid var(--line); border-radius: 14px; padding: 0 14px; font: inherit; background: var(--paper); color: var(--ink); }
 .mfi:focus { outline: none; border-color: var(--yellow); }
+.mcode { text-align: center; letter-spacing: .5em; font-size: 22px; font-weight: 700; }
+.mnote2 { font-size: 13px; color: var(--muted, #667); margin: 8px 0 0; } .mnote2 a { font-weight: 700; }
 .mphone { display: flex; gap: 8px; direction: ltr; } .mphone span { display: flex; align-items: center; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); font-weight: 700; }
 .mbtn { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; border-radius: 16px; background: var(--yellow); color: var(--navy); font-weight: 700; font-size: 17px; margin-top: 22px; }
 .mbtn:disabled { opacity: .6; }
