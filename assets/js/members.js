@@ -84,7 +84,7 @@
         return { company_name: company, cr_number: cr, phone: "+973" + phone };
       };
       const digits = (x) => String(x || "").replace(/\D/g, "");
-      const verified = (ph) => !!u.phone && digits(u.phone) === digits(ph);
+      const verified = (ph) => !cfg.otp || (!!u.phone && digits(u.phone) === digits(ph));
       const send = async (f, ph) => {
         const { error } = await sb.auth.updateUser({ phone: ph });
         if (error) {
