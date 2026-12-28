@@ -171,6 +171,7 @@
       sb.from("member_profiles").update({ last_seen: new Date().toISOString() }).eq("id", u.id);
     })();
     const out = $("[data-logout]");
+    root.querySelectorAll("[data-cancel]").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); out.click(); }));
     if (out) out.addEventListener("click", async (e) => { e.preventDefault(); try { Object.keys(localStorage).filter((k) => k.indexOf("qissa:m:") === 0).forEach((k) => localStorage.removeItem(k)); } catch (er) {} await sb.auth.signOut(); location.replace(P + "/"); });
   }
 })();
