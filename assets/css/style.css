@@ -857,3 +857,5 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 .umenu a:hover, .umenu a:focus-visible { background: #f4efe6; }
 .umenu a.umenu__out { color: #b3261e; border-top: 1px solid #eee; margin-top: 4px; border-radius: 0 0 10px 10px; }
 .umenu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.mrem { display: flex; align-items: center; gap: 10px; margin: 14px 0 16px; font-size: 14.5px; color: #3a4766; cursor: pointer; user-select: none; }
+.mrem input { width: 18px; height: 18px; accent-color: #1b2a4e; margin: 0; flex: none; }

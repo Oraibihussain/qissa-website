@@ -13,7 +13,10 @@
   const $ = (s) => root.querySelector(s);
   const msg = (t, bad) => { const all = [...root.querySelectorAll("[data-msg]")]; const m = all.find((x) => x.offsetParent !== null) || all[0]; if (m) { m.textContent = t || ""; m.classList.toggle("is-bad", !!bad); } };
   if (!cfg.url || !cfg.anon || !window.supabase) { msg(tr("التسجيل يشتغل قريباً."), true); return; }
-  const sb = window.supabase.createClient(cfg.url, cfg.anon, { db: { schema: "members" } });
+  // «خلّني داخل»: إذا انشال الصح، الدخول ينحفظ في sessionStorage ويروح لما يتسكّر المتصفح
+  const remembered = () => { try { return localStorage.getItem("qissa:remember") !== "0"; } catch (e) { return true; } };
+  const mk = () => window.supabase.createClient(cfg.url, cfg.anon, { db: { schema: "members" }, auth: { storage: remembered() ? window.localStorage : window.sessionStorage } });
+  let sb = mk();
   const home = P + "/account/";
 
   async function profile(uid) {
@@ -38,14 +41,18 @@
     if (location.hash === "#login") setMode("login");
     window.addEventListener("hashchange", () => setMode(location.hash === "#login" ? "login" : "signup"));
     sb.auth.getSession().then(({ data }) => { if (data.session) location.replace(home); });
+    const rem = $("[data-remember]");
+    if (rem) rem.checked = remembered();
+    const useRemember = () => { if (!rem) return; try { if (rem.checked) localStorage.removeItem("qissa:remember"); else localStorage.setItem("qissa:remember", "0"); } catch (e) {} sb = mk(); };
     $("[data-google]").addEventListener("click", async () => {
+      useRemember();
       const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + home } });
       if (error) msg(tr("ما قدرنا نفتح جوجل. جرّب مرة ثانية."), true);
     });
     $("form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = e.target, email = f.email.value.trim(), password = f.password.value;
-      const btn = $("[data-submit]"); btn.disabled = true; msg("");
+      const btn = $("[data-submit]"); btn.disabled = true; msg(""); useRemember();
       try {
         if (mode === "signup") {
           if (password.length < 8) { msg(tr("كلمة السر لازم ٨ حروف أو أكثر."), true); return; }

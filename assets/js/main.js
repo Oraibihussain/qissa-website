@@ -276,9 +276,11 @@
 /* المشترك الداخل: «تسجيل الدخول» فوق يصير اسمه ويودّيه لحسابه */
 (window.qissaSignin = () => {
   try {
-    const k = Object.keys(localStorage).find((x) => /^sb-.+-auth-token$/.test(x));
+    const re = /^sb-.+-auth-token$/;
+    let st = localStorage, k = Object.keys(localStorage).find((x) => re.test(x));
+    if (!k) { st = sessionStorage; k = Object.keys(sessionStorage).find((x) => re.test(x)); }
     if (!k) return;
-    const s = JSON.parse(localStorage.getItem(k) || "null");
+    const s = JSON.parse(st.getItem(k) || "null");
     const u = s && (s.user || (s.currentSession && s.currentSession.user));
     if (!u || !s.refresh_token) return;
     let p = null;
@@ -308,7 +310,7 @@
       m.querySelector(".umenu__out").addEventListener("click", (e) => {
         e.preventDefault();
         if (window.qissaLogout) { window.qissaLogout(); return; }
-        try { Object.keys(localStorage).filter((x) => /^sb-.+-auth-token$/.test(x) || x.indexOf("qissa:m:") === 0).forEach((x) => localStorage.removeItem(x)); } catch (er) {}
+        try { [localStorage, sessionStorage].forEach((S) => Object.keys(S).filter((x) => /^sb-.+-auth-token$/.test(x) || x.indexOf("qissa:m:") === 0).forEach((x) => S.removeItem(x))); } catch (er) {}
         location.replace(P + "/");
       });
       const set = (o) => { m.hidden = !o; a.setAttribute("aria-expanded", String(o)); };
