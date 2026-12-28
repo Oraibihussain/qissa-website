@@ -9,7 +9,7 @@ export const site = {
   // دخول المشتركين (Supabase): الرابط والمفتاح العام anon. فاضي = صفحات التسجيل تقول «قريباً»
   supabaseUrl: "https://cdgxcjopvtbzhskizpnl.supabase.co",
   // رمز SMS للتلفون: يتشغّل بعد ما Twilio يوافق على ملف الشركة (Trust Hub)
-  membersOtp: true,
+  membersOtp: false,
   supabaseAnon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNkZ3hjam9wdnRiemhza2l6cG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI1ODQsImV4cCI6MjExMjI4ODU4NH0.Xg4XFcG29-MCA8g-VhNEy36VDyTxRjUJ07cvP9N5GFE",                    // ← رقم السجل التجاري
   email: "info@qissabusiness.com",   // ← الإيميل الرسمي (تأكد منه)
   instagram: "https://www.instagram.com/qissabusiness/", // ← رابط إنستقرام، إذا فاضي ما يطلع
