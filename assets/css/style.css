@@ -856,3 +856,4 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 .umenu a { display: block; padding: 11px 14px; border-radius: 10px; color: #1b2a4e; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .umenu a:hover, .umenu a:focus-visible { background: #f4efe6; }
 .umenu a.umenu__out { color: #b3261e; border-top: 1px solid #eee; margin-top: 4px; border-radius: 0 0 10px 10px; }
+.umenu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
