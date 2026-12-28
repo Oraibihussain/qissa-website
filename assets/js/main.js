@@ -305,8 +305,22 @@
         const l = document.createElement("a"); l.href = h; l.textContent = x; l.setAttribute("role", "menuitem"); if (c) l.className = c; m.appendChild(l);
       });
       w.appendChild(m);
+      m.querySelector(".umenu__out").addEventListener("click", (e) => {
+        e.preventDefault();
+        if (window.qissaLogout) { window.qissaLogout(); return; }
+        try { Object.keys(localStorage).filter((x) => /^sb-.+-auth-token$/.test(x) || x.indexOf("qissa:m:") === 0).forEach((x) => localStorage.removeItem(x)); } catch (er) {}
+        location.replace(P + "/");
+      });
       const set = (o) => { m.hidden = !o; a.setAttribute("aria-expanded", String(o)); };
-      a.addEventListener("click", (e) => { e.preventDefault(); set(m.hidden); });
+      const hov = matchMedia("(hover: hover) and (pointer: fine)").matches;
+      let tm;
+      if (hov) {
+        w.addEventListener("mouseenter", () => { clearTimeout(tm); set(true); });
+        w.addEventListener("mouseleave", () => { tm = setTimeout(() => set(false), 180); });
+        a.addEventListener("focus", () => set(true));
+      } else {
+        a.addEventListener("click", (e) => { e.preventDefault(); set(m.hidden); });
+      }
       document.addEventListener("click", (e) => { if (!w.contains(e.target)) set(false); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
     });
