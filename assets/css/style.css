@@ -841,3 +841,4 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 @media (max-width: 480px) { .burger { width: 40px; height: 40px; } .logo__w { height: 21px; } .logo__q { height: 34px; } .logo { gap: 6px; } .hdr__tools { gap: 6px; } .hdr__tools .lang:not(.signin) { width: 40px; height: 40px; } .hdr__tools .lang.signin { height: 40px; padding: 0 12px; font-size: 12.5px; } }
 @media (max-width: 370px) { .logo__w { height: 18px; } .hdr__tools .lang.signin { padding: 0 10px; font-size: 12px; } }
 @media (max-width: 340px) { .logo__w { display: none; } }
+.mteam { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); } .mteam:hover { color: var(--navy); } .mteam .ic { width: 13px; height: 13px; }
