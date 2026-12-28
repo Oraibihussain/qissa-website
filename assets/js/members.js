@@ -80,7 +80,7 @@
       let u = session.user;
       // نعرض آخر نسخة محفوظة على الجهاز على طول، ونجيب الجديدة من القاعدة
       const ck = "qissa:m:" + u.id;
-      const keep = (x) => { try { if (x) localStorage.setItem(ck, JSON.stringify(x)); } catch (e) {} };
+      const keep = (x) => { try { if (x) localStorage.setItem(ck, JSON.stringify(x)); } catch (e) {} if (window.qissaSignin) window.qissaSignin(); };
       let p = null; try { p = JSON.parse(localStorage.getItem(ck) || "null"); } catch (e) {}
       const fresh = profile(u.id).then((x) => { keep(x); return x; });
       if (!p) p = await fresh; else fresh.then((x) => { if (x) Object.assign(p, x); });

@@ -272,3 +272,27 @@
 
   addEventListener("load", () => ScrollTrigger.refresh());
 })();
+
+/* المشترك الداخل: «تسجيل الدخول» فوق يصير اسمه ويودّيه لحسابه */
+(window.qissaSignin = () => {
+  try {
+    const k = Object.keys(localStorage).find((x) => /^sb-.+-auth-token$/.test(x));
+    if (!k) return;
+    const s = JSON.parse(localStorage.getItem(k) || "null");
+    const u = s && (s.user || (s.currentSession && s.currentSession.user));
+    if (!u || !s.refresh_token) return;
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem("qissa:m:" + u.id) || "null"); } catch (e) {}
+    const m = u.user_metadata || {};
+    const full = ((p && p.full_name) || m.full_name || m.name || "").trim();
+    const first = full.split(/\s+/)[0];
+    const en = document.documentElement.lang === "en";
+    document.querySelectorAll("a.signin").forEach((a) => {
+      a.href = (en ? "/en" : "") + "/account/";
+      a.classList.add("is-in");
+      const sp = a.querySelector("span");
+      if (sp) sp.textContent = first || (en ? "My account" : "حسابي");
+      if (full) a.title = full;
+    });
+  } catch (e) {}
+})();
