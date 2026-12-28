@@ -9,7 +9,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
 const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "64"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "65"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -130,7 +130,7 @@ const header = (L, page, path) => {
     </nav>
     <div class="hdr__tools">
       <a class="lang" data-lang-switch href="${L.lang === "ar" ? path.en : path.ar}" hreflang="${other.lang}" lang="${other.lang}" title="${other.otherLabel === "English" ? "" : ""}${L.otherLabel}">${icon("globe")}<span>${L.otherLabel}</span></a>
-      <a class="lang signin" href="/join/#login" rel="nofollow">${icon("user")}<span>${L.lang === "ar" ? "تسجيل الدخول" : "Sign in"}</span></a>
+      <a class="lang signin" href="${L.lang === "ar" ? "" : "/en"}/join/#login" rel="nofollow">${icon("user")}<span>${L.lang === "ar" ? "تسجيل الدخول" : "Sign in"}</span></a>
       <a class="btn btn--yellow btn--sm hdr__cta" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a>
       <button class="burger" data-burger aria-label="${L.menu}" aria-expanded="false" aria-controls="site-nav">${icon("menu", "ic ic--open")}${icon("close", "ic ic--close")}</button>
     </div>
@@ -183,7 +183,7 @@ const footer = (L) => `<footer class="ftr">
   </div>
   <div class="wrap ftr__bottom">
     <p>© ${site.year} ${L.brand}. ${L.footer.rights}</p>
-    <p class="ftr__legal"><a href="${href(L, "privacy")}">${L.footer.privacy}</a><a class="ftr__team" href="${L.lang === "ar" ? "/login/" : "/en/login/"}" rel="nofollow">${icon("lock")}<span>${L.lang === "ar" ? "دخول الفريق" : "Team sign in"}</span></a>${TRACK ? `<button type="button" class="ftr__cc" data-cc-open>${L.consent.settings}</button>` : ""}</p>
+    <p class="ftr__legal"><a href="${href(L, "privacy")}">${L.footer.privacy}</a>${TRACK ? `<button type="button" class="ftr__cc" data-cc-open>${L.consent.settings}</button>` : ""}</p>
   </div>
 </footer>
 <a class="fab" href="${wa(L.waDefault)}" target="_blank" rel="noopener" aria-label="${L.cta.whatsapp}">${WA_ICON}</a>${TRACK ? consentBanner(L) : ""}`;
@@ -648,69 +648,75 @@ ${urls.map((u) => `  <url><loc>${site.domain}${u}</loc><lastmod>${new Date().toI
 /* ملف التتبع مصدره src/assets/track.js، وينسخ هني. ما يتحمّل في الصفحات إلا إذا TRACK شغال */
 mkdirSync(join(ROOT, "assets", "js"), { recursive: true });
 copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.js"));
-/* ---------- دخول المشتركين (عربي): /join/ و/account/ ---------- */
+/* ---------- دخول المشتركين: /join/ و/account/ (عربي) و/en/join/ و/en/account/ ---------- */
 {
-  const L = t.ar;
   const G = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
   const cfg = `<script>window.QISSA_MEMBERS=${JSON.stringify({ url: site.supabaseUrl, anon: site.supabaseAnon })}</script><script src="/assets/js/supabase.js?v=2.121.0"></script><script src="/assets/js/members.js?v=${V}" defer></script>`;
-  const page = (slug, title, body) => {
-    const path = { ar: `/${slug}/`, en: `/${slug}/` };
-    mkdirSync(join(ROOT, slug), { recursive: true });
-    writeFileSync(join(ROOT, slug, "index.html"), head(L, "home", path, { title: `${title} | قصة لخدمات الأعمال`, desc: "حساب مجاني في قصة لخدمات الأعمال." }).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/<link rel="alternate"[^>]*>/g, "") + header(L, "", { ar: path.ar, en: "/en/" }) + `<main id="main">${body}</main>` + footer(L) + cfg + end());
+  const MT = {
+    ar: { brand: "قصة لخدمات الأعمال", desc: "حساب مجاني في قصة لخدمات الأعمال.", joinT: "سجّل في قصة", loginT: "تسجيل الدخول", joinS: "حساب مجاني يفتح لك خدمات المشتركين.", loginS: "هلا فيك من جديد.", google: "المتابعة بحساب جوجل", or: "أو بالإيميل", name: "الاسم", email: "الإيميل", pass: "كلمة السر", create: "إنشاء الحساب", have: "عندك حساب؟", nohave: "ما عندك حساب؟", signupNow: "سجّل الحين", team: "دخول الفريق", accountT: "حسابي", last: "خطوة أخيرة", company: "اسم الشركة", cr: "رقم السجل التجاري", phone: "رقم التلفون", next: "متابعة", hello: "هلا", svc: "خدمات المشتركين", svcS: "قريباً تنضاف هني.", prof: "ملفي", profS: "اسم الشركة ورقم السجل والتلفون.", out: "تسجيل الخروج", outS: "تقدر ترجع تدخل بأي وقت.", save: "حفظ", back: "رجوع" },
+    en: { brand: "Qissa Business Services", desc: "A free account with Qissa Business Services.", joinT: "Join Qissa", loginT: "Sign in", joinS: "A free account that opens members-only services.", loginS: "Welcome back.", google: "Continue with Google", or: "or with email", name: "Name", email: "Email", pass: "Password", create: "Create account", have: "Already have an account?", nohave: "No account yet?", signupNow: "Sign up", team: "Team sign in", accountT: "My account", last: "One last step", company: "Company name", cr: "CR number", phone: "Phone number", next: "Continue", hello: "Hello", svc: "Members services", svcS: "Coming soon.", prof: "My profile", profS: "Company name, CR number and phone.", out: "Sign out", outS: "You can sign back in anytime.", save: "Save", back: "Back" },
   };
-  page("join", "سجّل في قصة", `<section class="mm"><div class="mcard" data-members="join">
+  const FIELDS = (m, px) => `<label class="mfl" for="${px}-company">${m.company}</label><input class="mfi" id="${px}-company" name="company" autocomplete="organization" required>
+    <label class="mfl" for="${px}-cr">${m.cr}</label><input class="mfi" id="${px}-cr" name="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required>
+    <label class="mfl" for="${px}-phone">${m.phone}</label>
+    <div class="mphone"><span>+973</span><input class="mfi" id="${px}-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required></div>`;
+  for (const lang of ["ar", "en"]) {
+    const L = t[lang], m = MT[lang], pre = lang === "ar" ? "" : "/en";
+    const page = (slug, title, body) => {
+      const path = { ar: `/${slug}/`, en: `/en/${slug}/` };
+      const dir = lang === "ar" ? join(ROOT, slug) : join(ROOT, "en", slug);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, "index.html"), head(L, "home", path, { title: `${title} | ${m.brand}`, desc: m.desc }).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/<link rel="alternate"[^>]*>/g, "") + header(L, "", path) + `<main id="main">${body}</main>` + footer(L) + cfg + end());
+    };
+    page("join", m.joinT, `<section class="mm"><div class="mcard" data-members="join">
   <div class="msteps"><i class="on"></i><i></i></div>
-  <h1 data-only="signup">سجّل في قصة</h1><h1 data-only="login" hidden>تسجيل الدخول</h1>
-  <p class="msub" data-only="signup">حساب مجاني يفتح لك خدمات المشتركين.</p><p class="msub" data-only="login" hidden>هلا فيك من جديد.</p>
-  <button class="gbtn" type="button" data-google>${G}<span>المتابعة بحساب جوجل</span></button>
-  <div class="mor">أو بالإيميل</div>
+  <h1 data-only="signup">${m.joinT}</h1><h1 data-only="login" hidden>${m.loginT}</h1>
+  <p class="msub" data-only="signup">${m.joinS}</p><p class="msub" data-only="login" hidden>${m.loginS}</p>
+  <button class="gbtn" type="button" data-google>${G}<span>${m.google}</span></button>
+  <div class="mor">${m.or}</div>
   <form novalidate>
-    <div data-only="signup"><label class="mfl" for="m-name">الاسم</label><input class="mfi" id="m-name" name="name" autocomplete="name"></div>
-    <label class="mfl" for="m-email">الإيميل</label><input class="mfi" id="m-email" name="email" type="email" dir="ltr" autocomplete="email" required>
-    <label class="mfl" for="m-pass">كلمة السر</label><input class="mfi" id="m-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required minlength="8">
-    <button class="mbtn" type="submit" data-submit>إنشاء الحساب</button>
+    <div data-only="signup"><label class="mfl" for="m-name">${m.name}</label><input class="mfi" id="m-name" name="name" autocomplete="name"></div>
+    <label class="mfl" for="m-email">${m.email}</label><input class="mfi" id="m-email" name="email" type="email" dir="ltr" autocomplete="email" required>
+    <label class="mfl" for="m-pass">${m.pass}</label><input class="mfi" id="m-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required minlength="8">
+    <button class="mbtn" type="submit" data-submit>${m.create}</button>
   </form>
   <p class="mmsg" data-msg role="status"></p>
-  <p class="mnote" data-only="signup">عندك حساب؟ <a href="#login" data-mode="login">تسجيل الدخول</a></p>
-  <p class="mnote" data-only="login" hidden>ما عندك حساب؟ <a href="#" data-mode="signup">سجّل الحين</a></p>
+  <p class="mnote" data-only="signup">${m.have} <a href="#login" data-mode="login">${m.loginT}</a></p>
+  <p class="mnote" data-only="login" hidden>${m.nohave} <a href="#" data-mode="signup">${m.signupNow}</a></p>
+  <a class="mteam" href="${pre}/login/" rel="nofollow">${icon("lock")}<span>${m.team}</span></a>
 </div></section>`);
-  page("account", "حسابي", `<section class="mm" data-members="account">
+    page("account", m.accountT, `<section class="mm" data-members="account">
   <div class="mcard" data-step="phone" hidden>
     <div class="msteps"><i class="on"></i><i class="on"></i></div>
-    <h1>خطوة أخيرة</h1>
-    <form data-phone-form novalidate><label class="mfl" for="m-company">اسم الشركة</label><input class="mfi" id="m-company" name="company" autocomplete="organization" required>
-    <label class="mfl" for="m-cr">رقم السجل التجاري</label><input class="mfi" id="m-cr" name="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required>
-    <label class="mfl" for="m-phone">رقم التلفون</label>
-    <div class="mphone"><span>+973</span><input class="mfi" id="m-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required></div>
-    <button class="mbtn" type="submit">متابعة</button></form>
+    <h1>${m.last}</h1>
+    <form data-phone-form novalidate>${FIELDS(m, "m")}
+    <button class="mbtn" type="submit">${m.next}</button></form>
     <p class="mmsg" data-msg role="status"></p>
   </div>
   <div class="mem" data-step="home" hidden>
-    <h1 data-hello>هلا</h1><p class="msub2" data-me></p>
+    <h1 data-hello>${m.hello}</h1><p class="msub2" data-me></p>
     <div class="mgrid">
-      <div class="mtile mtile--soon"><b>خدمات المشتركين</b><span>قريباً تنضاف هني.</span></div>
-      <a class="mtile" href="#profile" data-open-profile><b>ملفي</b><span>اسم الشركة ورقم السجل والتلفون.</span></a>
-      <a class="mtile" href="#" data-logout><b>تسجيل الخروج</b><span>تقدر ترجع تدخل بأي وقت.</span></a>
+      <div class="mtile mtile--soon"><b>${m.svc}</b><span>${m.svcS}</span></div>
+      <a class="mtile" href="#profile" data-open-profile><b>${m.prof}</b><span>${m.profS}</span></a>
+      <a class="mtile" href="#" data-logout><b>${m.out}</b><span>${m.outS}</span></a>
     </div>
   </div>
   <div class="mcard" data-step="profile" hidden>
-    <h1>ملفي</h1>
-    <form data-profile-form novalidate><label class="mfl" for="p-name">الاسم</label><input class="mfi" id="p-name" name="name" autocomplete="name" required>
-    <label class="mfl" for="p-company">اسم الشركة</label><input class="mfi" id="p-company" name="company" autocomplete="organization" required>
-    <label class="mfl" for="p-cr">رقم السجل التجاري</label><input class="mfi" id="p-cr" name="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required>
-    <label class="mfl" for="p-phone">رقم التلفون</label>
-    <div class="mphone"><span>+973</span><input class="mfi" id="p-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required></div>
-    <button class="mbtn" type="submit">حفظ</button></form>
+    <h1>${m.prof}</h1>
+    <form data-profile-form novalidate><label class="mfl" for="p-name">${m.name}</label><input class="mfi" id="p-name" name="name" autocomplete="name" required>
+    ${FIELDS(m, "p")}
+    <button class="mbtn" type="submit">${m.save}</button></form>
     <p class="mmsg" data-msg role="status"></p>
-    <p class="mnote"><a href="#" data-back>رجوع</a></p>
+    <p class="mnote"><a href="#" data-back>${m.back}</a></p>
   </div>
   <div data-step="loading"><p class="mmsg" data-msg role="status"></p></div>
 </section>`);
+  }
 }
 copyFileSync(join(SRC, "assets", "members.js"), join(ROOT, "assets", "js", "members.js"));
 copyFileSync(join(SRC, "assets", "supabase.js"), join(ROOT, "assets", "js", "supabase.js"));
 const BOTS = ["Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "PerplexityBot", "Google-Extended", "*"];
-writeFileSync(join(ROOT, "robots.txt"), BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /_source/\nDisallow: /_redirect-qissaclearance/\nDisallow: /account/\nDisallow: /join/\n`).join("\n") + `\nSitemap: ${site.domain}/sitemap.xml\n`);
+writeFileSync(join(ROOT, "robots.txt"), BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /_source/\nDisallow: /_redirect-qissaclearance/\nDisallow: /account/\nDisallow: /join/\nDisallow: /en/account/\nDisallow: /en/join/\n`).join("\n") + `\nSitemap: ${site.domain}/sitemap.xml\n`);
 console.log("تم بناء", urls.length, "صفحة في", ROOT, TRACK ? (GA4 ? `| التتبع شغال (${GA4})` : "| معاينة التتبع (بدون جوجل)") : "| بدون تتبع (ga4Id فاضي)");
 /* llms.txt: تعريف قصير بقصة وروابط الخدمات والأدلة لمحركات الذكاء الاصطناعي */
 {
