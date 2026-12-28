@@ -67,7 +67,12 @@
       const { data: { session } } = await sb.auth.getSession();
       if (!session) { location.replace(P + "/join/#login"); return; }
       let u = session.user;
-      let p = await profile(u.id);
+      // نعرض آخر نسخة محفوظة على الجهاز على طول، ونجيب الجديدة من القاعدة
+      const ck = "qissa:m:" + u.id;
+      const keep = (x) => { try { if (x) localStorage.setItem(ck, JSON.stringify(x)); } catch (e) {} };
+      let p = null; try { p = JSON.parse(localStorage.getItem(ck) || "null"); } catch (e) {}
+      const fresh = profile(u.id).then((x) => { keep(x); return x; });
+      if (!p) p = await fresh; else fresh.then((x) => { if (x) Object.assign(p, x); });
       const name = (p && p.full_name) || u.user_metadata.full_name || u.user_metadata.name || "";
       const prov = (u.app_metadata && u.app_metadata.provider) || "email";
       const read = (f) => {
@@ -124,6 +129,7 @@
           const row = Object.assign({ id: u.id, email: u.email, full_name: name, provider: prov }, v);
           const { error } = await sb.from("member_profiles").upsert(row);
           if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
+          keep(row);
           await log("signup_complete", { company: v.company_name, cr: v.cr_number });
           location.reload();
         });
@@ -145,7 +151,7 @@
         if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
         const before = { company: p.company_name, cr: p.cr_number, phone: p.phone, name: p.full_name };
         await log("profile_update", { before, after: { company: v.company_name, cr: v.cr_number, phone: v.phone, name: v.full_name } });
-        p = Object.assign(p, v); delete pf.dataset.sent; pf.querySelector("[data-otp]").hidden = true; msg(tr("انحفظ."));
+        p = Object.assign(p, v); keep(p); delete pf.dataset.sent; pf.querySelector("[data-otp]").hidden = true; msg(tr("انحفظ."));
         $("[data-me]").textContent = [p.full_name, p.company_name, p.cr_number].filter(Boolean).join(" · ");
       });
       $("[data-hello]").textContent = name ? tr("هلا") + " " + name.split(" ")[0] : tr("هلا");
@@ -154,6 +160,6 @@
       sb.from("member_profiles").update({ last_seen: new Date().toISOString() }).eq("id", u.id);
     })();
     const out = $("[data-logout]");
-    if (out) out.addEventListener("click", async (e) => { e.preventDefault(); await sb.auth.signOut(); location.replace(P + "/"); });
+    if (out) out.addEventListener("click", async (e) => { e.preventDefault(); try { Object.keys(localStorage).filter((k) => k.indexOf("qissa:m:") === 0).forEach((k) => localStorage.removeItem(k)); } catch (er) {} await sb.auth.signOut(); location.replace(P + "/"); });
   }
 })();
