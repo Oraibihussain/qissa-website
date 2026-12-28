@@ -4,7 +4,7 @@
 (function () {
   const EN = document.documentElement.lang === "en";
   const P = EN ? "/en" : "";
-  const D = {"التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello"};
+  const D = {"التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello", "اكتب الرمز من ٦ أرقام.": "Enter the 6-digit code.", "الرمز غلط أو انتهى. جرّب مرة ثانية.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب ثاني.": "This number is already used by another account.", "انتظر دقيقة وجرّب مرة ثانية.": "Please wait a minute and try again.", "ما قدرنا نرسل الرمز. جرّب مرة ثانية.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to"};
   const tr = (a) => (EN && D[a]) || a;
   const cfg = window.QISSA_MEMBERS || {};
   const root = document.querySelector("[data-members]");
@@ -36,6 +36,7 @@
     };
     root.querySelectorAll("[data-mode]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); setMode(a.getAttribute("data-mode")); }));
     if (location.hash === "#login") setMode("login");
+    window.addEventListener("hashchange", () => setMode(location.hash === "#login" ? "login" : "signup"));
     sb.auth.getSession().then(({ data }) => { if (data.session) location.replace(home); });
     $("[data-google]").addEventListener("click", async () => {
       const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + home } });
@@ -65,7 +66,7 @@
     (async () => {
       const { data: { session } } = await sb.auth.getSession();
       if (!session) { location.replace(P + "/join/#login"); return; }
-      const u = session.user;
+      let u = session.user;
       let p = await profile(u.id);
       const name = (p && p.full_name) || u.user_metadata.full_name || u.user_metadata.name || "";
       const prov = (u.app_metadata && u.app_metadata.provider) || "email";
@@ -77,17 +78,49 @@
         if (!/^[136]\d{7}$/.test(phone)) return msg(tr("اكتب رقم بحريني من ٨ أرقام."), true);
         return { company_name: company, cr_number: cr, phone: "+973" + phone };
       };
+      const digits = (x) => String(x || "").replace(/\D/g, "");
+      const verified = (ph) => !!u.phone && digits(u.phone) === digits(ph);
+      const send = async (f, ph) => {
+        const { error } = await sb.auth.updateUser({ phone: ph });
+        if (error) {
+          const t = String(error.message || "");
+          if (/already|exists|registered/i.test(t)) msg(tr("هذا الرقم مسجّل في حساب ثاني."), true);
+          else if (error.status === 429 || /rate|seconds|security purposes/i.test(t)) msg(tr("انتظر دقيقة وجرّب مرة ثانية."), true);
+          else msg(tr("ما قدرنا نرسل الرمز. جرّب مرة ثانية."), true);
+          return;
+        }
+        f.dataset.sent = ph; f.querySelector("[data-otp]").hidden = false; f.code.value = ""; f.code.focus();
+        msg(tr("أرسلنا الرمز إلى") + " \u2066" + ph + "\u2069");
+      };
+      // يرجّع true إذا الرقم متأكد منه، وإلا يرسل الرمز أو يتحقق منه
+      const otp = async (f, ph) => {
+        if (verified(ph)) return true;
+        if (f.dataset.sent !== ph) { await send(f, ph); return false; }
+        const code = digits(f.code.value);
+        if (code.length !== 6) { msg(tr("اكتب الرمز من ٦ أرقام."), true); return false; }
+        const { data, error } = await sb.auth.verifyOtp({ phone: ph, token: code, type: "phone_change" });
+        if (error) { msg(tr("الرمز غلط أو انتهى. جرّب مرة ثانية."), true); return false; }
+        if (data && data.user) u = data.user;
+        return true;
+      };
+      const wire = (f) => {
+        f.querySelector("[data-resend]").addEventListener("click", (e) => { e.preventDefault(); if (f.dataset.sent) send(f, f.dataset.sent); });
+        f.phone.addEventListener("input", () => { if (f.dataset.sent && digits(f.phone.value) !== digits(f.dataset.sent).replace(/^973/, "")) { delete f.dataset.sent; f.querySelector("[data-otp]").hidden = true; } });
+      };
       const fill = (f, q) => {
         if (f.name) f.name.value = (q && q.full_name) || name;
         f.company.value = (q && q.company_name) || ""; f.cr.value = (q && q.cr_number) || "";
         f.phone.value = q && q.phone ? q.phone.replace(/^\+973/, "") : "";
       };
-      if (!p || !p.phone || !p.company_name || !p.cr_number) {
+      if (!p || !p.phone || !p.company_name || !p.cr_number || !verified(p.phone)) {
         show("phone");
-        const f = $("[data-phone-form]"); fill(f, p);
+        const f = $("[data-phone-form]"); fill(f, p); wire(f);
+        let busy = false;
         f.addEventListener("submit", async (e) => {
           e.preventDefault();
+          if (busy) return;
           const v = read(f); if (!v) return;
+          busy = true; const ok = await otp(f, v.phone).finally(() => { busy = false; }); if (!ok) return;
           const row = Object.assign({ id: u.id, email: u.email, full_name: name, provider: prov }, v);
           const { error } = await sb.from("member_profiles").upsert(row);
           if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
@@ -96,20 +129,23 @@
         });
         return;
       }
-      const pf = $("[data-profile-form]");
+      const pf = $("[data-profile-form]"); wire(pf);
+      let pbusy = false;
       const openProfile = () => { fill(pf, p); show("profile"); };
       root.querySelector("[data-open-profile]").addEventListener("click", (e) => { e.preventDefault(); openProfile(); });
       root.querySelector("[data-back]").addEventListener("click", (e) => { e.preventDefault(); show("home"); });
       if (location.hash === "#profile") setTimeout(openProfile, 0);
       pf.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (pbusy) return;
         const v = read(pf); if (!v) return;
+        pbusy = true; const ok = await otp(pf, v.phone).finally(() => { pbusy = false; }); if (!ok) return;
         v.full_name = pf.name.value.trim();
         const { error } = await sb.from("member_profiles").update(v).eq("id", u.id);
         if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
         const before = { company: p.company_name, cr: p.cr_number, phone: p.phone, name: p.full_name };
         await log("profile_update", { before, after: { company: v.company_name, cr: v.cr_number, phone: v.phone, name: v.full_name } });
-        p = Object.assign(p, v); msg(tr("انحفظ."));
+        p = Object.assign(p, v); delete pf.dataset.sent; pf.querySelector("[data-otp]").hidden = true; msg(tr("انحفظ."));
         $("[data-me]").textContent = [p.full_name, p.company_name, p.cr_number].filter(Boolean).join(" · ");
       });
       $("[data-hello]").textContent = name ? tr("هلا") + " " + name.split(" ")[0] : tr("هلا");
