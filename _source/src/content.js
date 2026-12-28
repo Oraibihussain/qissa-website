@@ -5,7 +5,10 @@ export const site = {
   domain: "https://qissabusiness.com",
   whatsapp: "97338177593",            // ← رقم الواتساب بدون + وبدون مسافات
   phoneDisplay: "38177593",           // ← الرقم مثل ما يطلع للزوار: متصل بدون مسافات ولا (973+)
-  cr: "172906-4",                    // ← رقم السجل التجاري
+  cr: "172906-4",
+  // دخول المشتركين (Supabase): الرابط والمفتاح العام anon. فاضي = صفحات التسجيل تقول «قريباً»
+  supabaseUrl: "https://cdgxcjopvtbzhskizpnl.supabase.co",
+  supabaseAnon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNkZ3hjam9wdnRiemhza2l6cG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI1ODQsImV4cCI6MjExMjI4ODU4NH0.Xg4XFcG29-MCA8g-VhNEy36VDyTxRjUJ07cvP9N5GFE",                    // ← رقم السجل التجاري
   email: "info@qissabusiness.com",   // ← الإيميل الرسمي (تأكد منه)
   instagram: "https://www.instagram.com/qissabusiness/", // ← رابط إنستقرام، إذا فاضي ما يطلع
   // موقع المكتب في قوقل ماب (بو قوة)

@@ -2,35 +2,49 @@ User-agent: Googlebot
 Allow: /
 Disallow: /_source/
 Disallow: /_redirect-qissaclearance/
+Disallow: /account/
+Disallow: /join/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /_source/
 Disallow: /_redirect-qissaclearance/
+Disallow: /account/
+Disallow: /join/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /_source/
 Disallow: /_redirect-qissaclearance/
+Disallow: /account/
+Disallow: /join/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /_source/
 Disallow: /_redirect-qissaclearance/
+Disallow: /account/
+Disallow: /join/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /_source/
 Disallow: /_redirect-qissaclearance/
+Disallow: /account/
+Disallow: /join/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /_source/
 Disallow: /_redirect-qissaclearance/
+Disallow: /account/
+Disallow: /join/
 
 User-agent: *
 Allow: /
 Disallow: /_source/
 Disallow: /_redirect-qissaclearance/
+Disallow: /account/
+Disallow: /join/
 
 Sitemap: https://qissabusiness.com/sitemap.xml
