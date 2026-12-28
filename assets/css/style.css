@@ -721,7 +721,8 @@ a.ccard:hover { transform: translateY(-4px); background: var(--yellow); }
 .login { max-width: 520px; }
 .login__form { grid-template-columns: 1fr; }
 .login__err { margin: 0; padding: 12px 16px; border-radius: 14px; background: #FDECEC; color: #9B1C1C; font-weight: 700; font-size: 14.5px; }
-@media (max-width: 720px) { .hdr__tools .signin span { display: none; } .hdr__tools .signin { padding: 9px; } }
+@media (max-width: 720px) { .hdr__tools .lang.signin { width: auto; padding: 0 14px; font-size: 13px; white-space: nowrap; } .hdr__tools .lang.signin .ic { display: none; } .hdr__tools .lang.signin span { display: inline; } }
+.ftr__team { display: inline-flex; align-items: center; gap: 5px; margin-inline-start: 16px; opacity: .65; font-size: 12.5px; } .ftr__team:hover { opacity: 1; } .ftr__team .ic { width: 13px; height: 13px; }
 
 /* اللوجو الجديد: القاف دايماً يمين النص مثل الشعار المعتمد، حتى في الإنجليزي */
 html[dir="ltr"] .logo { flex-direction: row-reverse; }
@@ -837,3 +838,6 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 .mtile { background: #fff; border-radius: 24px; padding: 24px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; }
 .mtile b { font-size: 19px; } .mtile span { font-size: 14px; color: var(--muted); } .mtile--soon { background: var(--ivory); }
 [hidden] { display: none !important; }
+@media (max-width: 480px) { .burger { width: 40px; height: 40px; } .logo__w { height: 21px; } .logo__q { height: 34px; } .logo { gap: 6px; } .hdr__tools { gap: 6px; } .hdr__tools .lang:not(.signin) { width: 40px; height: 40px; } .hdr__tools .lang.signin { height: 40px; padding: 0 12px; font-size: 12.5px; } }
+@media (max-width: 370px) { .logo__w { height: 18px; } .hdr__tools .lang.signin { padding: 0 10px; font-size: 12px; } }
+@media (max-width: 340px) { .logo__w { display: none; } }

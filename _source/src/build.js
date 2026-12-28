@@ -9,7 +9,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
 const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "62"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "63"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -59,6 +59,7 @@ const I = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/>',
+  user: `<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`,
   lock: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   pin: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
@@ -129,7 +130,7 @@ const header = (L, page, path) => {
     </nav>
     <div class="hdr__tools">
       <a class="lang" data-lang-switch href="${L.lang === "ar" ? path.en : path.ar}" hreflang="${other.lang}" lang="${other.lang}" title="${other.otherLabel === "English" ? "" : ""}${L.otherLabel}">${icon("globe")}<span>${L.otherLabel}</span></a>
-      <a class="lang signin" href="${L.lang === "ar" ? "/login/" : "/en/login/"}" rel="nofollow" title="${L.lang === "ar" ? "دخول الفريق" : "Team sign in"}">${icon("lock")}<span>${L.lang === "ar" ? "دخول الفريق" : "Sign in"}</span></a>
+      <a class="lang signin" href="/join/#login" rel="nofollow">${icon("user")}<span>${L.lang === "ar" ? "تسجيل الدخول" : "Sign in"}</span></a>
       <a class="btn btn--yellow btn--sm hdr__cta" href="${wa(L.waDefault)}" target="_blank" rel="noopener">${WA_ICON}<span>${L.cta.whatsapp}</span></a>
       <button class="burger" data-burger aria-label="${L.menu}" aria-expanded="false" aria-controls="site-nav">${icon("menu", "ic ic--open")}${icon("close", "ic ic--close")}</button>
     </div>
@@ -182,7 +183,7 @@ const footer = (L) => `<footer class="ftr">
   </div>
   <div class="wrap ftr__bottom">
     <p>© ${site.year} ${L.brand}. ${L.footer.rights}</p>
-    <p class="ftr__legal"><a href="${href(L, "privacy")}">${L.footer.privacy}</a>${TRACK ? `<button type="button" class="ftr__cc" data-cc-open>${L.consent.settings}</button>` : ""}</p>
+    <p class="ftr__legal"><a href="${href(L, "privacy")}">${L.footer.privacy}</a><a class="ftr__team" href="${L.lang === "ar" ? "/login/" : "/en/login/"}" rel="nofollow">${icon("lock")}<span>${L.lang === "ar" ? "دخول الفريق" : "Team sign in"}</span></a>${TRACK ? `<button type="button" class="ftr__cc" data-cc-open>${L.consent.settings}</button>` : ""}</p>
   </div>
 </footer>
 <a class="fab" href="${wa(L.waDefault)}" target="_blank" rel="noopener" aria-label="${L.cta.whatsapp}">${WA_ICON}</a>${TRACK ? consentBanner(L) : ""}`;
