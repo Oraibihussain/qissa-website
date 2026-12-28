@@ -4,7 +4,7 @@
 (function () {
   const EN = document.documentElement.lang === "en";
   const P = EN ? "/en" : "";
-  const D = {"التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello", "اكتب الرمز من ٦ أرقام.": "Enter the 6-digit code.", "الرمز غلط أو انتهى. جرّب مرة ثانية.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب ثاني.": "This number is already used by another account.", "انتظر دقيقة وجرّب مرة ثانية.": "Please wait a minute and try again.", "ما قدرنا نرسل الرمز. جرّب مرة ثانية.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to"};
+  const D = {"التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello", "اكتب الرمز من ٦ أرقام.": "Enter the 6-digit code.", "الرمز غلط أو انتهى. جرّب مرة ثانية.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب ثاني.": "This number is already used by another account.", "انتظر دقيقة وجرّب مرة ثانية.": "Please wait a minute and try again.", "ما قدرنا نرسل الرمز. جرّب مرة ثانية.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتين السر مو نفس الشي.": "The two passwords don't match."};
   const tr = (a) => (EN && D[a]) || a;
   const cfg = window.QISSA_MEMBERS || {};
   const root = document.querySelector("[data-members]");
@@ -84,6 +84,24 @@
       let p = null; try { p = JSON.parse(localStorage.getItem(ck) || "null"); } catch (e) {}
       const fresh = profile(u.id).then((x) => { keep(x); return x; });
       if (!p) p = await fresh; else fresh.then((x) => { if (x) Object.assign(p, x); });
+      // حساب سوّاه الفريق: أول دخول لازم يختار كلمة سر خاصة فيه
+      if (u.user_metadata && u.user_metadata.must_change_password) {
+        show("password");
+        const pf0 = $("[data-pass-form]");
+        pf0.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const a = pf0.p1.value, b = pf0.p2.value;
+          if (a.length < 8) return msg(tr("كلمة السر لازم ٨ حروف أو أكثر."), true);
+          if (a !== b) return msg(tr("كلمتين السر مو نفس الشي."), true);
+          const btn = pf0.querySelector("button"); btn.disabled = true;
+          const { error } = await sb.auth.updateUser({ password: a, data: { must_change_password: false } });
+          btn.disabled = false;
+          if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
+          await log("password_set", {});
+          location.reload();
+        });
+        return;
+      }
       const name = (p && p.full_name) || u.user_metadata.full_name || u.user_metadata.name || "";
       const prov = (u.app_metadata && u.app_metadata.provider) || "email";
       const read = (f) => {
