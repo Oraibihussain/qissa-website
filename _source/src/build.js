@@ -9,7 +9,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
 const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "63"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "64"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -678,7 +678,9 @@ copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.
   <div class="mcard" data-step="phone" hidden>
     <div class="msteps"><i class="on"></i><i class="on"></i></div>
     <h1>خطوة أخيرة</h1>
-    <form data-phone-form novalidate><label class="mfl" for="m-phone">رقم التلفون</label>
+    <form data-phone-form novalidate><label class="mfl" for="m-company">اسم الشركة</label><input class="mfi" id="m-company" name="company" autocomplete="organization" required>
+    <label class="mfl" for="m-cr">رقم السجل التجاري</label><input class="mfi" id="m-cr" name="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required>
+    <label class="mfl" for="m-phone">رقم التلفون</label>
     <div class="mphone"><span>+973</span><input class="mfi" id="m-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required></div>
     <button class="mbtn" type="submit">متابعة</button></form>
     <p class="mmsg" data-msg role="status"></p>
@@ -687,8 +689,20 @@ copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.
     <h1 data-hello>هلا</h1><p class="msub2" data-me></p>
     <div class="mgrid">
       <div class="mtile mtile--soon"><b>خدمات المشتركين</b><span>قريباً تنضاف هني.</span></div>
+      <a class="mtile" href="#profile" data-open-profile><b>ملفي</b><span>اسم الشركة ورقم السجل والتلفون.</span></a>
       <a class="mtile" href="#" data-logout><b>تسجيل الخروج</b><span>تقدر ترجع تدخل بأي وقت.</span></a>
     </div>
+  </div>
+  <div class="mcard" data-step="profile" hidden>
+    <h1>ملفي</h1>
+    <form data-profile-form novalidate><label class="mfl" for="p-name">الاسم</label><input class="mfi" id="p-name" name="name" autocomplete="name" required>
+    <label class="mfl" for="p-company">اسم الشركة</label><input class="mfi" id="p-company" name="company" autocomplete="organization" required>
+    <label class="mfl" for="p-cr">رقم السجل التجاري</label><input class="mfi" id="p-cr" name="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required>
+    <label class="mfl" for="p-phone">رقم التلفون</label>
+    <div class="mphone"><span>+973</span><input class="mfi" id="p-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required></div>
+    <button class="mbtn" type="submit">حفظ</button></form>
+    <p class="mmsg" data-msg role="status"></p>
+    <p class="mnote"><a href="#" data-back>رجوع</a></p>
   </div>
   <div data-step="loading"><p class="mmsg" data-msg role="status"></p></div>
 </section>`);
