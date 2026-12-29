@@ -200,3 +200,4 @@ body.sv-page{padding-bottom:76px}}
 .sv-wait b{display:block;color:#fff;font-size:22px;margin-bottom:6px}.sv-wait p{color:rgba(255,255,255,.8);margin:0 0 16px}
 @media print{.sv-eg-ask{display:none}}
 .sv-print small{display:block}
+html[dir="ltr"] .sv-back .ic,html[dir="ltr"] .sv-hero .btn .ic,html[dir="ltr"] .sv-next .ic,html[dir="ltr"] .sv-go .ic,html[dir="ltr"] .sv-acts [data-share] .ic{transform:scaleX(-1)}
