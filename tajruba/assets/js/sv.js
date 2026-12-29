@@ -93,8 +93,7 @@ function hub(){
   const n=10,a=total(n,2026),b=total(n,2027);
   return`<section class="sv-hello"><div><p class="sv-eyebrow">خدماتي</p><h1>هلا ${esc(ownerName())} 👋</h1><p class="sv-lead">كل حاسبات قصة بمكان واحد، ببلاش لأنك مشترك. احسب، وإذا تبي نخلّصها عنك، كلّمنا.</p></div></section>
   <a class="sv-hero" href="#forecast">
-    <div class="sv-hero__tx"><span class="sv-new"><i></i>جديد</span><h2>حاسبة رسوم العمال<br>بالقانون الجديد</h2><p>الرسوم تزيد من 1 يناير 2027. اكتب عدد عمالك، ونطلع لك كم بتدفع كل سنة لين 2029، ومن وين جات الزيادة.</p><span class="btn btn--yellow">احسب رسوم عمالك ${ic('arrow')}</span></div>
-    <div class="sv-hero__eg" aria-hidden="true"><small>مثال: 10 عمال</small><div class="sv-eg"><span>2026</span><b>${c(a,0)}</b></div><div class="sv-eg on"><span>2027</span><b>${c(b,0)}</b></div><p>زيادة <b>${c(b-a,0)} د.ب</b> بالسنة</p></div></a>
+    <div class="sv-hero__tx"><span class="sv-new"><i></i>جديد</span><h2>حاسبة رسوم العمال<br>بالقانون الجديد</h2><p>الرسوم تزيد من 1 يناير 2027. اكتب عدد عمالك، ونطلع لك كم بتدفع كل سنة لين 2029، ومن وين جات الزيادة.</p><span class="btn btn--yellow">احسب رسوم عمالك ${ic('arrow')}</span></div></a>
   ${GROUPS.map(g=>`<section class="sv-group"><div class="sv-gh"><h2>${g.t}</h2><p>${g.s}</p></div><div class="sv-grid">${g.items.map(card).join('')}</div></section>`).join('')}
   <section class="sv-group"><div class="sv-gh"><h2>قريباً</h2><p>نشتغل عليها، وبتنضاف هني أول ما تجهز.</p></div><div class="sv-grid">${SOON.map(([i,t,s])=>`<div class="sv-card is-soon"><span class="sv-ic">${ic(i)}</span><span class="sv-tx"><b>${t}</b><small>${s}</small></span><span class="sv-soon">قريباً</span></div>`).join('')}</div></section>
   <section class="sv-help"><div><h2>تبي قصة تخلّصها عنك؟</h2><p>من التصاريح لين السجل والتأمينات، فريقنا يخلّص معاملاتك.</p></div><a class="btn btn--yellow" href="https://wa.me/97338177593" target="_blank" rel="noopener">${ic('wa')} واتساب: 38177593</a></section>`}
