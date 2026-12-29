@@ -11,7 +11,7 @@ const F={2026:{p:105,h:90},2027:{p:111,h:108},2028:{p:118,h:126},2029:{p:125,h:1
 const renew=w=>{const y=Math.min(2029,Math.max(2026,pd(w.exp).getFullYear())),f=F[y],m=+w.m||24;return Math.round((f.p+f.h)*m/12)};
 const KEY='qs:visas:',IDX='qs:visas:last';
 const keyOf=o=>KEY+(o.n.trim()+'|'+o.co.trim()).toLowerCase();
-const blank=()=>({owner:{n:'حسين',co:'',e:''},rem:{on:true,days:30,also7:true},w:[]});
+const blank=()=>({owner:{n:window.TESTER&&window.TESTER!=='ضيفنا'?window.TESTER:'',co:'',e:''},rem:{on:true,days:30,also7:true},w:[]});
 let S=null,EDIT=null;
 function load(){try{const k=localStorage.getItem(IDX);S=k&&JSON.parse(localStorage.getItem(k))||null}catch(e){S=null}}
 function save(){if(!S.owner.co)return;try{const k=keyOf(S.owner);localStorage.setItem(k,JSON.stringify(S));localStorage.setItem(IDX,k)}catch(e){}flash()}
