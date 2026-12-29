@@ -49,7 +49,7 @@ function form(){const w=EDIT==='new'?{n:'',job:'',nat:'',exp:'',m:24}:S.w.find(x
  <div class="sv-f" data-one><label for="wn">اسم العامل</label><input id="wn" value="${esc(w.n)}"></div>
  <div class="sv-f" data-many hidden><label for="wc">كم عامل؟</label><input id="wc" value="2" inputmode="numeric"><small class="sv-muted">بنسميهم «عامل 1، عامل 2…» وتقدر تعدل أسماءهم بعدين.</small></div>
  <div class="vw-2"><div class="sv-f"><label for="wj">الوظيفة (اختياري)</label><input id="wj" value="${esc(w.job)}"></div><div class="sv-f"><label for="wt">الجنسية (اختياري)</label><input id="wt" value="${esc(w.nat)}"></div></div>
- <div class="vw-2"><div class="sv-f"><label for="we">تاريخ انتهاء الفيزا</label><input id="we" type="date" value="${esc(w.exp)}"></div><div class="sv-f"><label for="wm">مدة التجديد</label><select id="wm">${[[12,'سنة'],[24,'سنتين']].map(([v,t])=>`<option value="${v}" ${+w.m===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ <div class="vw-2"><div class="sv-f"><label for="we">تاريخ انتهاء الفيزا</label><input id="we" type="date" value="${esc(w.exp)}"></div><div class="sv-f"><label for="wm">مدة التجديد</label><select id="wm">${[[6,'6 شهور'],[12,'سنة'],[24,'سنتين']].map(([v,t])=>`<option value="${v}" ${+w.m===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
  <p class="vw-err" id="wErr" hidden></p><button class="btn btn--yellow">${svg('check')} احفظ</button></form></div>`}
 /* ===== معاينة الإيميل ===== */
 function mail(){const W=[...S.w].sort((a,b)=>left(a)-left(b)),w=W.find(x=>left(x)>=0)||W[0],d=left(w),k=S.rem.days;
@@ -57,7 +57,7 @@ function mail(){const W=[...S.w].sort((a,b)=>left(a)-left(b)),w=W.find(x=>left(x
  <dl class="vw-hd"><dt>من</dt><dd dir="ltr">Qissa Business Services &lt;info@qissabusiness.com&gt;</dd><dt>إلى</dt><dd dir="ltr">${esc(S.owner.e||'—')}</dd><dt>الموضوع</dt><dd>${d<0?`تنبيه: فيزا ${esc(w.n)} انتهت قبل ${-d} يوم`:`تذكير: فيزا ${esc(w.n)} تنتهي ${d>0?`بعد ${d} يوم`:'اليوم'}`}</dd></dl>
  <div class="vw-mb"><div class="vw-mtop"><img src="assets/img/qaf.png" alt="" width="14" height="32"><span>قصة لخدمات الأعمال</span></div>
  <p>هلا ${esc(S.owner.n)}،</p><p>هذا تذكير من «خدماتي» في قصة: فيزا العامل <b>${esc(w.n)}</b>${w.job?` (${esc(w.job)})`:''} في <b>${esc(S.owner.co)}</b> ${d<0?'انتهت يوم':'تنتهي يوم'} <b>${dn(pd(w.exp))}</b>.</p>
- <p>كلفة التجديد التقريبية (${+w.m===12?'سنة':'سنتين'}): <b>${renew(w).toLocaleString('en-US')} د.ب</b>، رسم التصريح والرعاية الصحية حسب قرارات 2025.</p>
+ <p>كلفة التجديد التقريبية (${+w.m===6?'6 شهور':+w.m===12?'سنة':'سنتين'}): <b>${renew(w).toLocaleString('en-US')} د.ب</b>، رسم التصريح والرعاية الصحية حسب قرارات 2025.</p>
  <p>جدد قبل الانتهاء عشان تتجنب الغرامات وتوقّف المعاملات. وإذا تبينا نخلّصها عنك، رد على هالإيميل أو كلّمنا واتساب 38177593.</p>
  <span class="vw-mbtn">شوف كل عمالي</span><p class="vw-mfoot">وصلك هالإيميل لأنك فعّلت التذكير بالإيميل (${k===60?'قبل شهرين':k===30?'قبل شهر':'قبل أسبوعين'}${S.rem.also7?'، وقبل أسبوع':''}). تقدر توقفه من «خدماتي».</p></div></div></div>`}
 /* ===== التشغيل ===== */
