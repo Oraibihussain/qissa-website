@@ -1,0 +1,203 @@
+/* خدماتي: صفحة خدمات المشتركين (معاينة). كل الحسابات هني، بدون أي اتصال برا. */
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,q=>`&#${q.charCodeAt()};`);
+const c=(x,d=3)=>(Math.round(x*10**d)/10**d).toLocaleString('en-US',{maximumFractionDigits:d});
+const bd=(x,d)=>`${c(x,d===undefined?(Math.abs(x)>=100?0:3):d)} د.ب`;
+const NOW=new Date(),Y0=Math.min(2029,Math.max(2026,NOW.getFullYear()));
+
+/* ===== رسوم الهيئة والرعاية (قرار رئيس مجلس الوزراء 79 لسنة 2025، وقرار وزير الصحة 44 لسنة 2025) ===== */
+// p التصريح بالسنة، h الرعاية الصحية بالسنة، a الرسم الشهري لأول 5 عمال، b من السادس
+const F={2026:{p:105,h:90,a:7.5,b:12.5},2027:{p:111,h:108,a:10,b:15},2028:{p:118,h:126,a:20,b:20},2029:{p:125,h:144,a:30,b:30}};
+const fee=y=>F[Math.min(2029,Math.max(2026,y))];
+const monthly=(n,y)=>Math.min(n,5)*fee(y).a+Math.max(n-5,0)*fee(y).b;
+const yearCost=(n,y)=>({p:n*fee(y).p,h:n*fee(y).h,m:monthly(n,y)*12});
+const total=(n,y)=>{const r=yearCost(n,y);return r.p+r.h+r.m};
+
+/* ===== التأمينات الاجتماعية (قانون 14 لسنة 2022) ===== */
+// حصة صاحب العمل في التقاعد للبحريني: 15% في 2026، وتزيد 1% كل سنة لين 17% في 2028
+const pension=y=>Math.min(17,Math.max(15,15+y-2026)),CAP=4000;
+function sio(b,w,y,long){const x=Math.min(CAP,w);
+  const boss=b?[['التقاعد',x*pension(y)/100,pension(y)],['إصابات العمل',x*.03,3]]:[['إصابات العمل',x*.03,3],['مكافأة نهاية الخدمة',w*(long?.084:.042),long?8.4:4.2]];
+  const him=b?[['التقاعد',x*.07,7],['التأمين ضد التعطل',x*.01,1]]:[['التأمين ضد التعطل',x*.01,1]];
+  const sum=l=>l.reduce((s,i)=>s+i[1],0);return{boss,him,bossSum:sum(boss),himSum:sum(him)}}
+const fullYear=(b,w,y,six)=>{const s=sio(b,w,y,false).bossSum*12,f=fee(y);return w*12+s+(b?0:f.p+f.h+(six?f.b:f.a)*12)};
+
+/* ===== نهاية الخدمة (قانون العمل 36 لسنة 2012) ===== */
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addM=(d,k)=>{const last=new Date(d.getFullYear(),d.getMonth()+k+1,0).getDate();return new Date(d.getFullYear(),d.getMonth()+k,Math.min(d.getDate(),last))};
+const years=(a,b)=>{let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(addM(a,m)>b)m--;if(m<0)return 0;const p=addM(a,m),n=addM(a,m+1);return Math.max(0,(m+(b-p)/(n-p))/12)};
+const eosM=y=>Math.min(y,3)*.5+Math.max(0,y-3);
+const EOS0=new Date(2024,2,1);
+function eos({w,h,e,taken,fired,noNotice}){const a=parse(h),z=parse(e);z.setDate(z.getDate()+1);const y=years(a,z),day=w/30,l=[];
+  const pre=a>=EOS0?0:eosM(years(a,z<EOS0?z:EOS0)),fund=Math.max(0,eosM(y)-pre)*w;
+  if(pre)l.push(['مكافأة المدة قبل مارس 2024',pre*w]);
+  const left=Math.max(0,y*30-taken);if(left)l.push([`رصيد الإجازات (${c(left,1)} يوم)`,left*day]);
+  if(noNotice)l.push(['بدل الإخطار (30 يوم)',w]);
+  if(fired&&y*12>3){const d=Math.min(360,Math.max(30,y*12*2));l.push([`تعويض الإنهاء بدون سبب مشروع (${c(d,0)} يوم)`,d*day])}
+  return{y,lines:l,boss:l.reduce((t,i)=>t+i[1],0),fund}}
+
+/* ===== السجل التجاري ===== */
+// تجديد السجل 50، والأنشطة 100 (دليل الخدمات الحكومي). غرامة التأخير: 10 بالشهر أول سنة، 20 الثانية، 30 الثالثة، وبعدها 500 لكل سنة أو جزء منها، والحد 5000
+const crLate=m=>{const k=(a,r)=>Math.max(0,Math.min(12,m-a))*r;return Math.min(5000,k(0,10)+k(12,20)+k(24,30)+Math.ceil(Math.max(0,m-36)/12)*500)};
+
+/* ===== قائمة الخدمات ===== */
+const IC={
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ plus:'<circle cx="10" cy="8" r="4"/><path d="M2 21c0-4.4 3.6-7 8-7 1.6 0 3 .3 4.2.9M18 14v6M15 17h6"/>',
+ scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ exit:'<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ half:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" opacity=".25"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ chart:'<path d="M4 20h16M7 16v-4M11 16V8M15 16v-6M19 16V5"/>',
+ bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ case:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ people:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 14c3 0 5.5 2 5.5 5"/>',
+ back:'<path d="M9 6l6 6-6 6"/>',arrow:'<path d="M15 6l-6 6 6 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6M12 17h0"/>',
+ wa:'<path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9z"/>'
+};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const GROUPS=[
+ {t:'عمالي',s:'بياناتهم وتواريخ فيزهم، محفوظة باسمك واسم شركتك.',items:['visas']},
+ {t:'حاسبات العمال',s:'قبل ما توظف، وكل شهر، ولما يطلع العامل.',items:['hire','vs','sio','eos','ot','part']},
+ {t:'منشأتي',s:'السجل والبحرنة ومبيعاتك.',items:['quota','cr','be']}
+];
+const TOOLS={
+ visas:{i:'bell',t:'عمالي وفيزهم',s:'سجّل تواريخ فيز عمالك، ونذكرك بالإيميل قبل ما تنتهي.',feat:1},
+ forecast:{i:'chart',t:'حاسبة رسوم العمال بالقانون الجديد',s:'كم بتدفع للهيئة والرعاية الصحية كل سنة لين 2029، حسب عدد عمالك.'},
+ hire:{i:'plus',t:'كم يكلفني عامل جديد؟',s:'الرسوم الحكومية والتذكرة والسكن، قبل ما توظف.'},
+ vs:{i:'scale',t:'بحريني أو أجنبي؟',s:'كلفة نفس الوظيفة بالاثنين، والراتب البحريني اللي يساويها.'},
+ sio:{i:'shield',t:'التأمينات الاجتماعية',s:'حصتك وحصة الموظف كل شهر، بحريني أو أجنبي.'},
+ eos:{i:'exit',t:'مستحقات نهاية الخدمة',s:'الإجازات والإخطار والتعويض، وشنو تدفعه التأمينات عنك.'},
+ ot:{i:'clock',t:'العمل الإضافي',s:'أجر الساعات الإضافية بالنهار والليل والراحة والعطل.'},
+ part:{i:'half',t:'راتب جزء من الشهر',s:'لموظف بدأ أو طلع في نص الشهر.'},
+ quota:{i:'people',t:'البحرنة: وين أنا؟',s:'نسبتك الحين، وكم بحريني تحتاج قبل ما تجيب أجنبي.'},
+ cr:{i:'doc',t:'تجديد السجل وغرامة التأخير',s:'رسوم التجديد، وكم الغرامة لو تأخرت.'},
+ be:{i:'flag',t:'نقطة التعادل',s:'كم لازم تبيع بالشهر عشان تغطي مصاريفك.'}
+};
+const SOON=[['people','مجتمع قصة','أصحاب الأعمال في البحرين، يسألون ويتبادلون الخبرة.']];
+
+/* ===== الصفحة الرئيسية للخدمات ===== */
+const card=k=>{const x=TOOLS[k];return`<a class="sv-card${x.feat?' is-feat':''}" href="#${k}"><span class="sv-ic">${ic(x.i)}</span><span class="sv-tx"><b>${x.t}</b><small>${x.s}</small></span><span class="sv-go">${ic('arrow')}</span></a>`};
+const ownerName=()=>{try{const k=localStorage.getItem('qs:visas:last');const o=k&&JSON.parse(localStorage.getItem(k)).owner;return o&&o.n||'حسين'}catch(e){return'حسين'}};
+function hub(){
+  const n=10,a=total(n,2026),b=total(n,2027);
+  return`<section class="sv-hello"><div><p class="sv-eyebrow">خدماتي</p><h1>هلا ${esc(ownerName().split(' ')[0])} 👋</h1><p class="sv-lead">كل حاسبات قصة بمكان واحد، ببلاش لأنك مشترك. احسب، وإذا تبي نخلّصها عنك، كلّمنا.</p></div></section>
+  <a class="sv-hero" href="#forecast">
+    <div class="sv-hero__tx"><span class="sv-new"><i></i>جديد</span><h2>حاسبة رسوم العمال<br>بالقانون الجديد</h2><p>الرسوم تزيد من 1 يناير 2027. اكتب عدد عمالك، ونطلع لك كم بتدفع كل سنة لين 2029، ومن وين جات الزيادة.</p><span class="btn btn--yellow">احسب رسوم عمالك ${ic('arrow')}</span></div>
+    <div class="sv-hero__eg" aria-hidden="true"><small>مثال: 10 عمال</small><div class="sv-eg"><span>2026</span><b>${c(a,0)}</b></div><div class="sv-eg on"><span>2027</span><b>${c(b,0)}</b></div><p>زيادة <b>${c(b-a,0)} د.ب</b> بالسنة</p></div></a>
+  ${GROUPS.map(g=>`<section class="sv-group"><div class="sv-gh"><h2>${g.t}</h2><p>${g.s}</p></div><div class="sv-grid">${g.items.map(card).join('')}</div></section>`).join('')}
+  <section class="sv-group"><div class="sv-gh"><h2>قريباً</h2><p>نشتغل عليها، وبتنضاف هني أول ما تجهز.</p></div><div class="sv-grid">${SOON.map(([i,t,s])=>`<div class="sv-card is-soon"><span class="sv-ic">${ic(i)}</span><span class="sv-tx"><b>${t}</b><small>${s}</small></span><span class="sv-soon">قريباً</span></div>`).join('')}</div></section>
+  <section class="sv-help"><div><h2>تبي قصة تخلّصها عنك؟</h2><p>من التصاريح لين السجل والتأمينات، فريقنا يخلّص معاملاتك.</p></div><a class="btn btn--yellow" href="https://wa.me/97338177593" target="_blank" rel="noopener">${ic('wa')} واتساب: 38177593</a></section>`}
+
+/* ===== صفحة الحاسبة ===== */
+const fld=(id,l,v,o={})=>`<div class="sv-f"><label for="${id}">${l}${o.tip?` <button type="button" class="sv-tip" data-tip="${esc(o.tip)}" aria-label="شرح">${ic('help')}</button>`:''}</label>${o.unit?`<div class="sv-unit"><input id="${id}" name="${id}" value="${v}" inputmode="${o.int?'numeric':'decimal'}" ${o.type?`type="${o.type}"`:''}><span>${o.unit}</span></div>`:`<input id="${id}" name="${id}" value="${v}" inputmode="${o.int?'numeric':'decimal'}" ${o.type?`type="${o.type}"`:''}>`}</div>`;
+const seg=(name,l,opts,on)=>`<div class="sv-f"><span class="sv-l">${l}</span><div class="sv-seg" role="radiogroup" aria-label="${l}">${opts.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${String(v)===String(on)?'checked':''}><span>${t}</span></label>`).join('')}</div></div>`;
+const yearSel=(on=Math.max(Y0,2027))=>seg('y','سنة الحسبة',[[2026,'2026'],[2027,'2027'],[2028,'2028'],[2029,'2029']],on);
+const step=(id,l,v)=>`<div class="sv-f"><label for="${id}">${l}</label><div class="sv-step"><button type="button" data-st="-1" aria-label="أقل">−</button><input id="${id}" name="${id}" value="${v}" inputmode="numeric"><button type="button" data-st="1" aria-label="أكثر">+</button></div></div>`;
+const chk=(name,t)=>`<label class="sv-chk"><input type="checkbox" name="${name}"><span>${t}</span></label>`;
+const FORMS={
+ forecast:()=>`${step('n','كم عامل أجنبي عندك؟',10)}<p class="sv-note">العمال الأجانب بتصاريح تجارية لمدة سنة. ما نطلب أسماء ولا رواتب.</p>
+   <details class="sv-more"><summary>أنا مقاول وعندي عقد أو مناقصة</summary>${fld('pw','عمال المشروع',6,{int:1,unit:'عامل'})}${seg('py','المشروع لين سنة',[[2027,'2027'],[2028,'2028'],[2029,'2029']],2028)}</details>`,
+ hire:()=>`${yearSel()}${seg('six','هذا العامل رقم كم عندك؟',[[0,'من أول 5'],[1,'السادس وفوق']],0)}${fld('w','الراتب الشهري',180,{unit:'د.ب'})}<div class="sv-2">${fld('tk','التذكرة',90,{unit:'د.ب',tip:'سعر تقريبي. اكتب السعر اللي عندك.'})}${fld('md','الفحص الطبي والبصمة',40,{unit:'د.ب',tip:'رسوم المركز الطبي تختلف. اكتب اللي يعطيك إياه المركز.'})}</div><div class="sv-2">${fld('hs','السكن والنقل بالشهر',60,{unit:'د.ب'})}${fld('ag','مكتب الاستقدام',0,{unit:'د.ب'})}</div>`,
+ vs:()=>`${yearSel()}<p class="sv-sub">الموظف الأجنبي</p><div class="sv-2">${fld('fw','الراتب الشهري',250,{unit:'د.ب'})}${fld('fx','سكن ونقل بالشهر',60,{unit:'د.ب'})}</div>${fld('ft','تذكرة وتوظيف بالسنة',150,{unit:'د.ب'})}<p class="sv-sub">الموظف البحريني</p>${fld('bw','الراتب الشهري',450,{unit:'د.ب'})}`,
+ sio:()=>`${yearSel()}${seg('b','الموظف',[[1,'بحريني'],[0,'أجنبي']],1)}${fld('w','الأجر الشهري',650,{unit:'د.ب',tip:'الأجر اللي تشترك عليه في التأمينات. للبحريني الحد الأعلى 4000 د.ب.'})}<div data-only="b0">${chk('long','خدمته أكثر من 3 سنوات')}</div>`,
+ eos:()=>`${fld('w','آخر راتب شهري',300,{unit:'د.ب'})}<div class="sv-2">${fld('h','أول يوم شغل','2021-06-01',{type:'date'})}${fld('e','آخر يوم شغل',iso(NOW),{type:'date'})}</div>${fld('taken','أيام الإجازة اللي أخذها طول خدمته',150,{int:1,unit:'يوم',tip:'العامل يستحق 30 يوم إجازة بالسنة. اللي ما أخذه ينصرف له فلوس عند نهاية الخدمة.'})}<span class="sv-l">كيف انتهت الخدمة؟</span>${chk('fired','صاحب العمل أنهى العقد بدون سبب مشروع')}${chk('noNotice','بدون فترة إخطار (30 يوم)')}`,
+ ot:()=>`${fld('w','الراتب الشهري',300,{unit:'د.ب'})}${fld('hpd','ساعات الدوام باليوم',8,{int:1,unit:'ساعة'})}<div class="sv-2">${fld('hd','ساعات إضافية بالنهار',10,{int:1,unit:'ساعة'})}${fld('hn','ساعات إضافية بالليل',4,{int:1,unit:'ساعة'})}</div>${fld('hr','ساعات في يوم الراحة أو عطلة رسمية',0,{int:1,unit:'ساعة'})}`,
+ part:()=>`${fld('w','الراتب الشهري',400,{unit:'د.ب'})}${fld('d','الأيام اللي اشتغلها في الشهر',12,{int:1,unit:'يوم'})}`,
+ quota:()=>`${fld('B','موظفين بحرينيين',3,{int:1,unit:'موظف'})}${fld('E','عمال أجانب',12,{int:1,unit:'عامل'})}${fld('r','النسبة المطلوبة لنشاطك',25,{int:1,unit:'٪',tip:'هيئة تنظيم سوق العمل تحدد النسبة لكل نشاط. إذا ما تعرفها، نتأكد لك منها.'})}`,
+ cr:()=>`${fld('late','كم شهر متأخر عن التجديد؟',0,{int:1,unit:'شهر',tip:'إذا السجل مو متأخر، خلّها صفر.'})}`,
+ be:()=>`${fld('fx','المصاريف الثابتة بالشهر',3200,{unit:'د.ب',tip:'اللي تدفعه حتى لو ما بعت شي: الإيجار والرواتب ورسوم العمال.'})}${fld('mg','ربحك من كل مبيعة',30,{unit:'٪',tip:'لو تبيع بـ100 والبضاعة تكلفك 70، ربحك 30٪.'})}${fld('wd','أيام الشغل بالشهر',26,{int:1,unit:'يوم'})}`
+};
+const SRC={
+ forecast:'قرار رئيس مجلس الوزراء رقم (79) لسنة 2025 (رسوم التصريح والرسم الشهري)، وقرار وزير الصحة رقم (44) لسنة 2025 (الرعاية الصحية)، الجريدة الرسمية العدد 3853.',
+ hire:'رسوم التصريح والرعاية والرسم الشهري من القرارين 79 و44 لسنة 2025. التأمينات من قانون 14 لسنة 2022. الباقي من الأرقام اللي كتبتها.',
+ vs:'رسوم العامل الأجنبي من القرارين 79 و44 لسنة 2025. التأمينات من قانون 14 لسنة 2022. ما حسبنا دعم تمكين لأنه يختلف حسب الموافقة.',
+ sio:'قانون التأمين الاجتماعي (14 لسنة 2022)، ونظام مكافأة نهاية الخدمة للأجانب عن طريق التأمينات من 1 مارس 2024. ومن 1 يناير 2027 الاشتراك ينحسب على الأجر الفعلي كل شهر (قرار 41 لسنة 2026).',
+ eos:'قانون العمل في القطاع الأهلي (36 لسنة 2012)، ونظام مكافأة نهاية الخدمة للأجانب عن طريق التأمينات من 1 مارس 2024.',
+ ot:'قانون العمل في القطاع الأهلي (36 لسنة 2012): النهار زيادة 25٪، والليل 50٪، والراحة والعطل 150٪. أجر الساعة = الراتب ÷ 30 ÷ ساعات الدوام.',
+ part:'الحسبة على أساس 30 يوم بالشهر. بعض العقود تحسب بأيام الشهر الفعلية.',
+ quota:'الحسبة بعدد الموظفين. بعض الأنشطة لها طريقة حساب ثانية عند هيئة تنظيم سوق العمل.',
+ cr:'دليل الخدمات الحكومي: تجديد السجل 50 د.ب، ورسم الأنشطة 100 د.ب. الغرامة حسب قرار 129 لسنة 2016 وتعديله في 2024.',
+ be:'حسبة تجارية عامة، مو قانون.'
+};
+// درجة الثقة: ok مأخوذ من القرار مباشرة، chk يحتاج تأكيد لحالتك
+const CONF={forecast:'ok',hire:'chk',vs:'chk',sio:'chk',eos:'chk',ot:'ok',part:'ok',quota:'chk',cr:'ok',be:'ok'};
+const val=(f,n)=>{const e=f.elements[n];if(!e)return 0;if(e instanceof RadioNodeList)return +e.value;if(e.type==='checkbox')return e.checked;const v=parseFloat(String(e.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g,''));return isFinite(v)&&v>0?v:0};
+const lines=l=>`<div class="sv-lines">${l.map(([a,b,cls])=>`<div class="${cls||''}"><span>${a}</span><b>${typeof b==='number'?bd(b):b}</b></div>`).join('')}</div>`;
+const how=l=>`<details class="sv-how"><summary>${ic('help')} شلون حسبناها؟</summary>${lines(l)}</details>`;
+const CALC={
+ forecast(f){const n=Math.round(val(f,'n')),yrs=[2026,2027,2028,2029],rows=yrs.map(y=>({y,...yearCost(n,y)}));rows.forEach(r=>r.t=r.p+r.h+r.m);
+  if(!n)return`<p class="sv-empty">اكتب عدد عمالك الأجانب، ونحسب لك.</p>`;
+  const mx=rows[3].t||1,nx=rows[1].t-rows[0].t,d=rows[3].t-rows[0].t,dm=rows[3].m-rows[0].m,dh=rows[3].h-rows[0].h,dp=rows[3].p-rows[0].p,pct=x=>d>0?Math.round(x/d*100)+'٪':'—';
+  const pw=Math.round(val(f,'pw')),py=val(f,'py')||2028,adv=f.querySelector('.sv-more')?.open&&pw;
+  const pr=adv?yrs.filter(y=>y>=2027&&y<=py):[],pt=pr.reduce((s,y)=>s+total(pw,y),0),p0=total(pw,2026)*pr.length;
+  return`<div class="sv-rh"><span>رسوم ${n===1?'عامل واحد':n===2?'عاملين':`${n} ${n<=10?'عمال':'عامل'}`} في 2027</span><span class="sv-badge">تقدير سنوي</span></div>
+  <p class="sv-big">${bd(rows[1].t,0)}</p><p class="sv-say">زيادة <b>${bd(nx,0)}</b> عن 2026، يعني تقريباً <b>${bd(nx/12,1)}</b> زيادة كل شهر.</p>
+  <div class="sv-lg"><span><i class="p"></i>التصاريح</span><span><i class="h"></i>الرعاية الصحية</span><span><i class="m"></i>الرسم الشهري</span></div>
+  <div class="sv-bars">${rows.map(r=>`<div class="sv-bar ${r.y===2027?'on':''}"><span>${r.y}</span><span class="sv-tr">${[['p',r.p],['h',r.h],['m',r.m]].map(([k,v])=>`<i class="${k}" style="width:${v/mx*100}%"></i>`).join('')}</span><b>${c(r.t,0)}</b></div>`).join('')}</div>
+  <p class="sv-say">ولين 2029: <b>زيادة ${bd(d,0)}</b> بالسنة مقارنة بـ2026.</p>
+  <div class="sv-box"><b>من وين جات الزيادة لين 2029؟</b>${lines([[`الرسم الشهري (${pct(dm)})`,bd(dm,0)],[`الرعاية الصحية (${pct(dh)})`,bd(dh,0)],[`التصاريح (${pct(dp)})`,bd(dp,0)]])}<p>أغلب الزيادة من الرسم الشهري، مو من سعر التصريح.</p></div>
+  <div class="sv-box"><b>كم تحط على جنب كل شهر؟</b>${lines(rows.map(r=>[String(r.y),bd(r.t/12,1)]))}<p>بالمتوسط. اللي تدفعه فعلاً يختلف حسب مواعيد تجديد كل عامل.</p></div>
+  ${adv&&pr.length?`<div class="sv-box sv-warn"><b>عقدك: ${pw} عامل من 2027 لين ${py}</b>${lines([['الكلفة الفعلية',bd(pt,0)],['لو حسبتها بأسعار 2026',bd(p0,0)],['الفرق اللي لازم تحطه في السعر',bd(pt-p0,0),'hl']])}</div>`:''}
+  ${how(rows.map(r=>[`${r.y}`,`تصاريح ${c(r.p,0)} + رعاية ${c(r.h,0)} + شهري ${c(r.m,0)}`]).concat([['ملاحظة','أول 5 عمال رسمهم الشهري أقل لين 2027، ويتساوون من 2028']]))}`},
+ hire(f){if(!String(f.elements.w.value).trim())return`<p class="sv-empty">اكتب راتب العامل الشهري.</p>`;const y=val(f,'y'),six=val(f,'six')===1,F0=fee(y),w=val(f,'w'),gov=F0.p+F0.h,once=val(f,'tk')+val(f,'md')+val(f,'ag'),s=sio(0,w,y,false).bossSum,mon=w+val(f,'hs')+(six?F0.b:F0.a)+s;
+  return`<div class="sv-rh"><span>قبل ما يبدأ الشغل</span></div><p class="sv-big">${bd(gov+once,0)}</p><p class="sv-say">وبعدها كل شهر تقريباً <b>${bd(mon,1)}</b>، يعني بالسنة الأولى <b>${bd(gov+once+mon*12,0)}</b>.</p>
+  <div class="sv-box"><b>قبل ما يبدأ</b>${lines([['تصريح سنة',F0.p],['الرعاية الصحية',F0.h],['التذكرة والفحص والمكتب',once]])}</div>
+  <div class="sv-box"><b>كل شهر</b>${lines([['الراتب',w],['السكن والنقل',val(f,'hs')],['رسم الهيئة الشهري',six?F0.b:F0.a],['التأمينات (إصابات العمل ومكافأة نهاية الخدمة)',s]])}</div>`},
+ vs(f){const y=val(f,'y'),fw=val(f,'fw'),ex=val(f,'fx')*12+val(f,'ft'),A=fullYear(0,fw,y,false)+ex,B=fullYear(1,val(f,'bw'),y);
+  let lo=0,hi=8000;for(let i=0;i<50;i++){const m=(lo+hi)/2;fullYear(1,m,y)<A?lo=m:hi=m}
+  return`<div class="sv-rh"><span>الكلفة على المنشأة بالسنة (${y})</span></div><div class="sv-vs"><div><small>أجنبي</small><b>${bd(A,0)}</b></div><div><small>بحريني</small><b>${bd(B,0)}</b></div></div>
+  <p class="sv-say">${A>B?`البحريني أوفر عليك بـ<b>${bd(A-B,0)}</b> بالسنة.`:A<B?`الأجنبي أوفر بـ<b>${bd(B-A,0)}</b> بالسنة، قبل أي دعم من تمكين.`:'الكلفة نفسها تقريباً.'}</p>
+  <div class="sv-box"><b>الراتب البحريني اللي يكلفك نفس الأجنبي</b><p class="sv-mid">${bd(lo,0)} <small>بالشهر</small></p><p>يعني لين هالراتب، توظيف البحريني ما يكلفك أكثر، ويرفع نسبة البحرنة عندك.</p></div>
+  ${how([['أجنبي: الراتب بالسنة',fw*12],['أجنبي: التأمينات',sio(0,fw,y,false).bossSum*12],['أجنبي: تصريح ورعاية ورسم شهري',fee(y).p+fee(y).h+fee(y).a*12],['أجنبي: سكن ونقل وتذكرة',ex],['بحريني: الراتب بالسنة',val(f,'bw')*12],['بحريني: التأمينات',sio(1,val(f,'bw'),y).bossSum*12]])}`},
+ sio(f){const y=val(f,'y'),b=val(f,'b')===1,w=val(f,'w'),r=sio(b,w,y,val(f,'long'));
+  return`<div class="sv-rh"><span>حصتك أنت كل شهر</span></div><p class="sv-big">${bd(r.bossSum,3)}</p><p class="sv-say">وحصة الموظف <b>${bd(r.himSum,3)}</b> تنخصم من راتبه.</p>
+  <div class="sv-box"><b>تفصيل حصتك</b>${lines(r.boss.map(l=>[`${l[0]} ${l[2]}٪`,bd(l[1],3)]))}</div><div class="sv-box"><b>تفصيل حصة الموظف</b>${lines(r.him.map(l=>[`${l[0]} ${l[2]}٪`,bd(l[1],3)]))}</div>
+  ${b&&w>CAP?`<p class="sv-say">الأجر فوق 4000، فالاشتراك ينحسب على 4000 بس.</p>`:''}${b?`<p class="sv-say">حصتك في التقاعد ${pension(y)}٪ في ${y}، وتزيد لين 17٪ في 2028.</p>`:''}`},
+ eos(f){const h=f.elements.h.value,e=f.elements.e.value;if(!h||!e)return`<p class="sv-empty">اكتب أول وآخر يوم شغل.</p>`;if(parse(e)<parse(h))return`<p class="sv-empty">آخر يوم شغل لازم يكون بعد أول يوم.</p>`;
+  const r=eos({w:val(f,'w'),h,e,taken:val(f,'taken'),fired:val(f,'fired'),noNotice:val(f,'noNotice')});
+  return`<div class="sv-rh"><span>اللي تدفعه أنت للعامل</span></div><p class="sv-big">${bd(r.boss,1)}</p><p class="sv-say">خدمته ${c(r.y,1)} سنة.${r.fund?` ومكافأة المدة من مارس 2024 (تقريباً <b>${bd(r.fund,1)}</b>) تصرفها له التأمينات من الاشتراكات اللي دفعتها، مو أنت.`:''}</p>
+  ${r.lines.length?`<div class="sv-box"><b>التفصيل</b>${lines(r.lines)}</div>`:`<p class="sv-say">ما عليك مبالغ مباشرة غير آخر راتب.</p>`}<p class="sv-say sv-muted">هذا للعامل الأجنبي. البحريني مكافأته في نظام التقاعد.</p>`},
+ ot(f){const w=val(f,'w'),hr=w/30/Math.max(1,val(f,'hpd')),d=val(f,'hd')*hr*1.25,n=val(f,'hn')*hr*1.5,r=val(f,'hr')*hr*2.5;
+  return`<div class="sv-rh"><span>أجر الساعات الإضافية</span></div><p class="sv-big">${bd(d+n+r,3)}</p><p class="sv-say">أجر الساعة العادية <b>${bd(hr,3)}</b>.</p><div class="sv-box"><b>التفصيل</b>${lines([['بالنهار: الساعة وزيادة 25٪',bd(d,3)],['بالليل: الساعة وزيادة 50٪',bd(n,3)],['الراحة والعطل: الساعة وزيادة 150٪',bd(r,3)]])}</div><p class="sv-say sv-muted">الحد الأدنى في القانون. إذا العقد فيه نسبة أعلى، تمشي النسبة اللي في العقد.</p>`},
+ part(f){const w=val(f,'w'),d=Math.min(31,val(f,'d'));return`<div class="sv-rh"><span>راتب الأيام</span></div><p class="sv-big">${bd(w/30*d,3)}</p><div class="sv-box">${lines([['أجر اليوم (الراتب ÷ 30)',bd(w/30,3)],['عدد الأيام',String(d)]])}</div>${d>30?'<p class="sv-say sv-muted">الشهر 31 يوم والموظف اشتغله كله؟ يكون راتبه كامل.</p>':''}`},
+ quota(f){const B=Math.round(val(f,'B')),E=Math.round(val(f,'E')),r=Math.min(100,val(f,'r')),n=B+E,now=n?B/n*100:0,q=r/100;
+  const need=q>=1?(E?Infinity:0):Math.max(0,Math.ceil((q*n-B)/(1-q)-1e-9)),room=q>0?Math.max(0,Math.floor(B*(1-q)/q+1e-9)-E):Infinity;
+  return`<div class="sv-rh"><span>نسبتك الحين</span></div><p class="sv-big">${c(now,1)}٪ <small>والمطلوب ${c(r,0)}٪</small></p><div class="sv-meter"><i style="width:${Math.min(100,now)}%" class="${now>=r?'ok':''}"></i><em style="inset-inline-start:${r}%"></em></div>
+  <p class="sv-say">${!n?'اكتب عدد موظفينك.':need===Infinity?'النسبة المطلوبة 100٪، يعني ما ينفع يكون عندك أجانب.':need?`تحتاج <b>${need}</b> بحريني زيادة عشان توصل للنسبة.`:room===Infinity?'نشاطك ما عليه نسبة.':`أنت فوق النسبة. تقدر تضيف لين <b>${room}</b> عامل أجنبي وتظل فوقها.`}</p>`},
+ cr(f){const m=Math.round(val(f,'late')),l=crLate(m);
+  return`<div class="sv-rh"><span>${m?'التجديد مع الغرامة':'رسوم التجديد'}</span></div><p class="sv-big">${bd(150+l,0)}</p><div class="sv-box">${lines([['تجديد السجل',50],['رسم الأنشطة',100],...(m?[[`غرامة ${m} شهر تأخير`,l,'hl']]:[])])}</div><p class="sv-say sv-muted">بعض الأنشطة لها رسوم أو موافقات إضافية. ${m>36?'بعد 3 سنين، الغرامة 500 د.ب لكل سنة أو جزء منها، والحد الأعلى 5000 د.ب.':'الغرامة 10 د.ب بالشهر أول سنة، و20 الثانية، و30 الثالثة.'}</p>`},
+ be(f){const fx=val(f,'fx'),mg=Math.min(100,val(f,'mg'))/100,wd=Math.max(1,val(f,'wd'));if(!mg)return`<p class="sv-empty">اكتب نسبة ربحك من كل مبيعة.</p>`;
+  return`<div class="sv-rh"><span>لازم تبيع بالشهر</span></div><p class="sv-big">${bd(fx/mg,0)}</p><p class="sv-say">يعني باليوم تقريباً <b>${bd(fx/mg/wd,0)}</b>. أي شي فوقها ربح.</p>`}
+};
+
+/* ===== التنقل ===== */
+function syncName(){const n=document.querySelector('.signin.is-in span');if(n)n.textContent=ownerName().split(' ')[0]}
+function render(){syncName();const k=location.hash.slice(1),x=TOOLS[k],root=$('#sv');
+  if(k==='visas'&&window.SVV){document.title='عمالي وفيزهم | خدماتي';window.SVV(root);scrollTo({top:0});return}
+  if(!x){root.innerHTML=hub();document.title='خدماتي | قصة لخدمات الأعمال (معاينة)';return}
+  document.title=`${x.t} | خدماتي`;
+  root.innerHTML=`<a class="sv-back" href="#">${ic('back')} كل الخدمات</a><div class="sv-th"><span class="sv-ic">${ic(x.i)}</span><div><h1>${x.t}</h1><p>${x.s}</p></div>${k==='forecast'?'<span class="sv-new"><i></i>جديد</span>':''}</div>
+  <div class="sv-calc"><form class="sv-form" data-tool="${k}" novalidate>${FORMS[k]()}</form><div class="sv-res"><div id="out"></div><div class="sv-src"><span class="sv-conf ${CONF[k]}">${CONF[k]==='ok'?'من القرار مباشرة':'تقدير، ونتأكد لك من حالتك'}</span><p>${SRC[k]}</p></div>
+  <a class="btn btn--yellow sv-wa" href="https://wa.me/97338177593?text=${encodeURIComponent('هلا، استخدمت «'+x.t+'» في موقع قصة وعندي سؤال.')}" target="_blank" rel="noopener">${ic('wa')} عندك سؤال؟ كلّمنا</a></div></div>`;
+  run();scrollTo({top:0});addJump()}
+function addJump(){document.querySelectorAll('.sv-jump').forEach(x=>x.remove());const a=document.createElement('a');a.className='sv-jump';a.href='#out';a.innerHTML='النتيجة <b>↓</b>';a.addEventListener('click',e=>{e.preventDefault();document.querySelector('.sv-res')?.scrollIntoView({behavior:'smooth',block:'start'})});document.body.appendChild(a);const io=new IntersectionObserver(es=>es.forEach(x=>a.classList.toggle('off',x.isIntersecting)));const r=document.querySelector('.sv-res');r&&io.observe(r);addEventListener('hashchange',()=>{a.remove();io.disconnect()},{once:true})}
+function run(){const f=document.querySelector('[data-tool]');if(!f)return;
+  f.querySelectorAll('[data-only]').forEach(e=>{const [n,v]=[e.dataset.only[0],e.dataset.only.slice(1)];e.hidden=String(val(f,n))!==v});
+  try{$('#out').innerHTML=CALC[f.dataset.tool](f)}catch(err){$('#out').innerHTML='<p class="sv-empty">صار خطأ في الحسبة. جرّب أرقام ثانية.</p>';console.error(err)}}
+document.addEventListener('input',e=>{if(e.target.closest('[data-tool]'))run()});
+document.addEventListener('change',e=>{if(e.target.closest('[data-tool]'))run()});
+document.addEventListener('toggle',e=>{if(e.target.closest?.('[data-tool]'))run()},true);
+document.addEventListener('click',e=>{const s=e.target.closest('[data-st]');if(s){const i=s.parentElement.querySelector('input');i.value=Math.max(0,(parseInt(i.value)||0)+ +s.dataset.st);run();return}
+  const t=e.target.closest('[data-tip]');document.querySelectorAll('.sv-pop').forEach(p=>p.remove());if(t){e.preventDefault();const p=document.createElement('span');p.className='sv-pop';p.textContent=t.dataset.tip;t.closest('.sv-f').appendChild(p)}
+  const bg=e.target.closest('[data-burger]');if(bg){const o=document.body.classList.toggle('nav-open');bg.setAttribute('aria-expanded',o)}});
+addEventListener('hashchange',render);render();
+})();
