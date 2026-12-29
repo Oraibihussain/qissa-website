@@ -7,14 +7,16 @@ const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return y?new Date(y,
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dn=d=>`${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`;
 const left=w=>Math.round((pd(w.exp)-T0)/DAY);
-const F={2026:{p:105,h:90},2027:{p:111,h:108},2028:{p:118,h:126},2029:{p:125,h:144}};
+const F={2026:{p:105,h:90,a:7.5,b:12.5},2027:{p:111,h:108,a:10,b:15},2028:{p:118,h:126,a:20,b:20},2029:{p:125,h:144,a:30,b:30}};
+const monthly=(n,y)=>{const f=F[Math.min(2029,Math.max(2026,y))];return Math.min(n,5)*f.a+Math.max(n-5,0)*f.b};
+const MS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const renew=w=>{const y=Math.min(2029,Math.max(2026,pd(w.exp).getFullYear())),f=F[y],m=+w.m||24;return Math.round((f.p+f.h)*m/12)};
 const KEY='qs:visas:',IDX='qs:visas:last';
 const keyOf=o=>KEY+(o.n.trim()+'|'+o.co.trim()).toLowerCase();
 const blank=()=>({owner:{n:window.TESTER&&window.TESTER!=='ضيفنا'?window.TESTER:'',co:'',e:''},rem:{on:true,days:30,also7:true},w:[]});
 let S=null,EDIT=null;
 function load(){try{const k=localStorage.getItem(IDX);S=k&&JSON.parse(localStorage.getItem(k))||null}catch(e){S=null}}
-function save(){if(!S.owner.co)return;try{const k=keyOf(S.owner);localStorage.setItem(k,JSON.stringify(S));localStorage.setItem(IDX,k)}catch(e){}flash()}
+function save(dirty=true){if(!S.owner.co)return;if(dirty)S.dirty=1;try{const k=keyOf(S.owner);localStorage.setItem(k,JSON.stringify(S));localStorage.setItem(IDX,k)}catch(e){}flash()}
 let ft;function flash(){const e=$('#vwSaved');if(!e)return;e.classList.add('on');clearTimeout(ft);ft=setTimeout(()=>e.classList.remove('on'),1600)}
 const ic=k=>({bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',back:'<path d="M9 6l6 6-6 6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12l5 5 9-10"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>'}[k]);
 const svg=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ic(k)}</svg>`;
@@ -32,6 +34,7 @@ function view(){const W=[...S.w].sort((a,b)=>left(a)-left(b)),exp=W.filter(w=>le
  <div class="vw-cols"><div>
  <section class="vw-card"><div class="vw-h"><h2>عمالك وفيزهم</h2>${W.length?`<button class="btn btn--yellow vw-sm" data-vw="add">${svg('plus')} أضف عامل</button>`:''}</div>
  ${W.length?`<ul class="vw-list">${W.map(w=>{const d=left(w),[t,c]=stOf(d);return`<li class="${c}"><div class="vw-w"><b>${esc(w.n)}</b><small>${[w.job,w.nat].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</small></div><div class="vw-d"><span class="vw-tag ${c}">${t}</span><small>${d<0?`انتهت قبل ${-d} يوم`:d===0?'تنتهي اليوم':`باقي ${d} يوم`} · ${dn(pd(w.exp))}</small></div><div class="vw-a"><button type="button" data-ed="${w.id}" aria-label="عدّل ${esc(w.n)}">${svg('edit')}</button><button type="button" data-rm="${w.id}" aria-label="احذف ${esc(w.n)}">${svg('del')}</button></div></li>`}).join('')}</ul>`:`<div class="vw-empty"><p>ما أضفت أي عامل للحين.</p><button class="btn btn--yellow" data-vw="add">${svg('plus')} أضف أول عامل</button><button type="button" class="vw-link" data-vw="demo">أو جرّب ببيانات مثال</button></div>`}</section>
+ ${W.length?confirmBox(W):''}
  </div><aside>
  <section class="vw-card vw-rem"><div class="vw-h"><h2>${svg('bell')} التذكير بالإيميل</h2><label class="vw-swl ${S.rem.on?'on':''}"><span>${S.rem.on?'مفعّل':'موقف'}</span><span class="vw-sw"><input type="checkbox" id="rOn" ${S.rem.on?'checked':''} aria-label="التذكير بالإيميل"><span></span></span></label></div>
  <div ${S.rem.on?'':'hidden'}>${S.owner.e?'':`<p class="vw-warnl">أضف إيميلك عشان يوصلك التذكير. <button type="button" class="vw-link" data-vw="owner">أضفه</button></p>`}<p class="sv-muted" style="margin-top:0">نرسل لك إيميل على <b dir="ltr">${esc(S.owner.e||'—')}</b> قبل ما تنتهي فيزا أي عامل.</p>
@@ -40,7 +43,31 @@ function view(){const W=[...S.w].sort((a,b)=>left(a)-left(b)),exp=W.filter(w=>le
  ${W.length?`<p class="sv-l" style="margin-top:14px">الإيميلات الجاية</p><ul class="vw-next">${nexts(W).slice(0,4).map(x=>`<li class="${x.k==='now'?'now':''}"><b>${x.k==='now'?'اليوم':dn(x.d)}</b><span>${esc(x.w.n)}، ${x.k==='now'?'فاته تذكير الشهر، فيوصلك الحين':x.k===7?'قبل أسبوع':'التذكير الأول'}</span></li>`).join('')||'<li>ما في إيميل قريب</li>'}</ul>`:''}
  <button type="button" class="btn vw-ghost" data-vw="preview" ${W.length?'':'disabled'}>${svg('mail')} شوف شكل الإيميل</button></div></section>
  <p class="vw-note">في هالمعاينة ما ينرسل أي إيميل، والبيانات تنحفظ على هالجهاز بس. في النسخة الرسمية تنحفظ في حسابك، ويوصلك الإيميل من info@qissabusiness.com.</p>
- </aside></div>${EDIT?form():''}`}
+ </aside></div>${W.length?plan(W):''}${EDIT?form():''}`}
+function confirmBox(W){const nx=nexts(W)[0];
+ if(S.conf&&!S.dirty)return`<div class="vw-ok" role="status"><span class="vw-okic">${svg('check')}</span><div><b>تمام، عمالك محفوظين والتذكير ${S.rem.on?'مفعّل':'موقف'}</b><small>${W.length} ${W.length===1?'عامل':W.length===2?'عاملين':'عمال'} باسم ${esc(S.owner.n)}، ${esc(S.owner.co)}.${S.rem.on&&nx&&S.owner.e?` أول إيميل يوصلك ${nx.k==='now'?'اليوم':'يوم '+dn(nx.d)} على <span dir="ltr">${esc(S.owner.e)}</span>.`:''}</small><small class="vw-okt">آخر حفظ: ${new Date(S.conf).toLocaleString('ar-BH-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}</small></div></div>`;
+ return`<div class="vw-confirm"><div><b>${S.conf?'عدّلت على عمالك':'راجع عمالك، وإذا كل شي تمام اضغط احفظ'}</b><small>${S.conf?'احفظ عشان نعتمد التعديل ونحدّث مواعيد التذكير.':'نعتمدهم باسمك واسم شركتك، ونبدأ نذكرك قبل ما تنتهي فيزهم.'}</small></div><button type="button" class="btn btn--yellow" data-vw="confirm">${svg('check')} احفظ ${S.rem.on?'وفعّل التذكير':''}</button></div>`}
+/* ===== على حسب عمالك ===== */
+function plan(W){const n=W.length,END=new Date(T0.getFullYear(),T0.getMonth()+12,1),addM=(d,m)=>new Date(d.getFullYear(),d.getMonth()+m,d.getDate());
+ // كل تجديد في الـ12 شهر الجاية (لو المدة 6 شهور يتجدد مرتين)
+ const ev=[];W.forEach(w=>{let d=pd(w.exp),m=+w.m||24,k=0;while(d<END&&k<4){const due=d<T0?T0:d,y=Math.min(2029,Math.max(2026,d.getFullYear())),f=F[y],cost=Math.round((f.p+f.h)*m/12*10)/10;ev.push({w,d:due,late:d<T0,exp:d,m,cost,p:f.p*m/12,h:f.h*m/12});d=d<T0?addM(T0,m):addM(d,m);k++}});
+ const months=[];for(let i=0;i<12;i++){const d=new Date(T0.getFullYear(),T0.getMonth()+i,1),y=d.getFullYear(),es=ev.filter(e=>e.d.getFullYear()===y&&e.d.getMonth()===d.getMonth()),mf=monthly(n,y),rn=es.reduce((a,e)=>a+e.cost,0);months.push({d,es,mf,rn,t:mf+rn})}
+ const T=months.reduce((a,m)=>a+m.t,0),TR=months.reduce((a,m)=>a+m.rn,0),TM=months.reduce((a,m)=>a+m.mf,0),late=ev.filter(e=>e.late),max=Math.max(...months.map(m=>m.t));
+ const f$=x=>(Math.round(x*10)/10).toLocaleString('en-US'),mn=d=>MS[d.getMonth()]+' '+d.getFullYear(),dur=m=>m===6?'6 شهور':m===12?'سنة':'سنتين';
+ const y0=T0.getFullYear(),y1=Math.min(2029,y0+1),m0=monthly(n,y0),m1=monthly(n,y1),soon=W.filter(w=>left(w)<=90);
+ const wa='https://wa.me/97338177593?text='+encodeURIComponent(`هلا، أبي قصة تجدد تصاريح عمالي (${S.owner.co}):\n`+soon.map(w=>`- ${w.n}${w.job?' ('+w.job+')':''}: ${left(w)<0?'انتهت':'تنتهي'} ${dn(pd(w.exp))}`).join('\n'));
+ const per=W.map(w=>({w,es:ev.filter(e=>e.w===w)})).sort((a,b)=>pd(a.w.exp)-pd(b.w.exp));
+ return`<section class="vw-plan" aria-labelledby="pT"><div class="sv-print"><img src="assets/img/qissa-logo.png" alt=""><div><b>كشف عمالك: ${esc(S.owner.co)}</b><small>${esc(S.owner.n)} · ${dn(T0)} · قصة لخدمات الأعمال · واتساب: 38177593</small></div></div><div class="vw-ph"><div><h2 id="pT">كشف عمالك</h2><p>كل اللي بتدفعه لهيئة تنظيم سوق العمل في الـ12 شهر الجاية، شهر بشهر، من التواريخ اللي سجلتها وبأسعار القرارات الجديدة.</p></div><button type="button" class="btn vw-ghost vw-pdf" data-vw="pdf">احفظ الكشف PDF</button></div>
+ <div class="vw-sum"><div class="main"><small>المجموع لين ${mn(new Date(END-DAY))}</small><b>${f$(T)} <i>د.ب</i></b></div><div><small>التجديدات (تصريح ورعاية)</small><b>${f$(TR)}</b></div><div><small>الرسم الشهري (${n} ${n===1?'عامل':n===2?'عاملين':'عمال'})</small><b>${f$(TM)}</b></div><div><small>معدل الشهر</small><b>${f$(T/12)}</b></div></div>
+ ${late.length?`<div class="vw-late">${svg('bell')} <span>${late.map(e=>esc(e.w.n)).join('، ')}: الفيزا انتهت، وتجديدها <b>${f$(late.reduce((a,e)=>a+e.cost,0))} د.ب</b> لازم ينحسب هالشهر.</span></div>`:''}
+ <div class="vw-pgrid">
+ <div class="vw-card"><h3>شهر بشهر</h3><div class="vw-tbl" role="table" aria-label="الدفعات شهر بشهر"><div class="vw-tr vw-thd" role="row"><span role="columnheader">الشهر</span><span role="columnheader">الرسم الشهري</span><span role="columnheader">التجديدات</span><span role="columnheader">المجموع</span></div>
+  ${months.map(m=>`<div class="vw-tr ${m.rn?'on':''}" role="row"><span role="cell"><b>${mn(m.d)}</b>${m.es.length?`<small>${m.es.map(e=>`${esc(e.w.n)}${e.late?' (متأخر)':''}`).join('، ')}</small>`:''}</span><span role="cell">${f$(m.mf)}</span><span role="cell">${m.rn?f$(m.rn):'—'}</span><span role="cell" class="t"><b>${f$(m.t)}</b><i style="--w:${Math.round(m.t/max*100)}%"></i></span></div>`).join('')}
+  <div class="vw-tr vw-tft" role="row"><span role="cell">المجموع</span><span role="cell">${f$(TM)}</span><span role="cell">${f$(TR)}</span><span role="cell" class="t"><b>${f$(T)}</b></span></div></div>
+  ${m1>m0&&y1!==y0?`<p class="vw-say">الرسم الشهري يزيد من 1 يناير ${y1}: من <b>${f$(m0)}</b> إلى <b>${f$(m1)} د.ب</b> بالشهر على عمالك.</p>`:''}</div>
+ <div><div class="vw-card"><h3>كل عامل</h3><ul class="vw-per">${per.map(({w,es})=>`<li><div class="vw-ptop"><b>${esc(w.n)}</b><span class="vw-tag ${stOf(left(w))[1]}">${stOf(left(w))[0]}</span></div><dl><dt>تنتهي فيزته</dt><dd>${dn(pd(w.exp))}</dd><dt>يجدد لمدة</dt><dd>${dur(+w.m||24)}</dd>${es.map((e,i)=>`<dt>${es.length>1?`التجديد ${i+1}`:'كلفة التجديد'}</dt><dd><b>${f$(e.cost)} د.ب</b> <small>(تصريح ${f$(e.p)} + رعاية ${f$(e.h)})</small>، ادفعها ${e.late?'الحين':'قبل '+dn(e.d)}</dd>`).join('')||'<dt>التجديد</dt><dd>بعد الـ12 شهر الجاية</dd>'}</dl></li>`).join('')}</ul></div>
+ <div class="vw-card vw-cta"><h3>خلّ قصة تجددهم عنك</h3><p>${soon.length?`عندك <b>${soon.length}</b> ${soon.length===1?'عامل تنتهي فيزته':'عمال تنتهي فيزهم'} خلال 3 شهور أو انتهت. نرسل لنا أسماءهم وتواريخهم بضغطة، وفريقنا يكمل.`:'ما عندك تجديد قريب. لما يقرب موعد أي عامل، تقدر ترسله لنا من هني بضغطة.'}</p>${soon.length?`<a class="btn btn--yellow" href="${wa}" target="_blank" rel="noopener">أرسلهم لقصة بالواتساب</a>`:''}<button type="button" class="vw-link vw-lk2" data-vw="toForecast">احسب رسوم عمالك لين 2029 ←</button></div></div>
+ </div><p class="vw-note">الكشف يحسب رسوم الهيئة بس (التصريح والرعاية الصحية والرسم الشهري)، على افتراض إن كل عمالك يظلون ويتجددون بنفس المدة. ما فيه الرواتب ولا التأمينات ولا التذاكر. المصدر: قرار رئيس مجلس الوزراء 79 وقرار وزير الصحة 44 لسنة 2025.</p></section>`}
 function nexts(W){const out=[];W.forEach(w=>{const e=pd(w.exp),L=left(w);if(L<0)return;if(L<S.rem.days)out.push({d:T0,w,k:'now'});[S.rem.days,...(S.rem.also7?[7]:[])].forEach(k=>{const d=new Date(+e-k*DAY);if(d>T0)out.push({d,w,k})})});return out.sort((a,b)=>a.d-b.d)}
 /* ===== نافذة إضافة/تعديل ===== */
 function form(){const w=EDIT==='new'?{n:'',job:'',nat:'',exp:'',m:24}:S.w.find(x=>x.id==EDIT);const many=EDIT==='new';
@@ -70,6 +97,9 @@ document.addEventListener('click',e=>{if(!root||!document.body.contains(root))re
  if(a==='setup'){e.preventDefault();const n=$('#on').value.trim(),co=$('#oco').value.trim(),em=$('#oe').value.trim(),er=$('#oErr');
   if(n.length<2||co.length<2){er.textContent='اكتب اسمك واسم الشركة';er.hidden=false;return}if(!em){er.textContent='اكتب إيميلك عشان يوصلك التذكير';er.hidden=false;return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='الإيميل مو صحيح';er.hidden=false;return}
   const old=S;let got=null;try{got=JSON.parse(localStorage.getItem(keyOf({n,co})))}catch(_){}S=got||{...old,owner:{n,co,e:em},_edit:0};S.owner={n,co,e:em};delete S._edit;save();paint();const pill=document.querySelector('.signin.is-in span');if(pill)pill.textContent=(window.SVfirst||(x=>x.split(' ')[0]))(n);return}
+ if(a==='confirm'){S.conf=Date.now();S.dirty=0;save(false);paint();root.querySelector('.vw-ok')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(a==='pdf'){document.body.classList.add('vw-print');print();setTimeout(()=>document.body.classList.remove('vw-print'),500);return}
+ if(a==='toForecast'){try{const o=JSON.parse(localStorage.getItem('qs:in:forecast')||'{}');o.n=String(S.w.length);localStorage.setItem('qs:in:forecast',JSON.stringify(o))}catch(_){}location.hash='forecast';return}
  if(a==='owner'){S._edit=1;paint();return}
  if(a==='cancelOwner'){delete S._edit;paint();return}
  if(a==='add'){EDIT='new';paint();return}
