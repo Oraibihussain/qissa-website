@@ -195,3 +195,7 @@ body.sv-page{padding-bottom:76px}}
 @media (max-width:640px){.vw-confirm .btn{width:100%;justify-content:center}.vw-tr{grid-template-columns:minmax(0,1.3fr) .9fr .9fr 1fr;gap:6px;font-size:13px}.vw-pdf{width:100%!important}}
 @media (prefers-reduced-motion:reduce){.vw-ok{animation:none}}
 @media print{body.vw-print .vw-cols,body.vw-print .vw-owner .vw-link,body.vw-print .vw-ok,body.vw-print .vw-confirm,body.vw-print .vw-pdf,body.vw-print .vw-cta,body.vw-print .sv-th .sv-new{display:none!important}body.vw-print .vw-plan{margin:0}body.vw-print .vw-pgrid{grid-template-columns:1fr}body.vw-print .vw-sum .main,body.vw-print .vw-tr.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}body.vw-print .vw-card{break-inside:avoid}}
+
+.sv-eg-ask{margin:0 0 14px;font-size:14px;color:var(--muted)}.sv-eg-ask button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--navy);text-decoration:underline;cursor:pointer}
+.sv-wait b{display:block;color:#fff;font-size:22px;margin-bottom:6px}.sv-wait p{color:rgba(255,255,255,.8);margin:0 0 16px}
+@media print{.sv-eg-ask{display:none}}
