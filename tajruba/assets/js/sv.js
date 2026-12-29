@@ -114,7 +114,6 @@ const FORMS={
  part:()=>`${fld('w','الراتب الشهري',400,{unit:'د.ب'})}${fld('d','الأيام التي عملها في الشهر',12,{int:1,unit:'يوم'})}${chk('last','هذا آخر شهر له (سيترك العمل)')}<div data-only="last=true">${fld('lv','أيام الإجازة التي لم يأخذها',0,{int:1,unit:'يوم',tip:'يستحق العامل 30 يوم إجازة في السنة، والأيام التي لم يأخذها تُصرف له نقداً مع آخر راتب.'})}${chk('noNotice','لم تُخطره قبلها بـ30 يوماً')}</div>`,
  quota:()=>`${fld('B','موظفين بحرينيين',3,{int:1,unit:'موظف'})}${fld('E','عمال أجانب',12,{int:1,unit:'عامل'})}${fld('r','النسبة المطلوبة لنشاطك',25,{int:1,unit:'٪',tip:'تحدد هيئة تنظيم سوق العمل النسبة لكل نشاط. إن لم تكن تعرفها، نتحقق منها لك.'})}`,
  cr:()=>`${step('acts','كم نشاط في سجلك؟',3).replace('name="acts"','name="acts" data-min="1"')}<p class="sv-note">أول 3 أنشطة برسم واحد، ولكل نشاط بعدها رسم.</p>${fld('late','كم شهراً تأخرت عن التجديد؟',0,{int:1,unit:'شهر',tip:'إذا لم يكن السجل متأخراً، اتركها صفراً.'})}${chk('sus','سجلي موقوف لأنني لم أجدده')}`,
- be:()=>`${fld('fx','المصاريف الثابتة بالشهر',3200,{unit:'د.ب',tip:'اللي تدفعه حتى لو ما بعت شي: الإيجار والرواتب ورسوم العمال.'})}${fld('mg','ربحك من كل مبيعة',30,{unit:'٪',tip:'لو تبيع بـ100 والبضاعة تكلفك 70، ربحك 30٪.'})}${fld('wd','أيام الشغل بالشهر',26,{int:1,unit:'يوم'})}`
 };
 const SRC={
  forecast:'قرار رئيس مجلس الوزراء رقم (79) لسنة 2025 (رسوم التصريح والرسم الشهري)، وقرار وزير الصحة رقم (44) لسنة 2025 (الرعاية الصحية)، الجريدة الرسمية العدد 3853.',
@@ -126,7 +125,6 @@ const SRC={
  part:'الحسبة على أساس 30 يوم بالشهر. وبعض العقود تحتسب بأيام الشهر الفعلية. الإجازة والإخطار من قانون العمل في القطاع الأهلي (36 لسنة 2012).',
  quota:'الحسبة بعدد الموظفين. لبعض الأنشطة طريقة حساب أخرى لدى هيئة تنظيم سوق العمل.',
  cr:'دليل الخدمات الحكومي: تجديد السجل 50 د.ب، وإعادة القيد 50 د.ب، ورسم الأنشطة 100 د.ب لأول 3 وكل نشاط بعدها 100 د.ب. غرامة التأخير حسب القرار رقم (129) لسنة 2016، المعدل بالقرار رقم (63) لسنة 2024، بشأن الغرامة المالية عن التأخير في تجديد القيد في السجل التجاري.',
- be:'حسبة تجارية عامة، وليست نصاً قانونياً.'
 };
 // درجة الثقة: ok مأخوذ من القرار مباشرة، chk يحتاج تأكيد لحالتك
 const CONF={forecast:'ok',hire:'chk',vs:'chk',sio:'chk',eos:'chk',ot:'ok',part:'ok',quota:'chk',cr:'ok',be:'ok'};
@@ -162,7 +160,7 @@ const CALC={
   <div class="sv-box"><b>حصة صاحب العمل</b>${lines(r.boss.map(l=>[`${l[0]} ${l[2]}٪`,bd(l[1],3)]))}</div><div class="sv-box"><b>حصة المؤمن عليه (تُستقطع من راتبه الشهري)</b>${lines(r.him.map(l=>[`${l[0]} ${l[2]}٪`,bd(l[1],3)]))}</div>
   ${b?`<div class="sv-box sv-warn"><b>الرعاية الصحية: بند مستقل</b>${lines([['سنوياً',bd(BH,3)],['ما يعادله شهرياً',bd(BH/12,3)]])}<p>ليست ضمن الاشتراكات الشهرية، بل تصلك في فاتورة منفصلة تصدر في يناير بالرسوم السنوية، وتُحتسب الفروقات عند إضافة موظف أو استبعاده خلال السنة.</p></div>`:`<p class="sv-say sv-muted">تُدفع الرعاية الصحية للعامل الأجنبي لهيئة تنظيم سوق العمل مع التصريح، لا للتأمينات.</p>`}
   ${b&&w>CAP?`<p class="sv-say">الأجر أعلى من 4000، لذا يُحتسب الاشتراك على 4000 فقط.</p>`:''}${b?`<p class="sv-say">${p<17?`حصة التقاعد على صاحب العمل ${p}٪ في ${y}، وتوصل 17٪ في 2028.`:`حصة التقاعد على صاحب العمل 17٪ في ${y}، وهي أعلى نسبة في القانون من 2028.`}</p>`:''}`},
- eos(f){const h=f.elements.h.value,e=f.elements.e.value;if(!h||!e)return`<p class="sv-empty">اكتب أول وآخر يوم عمل.</p>`;if(parse(e)<parse(h))return`<p class="sv-empty">آخر يوم عمل لازم يكون بعد أول يوم.</p>`;
+ eos(f){const h=f.elements.h.value,e=f.elements.e.value;if(!h||!e)return`<p class="sv-empty">اكتب أول وآخر يوم عمل.</p>`;if(parse(e)<parse(h))return`<p class="sv-empty">يجب أن يكون آخر يوم عمل بعد أول يوم.</p>`;
   const r=eos({w:val(f,'w'),h,e,taken:val(f,'taken'),fired:val(f,'fired'),noNotice:val(f,'noNotice')});
   return`<div class="sv-rh"><span>ما تدفعه أنت للعامل</span></div><p class="sv-big">${bd(r.boss,1)}</p><p class="sv-say">خدمته ${c(r.y,1)} سنة.${r.fund?` ومكافأة المدة من مارس 2024 (تقريباً <b>${bd(r.fund,1)}</b>) تصرفها له التأمينات من الاشتراكات التي دفعتها، لا أنت.`:''}</p>
   ${r.lines.length?`<div class="sv-box"><b>التفصيل</b>${lines(r.lines)}</div>`:`<p class="sv-say">لا تترتب عليك مبالغ مباشرة غير آخر راتب.</p>`}<p class="sv-say sv-muted">هذا للعامل الأجنبي. أما البحريني فمكافأته ضمن نظام التقاعد.</p>`},
@@ -179,8 +177,6 @@ const CALC={
   return`<div class="sv-rh"><span>${m?'التجديد مع الغرامة':sus?'التجديد مع إعادة القيد':'رسوم التجديد'}</span></div><p class="sv-big">${bd(t,0)}</p><div class="sv-box">${lines([['تجديد السجل',50],[`رسم الأنشطة (${n===1?'نشاط واحد':n===2?'نشاطان':n+' '+(n<=10?'أنشطة':'نشاط')})`,ac],...(rv?[['إحياء السجل الموقوف (إعادة القيد)',rv]]:[]),...(m?[[`غرامة التأخير: ${m} شهر`,l,'hl']]:[])])}</div>
   ${m?`<div class="sv-box"><b>كيف احتُسبت الغرامة؟</b>${lines([['السنة الأولى: 10 د.ب شهرياً',Math.min(12,m)*10],...(m>12?[['السنة الثانية: 20 د.ب شهرياً',Math.min(12,m-12)*20]]:[]),...(m>24?[['السنة الثالثة: 30 د.ب شهرياً',Math.min(12,m-24)*30]]:[]),...(m>36?[['بعد 3 سنوات: 500 د.ب لكل سنة أو جزء منها',Math.ceil((m-36)/12)*500]]:[]),...(m>36&&720+Math.ceil((m-36)/12)*500>5000?[['الحد الأعلى للغرامة 5,000 د.ب، فيُخصم',-(720+Math.ceil((m-36)/12)*500-5000)]]:[])])}${l>=5000?'<p>وصلت للحد الأعلى 5,000 د.ب.</p>':''}</div>`:''}
   <p class="sv-say sv-muted">لبعض الأنشطة رسوم أو موافقات إضافية من جهات أخرى.</p>`},
- be(f){const fx=val(f,'fx'),mg=Math.min(100,val(f,'mg'))/100,wd=Math.max(1,val(f,'wd'));if(!mg)return`<p class="sv-empty">اكتب نسبة ربحك من كل مبيعة.</p>`;
-  return`<div class="sv-rh"><span>لازم تبيع بالشهر</span></div><p class="sv-big">${bd(fx/mg,0)}</p><p class="sv-say">يعني باليوم تقريباً <b>${bd(fx/mg/wd,0)}</b>. أي شي فوقها ربح.</p>`}
 };
 
 /* ===== التنقل ===== */
@@ -188,7 +184,7 @@ window.SVfirst=firstName;
 function syncName(){const n=document.querySelector('.signin.is-in span');if(n)n.textContent=firstName(ownerName())}
 function render(){syncName();const k=location.hash.slice(1),x=TOOLS[k],root=$('#sv');
   if(k==='visas'&&window.SVV){document.title='عمالي وتأشيراتهم | خدماتي';window.SVV(root);scrollTo({top:0});return}
-  if(!x){root.innerHTML=hub();document.title='خدماتي | قصة لخدمات الأعمال (معاينة)';return}
+  if(!x){root.innerHTML=hub();document.title='خدماتي | قصة لخدمات الأعمال';return}
   document.title=`${x.t} | خدماتي`;
   root.innerHTML=`<a class="sv-back" href="#">${ic('back')} كل الخدمات</a><div class="sv-th"><span class="sv-ic">${ic(x.i)}</span><div><h1>${x.t}</h1><p>${x.s}</p></div>${k==='forecast'?'<span class="sv-new"><i></i>جديد</span>':''}</div>
   <div class="sv-calc"><form class="sv-form" data-tool="${k}" novalidate>${FORMS[k]()}</form><div class="sv-res"><div id="out"></div><div class="sv-src"><span class="sv-conf ${CONF[k]}">${CONF[k]==='ok'?'من القرار مباشرة':'تقدير، ونتحقق لك من حالتك'}</span><p>${SRC[k]}</p></div>
