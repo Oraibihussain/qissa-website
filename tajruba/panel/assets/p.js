@@ -61,8 +61,8 @@ const V_new=()=>NEW?credView():`<div class="head"><div><h1>سجّل مشترك �
  <div class="steps"><span class="on"><i>1</i>بيانات العميل</span><span><i>2</i>نعطيه الدخول</span><span><i>3</i>يغيّر كلمة السر</span></div>
  <form class="form card" id="nf" novalidate>
  <div class="two"><div class="f"><label for="n">اسم العميل</label><input id="n" required autocomplete="off"></div><div class="f"><label for="e">الإيميل</label><input id="e" type="email" dir="ltr" required autocomplete="off"><small>يدخل فيه، وعليه يوصله أي إشعار.</small></div></div>
- <div class="two"><div class="f"><label for="co">اسم المنشأة</label><input id="co" required></div><div class="f"><label for="cr">رقم السجل التجاري</label><input id="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required></div></div>
- <div class="f"><label for="ph">رقم التلفون</label><div class="ph"><span>+973</span><input id="ph" inputmode="numeric" maxlength="8" dir="ltr" required></div><small>العميل يأكده بنفسه بكود SMS أول ما يدخل.</small></div>
+ <div class="two"><div class="f"><label for="co">اسم المنشأة</label><input id="co" required></div><div class="f"><label for="cr">رقم السجل التجاري</label><input id="cr" dir="ltr" inputmode="text" placeholder="123456-1" required></div></div>
+ <div class="f"><label for="ph">رقم التلفون</label><div class="ph"><span>+973</span><input id="ph" inputmode="numeric" maxlength="8" dir="ltr" required></div><small>العميل يأكّده بنفسه بكود SMS أول ما يدخل.</small></div>
  <div class="acts"><button class="btn y">${ic('key')} سجّله وطلّع كلمة السر</button></div></form>`;
 function credView(){const m=NEW,msg=`هلا ${m.n}،\n${m.reset?'طلّعنا لك كلمة سر مؤقتة جديدة لحسابك في موقع قصة لخدمات الأعمال، والقديمة بطلت.':'سوّينا لك حساب في موقع قصة لخدمات الأعمال.'}\n\nادخل من: qissabusiness.com/join/#login\nالإيميل: ${m.e}\nكلمة السر المؤقتة: ${m.pw}\n\nأول ما تدخل بيطلب منك تختار كلمة سر جديدة خاصة فيك، وبعدها يوصلك كود على تلفونك تأكد فيه رقمك.\n\nأي سؤال، كلّمنا واتساب 38177593.`;
  return`<div class="head"><div><h1>${m.reset?`كلمة سر مؤقتة جديدة لـ${esc(m.n)}`:`انسوى حساب ${esc(m.n)} ✅`}</h1><p class="sub">عطه الإيميل وكلمة السر المؤقتة. كلمة السر تطلع هالمرة بس، وما تنحفظ عندنا.</p></div></div>
@@ -98,10 +98,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#drawer').hi
 const AD=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const g=i=>AD($('#'+i).value.trim()),F=e.target;let bad=null;
  F.querySelectorAll('.err').forEach(x=>x.remove());F.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
- const chk=[['n',v=>v.length>1,'اكتب اسم العميل'],['e',v=>v.length>0,'اكتب الإيميل'],['e',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),'الإيميل مو صحيح'],['e',v=>!M.some(m=>m.e.toLowerCase()===v.toLowerCase()),'هالإيميل مسجّل عندنا من قبل'],['co',v=>v.length>1,'اكتب اسم المنشأة'],['cr',v=>/^\d{3,7}(-\d{1,3})?$/.test(v),'رقم السجل مثل 123456-1'],['ph',v=>/^[3-9]\d{7}$/.test(v),'الرقم 8 أرقام بدون 973']];
+ const chk=[['n',v=>v.length>1,'اكتب اسم العميل'],['e',v=>v.length>0,'اكتب الإيميل'],['e',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),'الإيميل مو صحيح'],['e',v=>!M.some(m=>m.e.toLowerCase()===v.toLowerCase()),'هالإيميل مسجّل عندنا من قبل'],['co',v=>v.length>1,'اكتب اسم المنشأة'],['cr',v=>/^\d{3,7}(-\d{1,3})?$/.test(v),'رقم السجل مثل 123456-1'],['ph',v=>v.length>0,'اكتب رقم التلفون'],['ph',v=>/^[3-9]\d{7}$/.test(v),'الرقم 8 أرقام بدون 973']];
  for(const [id,fn,msg] of chk){const el=$('#'+id);if(el.getAttribute('aria-invalid'))continue;if(!fn(g(id))){el.setAttribute('aria-invalid','true');(el.closest('.ph')||el).insertAdjacentHTML('afterend',`<span class="err">${msg}</span>`);bad=bad||el}}
  if(bad){bad.focus();return}
  const m={id:M.length+1,n:g('n'),e:g('e'),co:g('co'),cr:g('cr'),ph:g('ph'),ok:0,p:'team',at:new Date(),must:1,log:[{a:`انضاف من الفريق (${ME})`,t:new Date()}]};M.unshift(m);NEW={...m,pw:genPw()};render();scrollTo({top:0})});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;S.f='all';if(S.v!=='members'){location.hash='members'}render();$('#q').focus()});
-addEventListener('hashchange',render);$('#me').textContent=ME;$('#meAv').textContent=ME.trim()[0];render();
+addEventListener('hashchange',render);$('#me').textContent=ME;$('#meAv').textContent=(/^(ابو|أبو|بو|ام|أم)\s+(\S)/.exec(ME.trim())||[0,0,ME.trim()[0]])[2];render();
 })();
