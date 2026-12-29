@@ -1,0 +1,11 @@
+/* شاشة الترحيب: تطلب اسم اللي يجرب أول مرة */
+(()=>{'use strict';const K='qs:tester';let n='';try{n=localStorage.getItem(K)||''}catch(e){}
+window.TESTER=n||'ضيفنا';if(n)return;
+const css=`.tg{position:fixed;inset:0;z-index:999;background:rgba(20,28,51,.72);display:grid;place-items:center;padding:20px;font-family:inherit}.tg form{background:#fff;border-radius:24px;padding:28px 24px;width:min(420px,100%);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}.tg img{height:56px;width:auto;margin-bottom:10px}.tg h2{font-family:"Hayyakum",inherit;color:#1E2A4A;margin:0 0 6px;font-size:26px}.tg p{color:#5B6680;margin:0 0 18px;line-height:1.7}.tg label{display:block;text-align:start;font-weight:700;color:#1E2A4A;margin-bottom:6px}.tg input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:14px;border:1.5px solid #d9dbe2;border-radius:14px;outline:0}.tg input:focus{border-color:#1E2A4A}.tg button{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:999px;background:#FDB515;color:#1E2A4A;font:inherit;font-weight:800;font-size:17px;cursor:pointer}.tg .e{color:#c0392b;font-weight:700;font-size:14px;margin:8px 0 0;display:none}.tg small{display:block;color:#5B6680;font-size:12.5px;margin-top:12px}`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+const w=document.createElement('div');w.className='tg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','tgT');
+w.innerHTML=`<form novalidate><img src="${document.currentScript?.dataset.logo||'assets/img/qaf.png'}" alt=""><h2 id="tgT">هلا فيك 👋</h2><p>هذي نسخة تجربة من قصة لخدمات الأعمال. اكتب اسمك وابدأ.</p><label for="tgN">اسمك</label><input id="tgN" autocomplete="given-name" maxlength="40"><p class="e" id="tgE">اكتب اسمك عشان نبدأ</p><button>ابدأ التجربة</button><small>كل البيانات تجريبية، وتنحفظ على جهازك بس.</small></form>`;
+const go=()=>{document.body.appendChild(w);setTimeout(()=>w.querySelector('input').focus(),50)};
+document.body?go():document.addEventListener('DOMContentLoaded',go);
+w.addEventListener('submit',e=>{e.preventDefault();const v=w.querySelector('input').value.trim();if(v.length<2){w.querySelector('#tgE').style.display='block';return}try{localStorage.setItem(K,v)}catch(_){}location.reload()});
+})();

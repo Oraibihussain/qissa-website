@@ -86,7 +86,7 @@ const SOON=[['people','مجتمع قصة','أصحاب الأعمال في الب
 
 /* ===== الصفحة الرئيسية للخدمات ===== */
 const card=k=>{const x=TOOLS[k];return`<a class="sv-card${x.feat?' is-feat':''}" href="#${k}"><span class="sv-ic">${ic(x.i)}</span><span class="sv-tx"><b>${x.t}</b><small>${x.s}</small></span><span class="sv-go">${ic('arrow')}</span></a>`};
-const ownerName=()=>{try{const k=localStorage.getItem('qs:visas:last');const o=k&&JSON.parse(localStorage.getItem(k)).owner;return o&&o.n||'حسين'}catch(e){return'حسين'}};
+const ownerName=()=>{try{const k=localStorage.getItem('qs:visas:last');const o=k&&JSON.parse(localStorage.getItem(k)).owner;return o&&o.n||window.TESTER||'ضيفنا'}catch(e){return window.TESTER||'ضيفنا'}};
 function hub(){
   const n=10,a=total(n,2026),b=total(n,2027);
   return`<section class="sv-hello"><div><p class="sv-eyebrow">خدماتي</p><h1>هلا ${esc(ownerName().split(' ')[0])} 👋</h1><p class="sv-lead">كل حاسبات قصة بمكان واحد، ببلاش لأنك مشترك. احسب، وإذا تبي نخلّصها عنك، كلّمنا.</p></div></section>

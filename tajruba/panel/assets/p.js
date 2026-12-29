@@ -1,6 +1,6 @@
 /* لوحة فريق قصة: المشتركين (معاينة تصميم، بيانات تجريبية) */
 (()=>{'use strict';
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,q=>`&#${q.charCodeAt()};`);
+const ME=window.TESTER||'ضيفنا',$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,q=>`&#${q.charCodeAt()};`);
 const D=new Date(2026,11,29,13,0),day=864e5,ago=(d,h=0)=>new Date(D-d*day-h*36e5);
 const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const dn=d=>`${d.getDate()} ${MN[d.getMonth()]}`,tn=d=>`${d.getHours()%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${d.getHours()<12?'ص':'م'}`;
@@ -32,7 +32,7 @@ const prov=p=>{const x=PROV[p];return`<span class="tag ${x[2]}">${ic(x[1])}${x[0
 const av=n=>`<span class="av">${esc(n.trim()[0])}</span>`;
 /* ===== نظرة عامة ===== */
 const V_home=()=>{const wk=M.filter(m=>D-m.at<7*day).length,must=M.filter(m=>m.must).length,bad=M.filter(m=>!m.ok&&!m.must).length,feed=M.flatMap(m=>m.log.map(l=>({...l,m}))).sort((a,b)=>b.t-a.t).slice(0,7);
- return`<div class="head"><div><h1>صباح الخير يا حسين</h1><p class="sub">وضع المشتركين اليوم، ${dn(D)} 2026.</p></div></div>
+ return`<div class="head"><div><h1>هلا ${esc(ME)}</h1><p class="sub">وضع المشتركين اليوم، ${dn(D)} 2026.</p></div></div>
  <div class="kpis"><a class="kpi hl" href="#members" data-f="all"><small>كل المشتركين</small><b>${M.length}</b><span>${M.filter(m=>m.p==='google').length} بجوجل · ${M.filter(m=>m.p==='email').length} بالإيميل · ${M.filter(m=>m.p==='team').length} سجّلناهم</span></a>
  <a class="kpi" href="#members" data-f="week"><small>جدد هالأسبوع</small><b>${wk}</b><span>آخر 7 أيام</span></a>
  <a class="kpi warn" href="#members" data-f="must"><small>بانتظار أول دخول</small><b>${must}</b><span>عطيناهم كلمة سر مؤقتة</span></a>
@@ -101,7 +101,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDef
  const chk=[['n',v=>v.length>1,'اكتب اسم العميل'],['e',v=>v.length>0,'اكتب الإيميل'],['e',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),'الإيميل مو صحيح'],['e',v=>!M.some(m=>m.e.toLowerCase()===v.toLowerCase()),'هالإيميل مسجّل عندنا من قبل'],['co',v=>v.length>1,'اكتب اسم المنشأة'],['cr',v=>/^\d{3,7}(-\d{1,3})?$/.test(v),'رقم السجل مثل 123456-1'],['ph',v=>/^[3-9]\d{7}$/.test(v),'الرقم 8 أرقام بدون 973']];
  for(const [id,fn,msg] of chk){const el=$('#'+id);if(el.getAttribute('aria-invalid'))continue;if(!fn(g(id))){el.setAttribute('aria-invalid','true');(el.closest('.ph')||el).insertAdjacentHTML('afterend',`<span class="err">${msg}</span>`);bad=bad||el}}
  if(bad){bad.focus();return}
- const m={id:M.length+1,n:g('n'),e:g('e'),co:g('co'),cr:g('cr'),ph:g('ph'),ok:0,p:'team',at:new Date(),must:1,log:[{a:'انضاف من الفريق (حسين)',t:new Date()}]};M.unshift(m);NEW={...m,pw:genPw()};render();scrollTo({top:0})});
+ const m={id:M.length+1,n:g('n'),e:g('e'),co:g('co'),cr:g('cr'),ph:g('ph'),ok:0,p:'team',at:new Date(),must:1,log:[{a:`انضاف من الفريق (${ME})`,t:new Date()}]};M.unshift(m);NEW={...m,pw:genPw()};render();scrollTo({top:0})});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;S.f='all';if(S.v!=='members'){location.hash='members'}render();$('#q').focus()});
-addEventListener('hashchange',render);render();
+addEventListener('hashchange',render);$('#me').textContent=ME;$('#meAv').textContent=ME.trim()[0];render();
 })();
