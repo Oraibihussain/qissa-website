@@ -823,6 +823,12 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 .gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border: 1.5px solid var(--line); border-radius: 16px; font-weight: 700; font-size: 16px; background: #fff; }
 .gbtn:hover { border-color: var(--navy); }
 .mor { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 20px 0 6px; } .mor::before, .mor::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.mkind { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mkind label { position: relative; cursor: pointer; }
+.mkind input { position: absolute; opacity: 0; }
+.mkind span { display: block; text-align: center; padding: 12px 8px; border: 1.5px solid var(--line, #e5e1d8); border-radius: 12px; font-weight: 700; background: #fff; }
+.mkind input:checked + span { background: var(--navy, #1E2A4A); color: #fff; border-color: var(--navy, #1E2A4A); }
+.mkind input:focus-visible + span { outline: 3px solid var(--yellow, #FDB515); outline-offset: 2px; }
 .mfl { display: block; font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
 .mfi { width: 100%; height: 52px; border: 1.5px solid var(--line); border-radius: 14px; padding: 0 14px; font: inherit; background: var(--paper); color: var(--ink); }
 .mfi:focus { outline: none; border-color: var(--yellow); }

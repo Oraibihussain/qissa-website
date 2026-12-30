@@ -4,7 +4,7 @@
 (function () {
   const EN = document.documentElement.lang === "en";
   const P = EN ? "/en" : "";
-  const D = {"التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello", "اكتب الرمز من ٦ أرقام.": "Enter the 6-digit code.", "الرمز غلط أو انتهى. جرّب مرة ثانية.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب ثاني.": "This number is already used by another account.", "انتظر دقيقة وجرّب مرة ثانية.": "Please wait a minute and try again.", "ما قدرنا نرسل الرمز. جرّب مرة ثانية.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتين السر مو نفس الشي.": "The two passwords don't match."};
+  const D = {"اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello", "اكتب الرمز من ٦ أرقام.": "Enter the 6-digit code.", "الرمز غلط أو انتهى. جرّب مرة ثانية.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب ثاني.": "This number is already used by another account.", "انتظر دقيقة وجرّب مرة ثانية.": "Please wait a minute and try again.", "ما قدرنا نرسل الرمز. جرّب مرة ثانية.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتين السر مو نفس الشي.": "The two passwords don't match."};
   const tr = (a) => (EN && D[a]) || a;
   const cfg = window.QISSA_MEMBERS || {};
   const root = document.querySelector("[data-members]");
@@ -114,11 +114,16 @@
       const read = (f) => {
         const phone = f.phone.value.replace(/\D/g, "").replace(/^973/, ""), cr = f.cr.value.trim().replace(/\s/g, ""), company = f.company.value.trim();
         if (f.name && !f.name.value.trim()) return msg(tr("اكتب اسمك."), true);
-        if (company.length < 2) return msg(tr("اكتب اسم الشركة."), true);
+        const kind = (f.querySelector("[name=kind]:checked") || {}).value;
+        if (!kind) return msg(tr("اختر نوع المنشأة: مؤسسة فردية أو شركة."), true);
+        if (company.length < 2) return msg(tr("اكتب اسم المنشأة."), true);
         if (!/^\d{3,7}(-\d{1,3})?$/.test(cr)) return msg(tr("اكتب رقم السجل مثل 123456-1."), true);
         if (!/^[136]\d{7}$/.test(phone)) return msg(tr("اكتب رقم بحريني من ٨ أرقام."), true);
-        return { company_name: company, cr_number: cr, phone: "+973" + phone };
+        return { company_name: company, cr_number: cr, phone: "+973" + phone, _kind: kind };
       };
+      const kindOf = () => (u.user_metadata && u.user_metadata.entity_type) || "";
+      const kindName = () => ({ est: tr("مؤسسة فردية"), co: tr("شركة") })[kindOf()] || "";
+      const setKind = async (k) => { if (!k || k === kindOf()) return; const { data } = await sb.auth.updateUser({ data: { entity_type: k } }); if (data && data.user) u = data.user; };
       const digits = (x) => String(x || "").replace(/\D/g, "");
       const verified = (ph) => !cfg.otp || (!!u.phone && digits(u.phone) === digits(ph));
       const send = async (f, ph) => {
@@ -152,8 +157,9 @@
         if (f.name) f.name.value = (q && q.full_name) || name;
         f.company.value = (q && q.company_name) || ""; f.cr.value = (q && q.cr_number) || "";
         f.phone.value = q && q.phone ? q.phone.replace(/^\+973/, "") : "";
+        const k = f.querySelector(`[name=kind][value="${kindOf()}"]`); if (k) k.checked = true;
       };
-      if (!p || !p.phone || !p.company_name || !p.cr_number || !verified(p.phone)) {
+      if (!p || !p.phone || !p.company_name || !p.cr_number || !kindOf() || !verified(p.phone)) {
         show("phone");
         const f = $("[data-phone-form]"); fill(f, p); wire(f);
         let busy = false;
@@ -162,11 +168,12 @@
           if (busy) return;
           const v = read(f); if (!v) return;
           busy = true; const ok = await otp(f, v.phone).finally(() => { busy = false; }); if (!ok) return;
+          const kind = v._kind; delete v._kind; await setKind(kind);
           const row = Object.assign({ id: u.id, email: u.email, full_name: name, provider: prov }, v);
           const { error } = await sb.from("member_profiles").upsert(row);
           if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
           keep(row);
-          await log("signup_complete", { company: v.company_name, cr: v.cr_number });
+          await log("signup_complete", { company: v.company_name, cr: v.cr_number, type: kind });
           location.reload();
         });
         return;
@@ -183,16 +190,17 @@
         if (pbusy) return;
         const v = read(pf); if (!v) return;
         pbusy = true; const ok = await otp(pf, v.phone).finally(() => { pbusy = false; }); if (!ok) return;
+        const kind = v._kind, kind0 = kindOf(); delete v._kind; await setKind(kind);
         v.full_name = pf.name.value.trim();
         const { error } = await sb.from("member_profiles").update(v).eq("id", u.id);
         if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
-        const before = { company: p.company_name, cr: p.cr_number, phone: p.phone, name: p.full_name };
-        await log("profile_update", { before, after: { company: v.company_name, cr: v.cr_number, phone: v.phone, name: v.full_name } });
+        const before = { type: kind0, company: p.company_name, cr: p.cr_number, phone: p.phone, name: p.full_name };
+        await log("profile_update", { before, after: { type: kind, company: v.company_name, cr: v.cr_number, phone: v.phone, name: v.full_name } });
         p = Object.assign(p, v); keep(p); delete pf.dataset.sent; pf.querySelector("[data-otp]").hidden = true; msg(tr("انحفظ."));
-        $("[data-me]").textContent = [p.full_name, p.company_name, p.cr_number].filter(Boolean).join(" · ");
+        $("[data-me]").textContent = [p.full_name, kindName(), p.company_name, p.cr_number].filter(Boolean).join(" · ");
       });
       $("[data-hello]").textContent = name ? tr("هلا") + " " + name.split(" ")[0] : tr("هلا");
-      $("[data-me]").textContent = [p.full_name, p.company_name, p.cr_number].filter(Boolean).join(" · ");
+      $("[data-me]").textContent = [p.full_name, kindName(), p.company_name, p.cr_number].filter(Boolean).join(" · ");
       show("home");
       sb.from("member_profiles").update({ last_seen: new Date().toISOString() }).eq("id", u.id);
     })();
