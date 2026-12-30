@@ -232,16 +232,34 @@ export const t = {
     privacy: {
       kicker: "الخصوصية",
       title: "سياسة الخصوصية",
-      sub: "نوضّح هنا البيانات التي قد نحصل عليها عند زيارتك لموقعنا، وكيف نستخدمها، والخيارات المتاحة لك.",
-      updated: "آخر تحديث: 4 ديسمبر 2026",
+      sub: "نوضّح هنا البيانات التي نحصل عليها عند زيارتك لموقعنا أو فتح حساب فيه، وكيف نستخدمها، والخيارات المتاحة لك.",
+      updated: "آخر تحديث: 30 ديسمبر 2026",
       // when: "on" يطلع بس إذا التحليلات مفعّلة، و"off" بس إذا مو مفعّلة
       sections: [
         { id: "who", h: "من نحن", body: [
           "«قصة لخدمات الأعمال» مؤسسة بحرينية تساعد الشركات في تأسيسها ومتابعة معاملاتها الحكومية، ومقرها: مكتب 51، مبنى 2791، طريق 5764، مجمع 457، بو قوة، مملكة البحرين. ونحن المسؤولون عن هذا الموقع (qissabusiness.com) وعن البيانات المذكورة في هذه السياسة.",
         ] },
-        { id: "site", h: "موقع للتعريف بخدماتنا", body: [
-          "موقعنا صفحات ثابتة تعرّف بخدماتنا. لا يتضمن تسجيل دخول أو حسابات أو مدفوعات، ولا توجد فيه قاعدة بيانات تحفظ ما تكتبه.",
+        { id: "site", h: "زيارة الموقع", body: [
+          "يمكنك تصفح صفحات خدماتنا بدون حساب. وفي الموقع أيضًا حساب مجاني للمشتركين يفتح لهم «خدماتي». لا توجد مدفوعات في الموقع.",
           "ومثل أي موقع على الإنترنت، قد يسجّل مزوّد الاستضافة تلقائيًا بيانات تقنية عن الزيارة، مثل عنوان IP ونوع المتصفح ووقت الطلب، لتشغيل الموقع وحمايته.",
+        ] },
+        { id: "account", h: "حساب المشترك", body: [
+          "عند فتح حساب، نحفظ في قاعدة بياناتنا:",
+          { ul: [
+            "اسمك وبريدك الإلكتروني ورقم هاتفك.",
+            "اسم منشأتك ونوعها ورقم سجلها التجاري.",
+            "طريقة دخولك (البريد الإلكتروني أو جوجل). إذا دخلت بجوجل، نستلم منها اسمك وبريدك وصورة حسابك إن وجدت، ولا نستلم كلمة مرور جوجل.",
+            "سجل نشاط الحساب: تاريخ التسجيل وآخر دخول، وتعديلات بيانات الملف (القيمة قبل التعديل وبعده).",
+          ] },
+          "نستخدم هذه البيانات لفتح حسابك وحمايته، والتأكد من رقم هاتفك برمز في رسالة نصية، وإظهار اسم منشأتك في نتائجك، والتواصل معك بشأن حسابك وخدماتنا. ويطّلع عليها فريق قصة المخوّل فقط، ولا نبيعها لأي جهة.",
+          "تُحفظ كلمة مرورك مشفّرة، ولا يستطيع فريقنا قراءتها.",
+          "نستعين بمزودي خدمات لتشغيل الحساب، ولا نعطيهم إلا ما يلزم لذلك: Supabase للحسابات وقاعدة البيانات، وTwilio لإرسال رمز التحقق إلى هاتفك، وResend لإرسال رسائل الحساب إلى بريدك، وGoogle إذا اخترت الدخول بها. وقد تعالج هذه الجهات البيانات على خوادم خارج مملكة البحرين.",
+          "نحتفظ ببيانات حسابك ما دام مفتوحًا. ويمكنك طلب إغلاقه وحذف بياناته في أي وقت من وسائل التواصل أسفل هذه الصفحة، ما لم يلزمنا القانون بالاحتفاظ ببعضها.",
+        ] },
+        { id: "device", h: "بيانات العمال والحاسبات", body: [
+          "ما تكتبه في «عمالي وتأشيراتهم» (مثل أسماء العمال ووظائفهم وجنسياتهم وتواريخ تأشيراتهم) وفي الحاسبات (مثل الرواتب) يُحفظ في متصفحك على جهازك فقط. لا يُرسل إلى خوادمنا، ولا يستطيع فريقنا الاطلاع عليه، ولا تصلنا منه إلا المعلومات التي ترسلها لنا بنفسك عبر واتساب.",
+          "تبقى هذه البيانات في المتصفح حتى بعد تسجيل الخروج، ولا تظهر في «خدماتي» إلا لحسابك. ولحذفها نهائيًا، امسح بيانات الموقع من إعدادات المتصفح. ولا ننصح بكتابتها على جهاز عام.",
+          "كما يحفظ الموقع في متصفحك ما يلزم لإبقائك مسجّلاً، ونسخة من بيانات ملفك لتسريع فتح الصفحة، ويحذفهما عند تسجيل الخروج.",
         ] },
         { id: "form", h: "نموذج التواصل والواتساب", body: [
           "عند تعبئة نموذج «تواصل معنا» والضغط على «متابعة إلى واتساب»، يجهّز متصفحك رسالة فيها ما كتبته ويفتحها في واتساب لتراجعها. لا تُرسَل هذه البيانات إلى موقعنا ولا نحفظها فيه، ولا تصلنا الرسالة إلا إذا أرسلتها أنت من واتساب.",
@@ -481,15 +499,33 @@ export const t = {
     privacy: {
       kicker: "Privacy",
       title: "Privacy policy",
-      sub: "This page explains what information we may receive when you visit our website, how we use it and the choices you have.",
-      updated: "Last updated: 4 December 2026",
+      sub: "This page explains what information we receive when you visit our website or open an account, how we use it and the choices you have.",
+      updated: "Last updated: 30 December 2026",
       sections: [
         { id: "who", h: "Who we are", body: [
           "Qissa Business Services (قصة لخدمات الأعمال) is a Bahraini establishment that helps businesses set up and manage their government applications. Our office is at Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain. We are responsible for this website (qissabusiness.com) and for the information described in this policy.",
         ] },
-        { id: "site", h: "A website about our services", body: [
-          "Our website is a set of static pages that describe our services. It has no log-in, accounts or payments, and no database that stores what you type.",
+        { id: "site", h: "Visiting the website", body: [
+          "You can browse our service pages without an account. The website also offers a free member account that opens “My services”. There are no payments on the website.",
           "Like any website, our hosting provider may automatically log technical details about each request, such as IP address, browser type and time, to run and protect the site.",
+        ] },
+        { id: "account", h: "Your member account", body: [
+          "When you open an account, we store in our database:",
+          { ul: [
+            "Your name, email address and phone number.",
+            "Your business name, type and commercial registration (CR) number.",
+            "How you sign in (email or Google). If you use Google, we receive your name, email and profile picture if you have one. We do not receive your Google password.",
+            "An activity record: when you signed up and last signed in, and changes to your profile details (the value before and after).",
+          ] },
+          "We use this information to open and protect your account, confirm your phone number with a code by SMS, show your business name on your results, and contact you about your account and our services. Only authorised Qissa staff can see it, and we do not sell it to anyone.",
+          "Your password is stored in encrypted form, and our team cannot read it.",
+          "We use service providers to run the account and share only what they need: Supabase for accounts and the database, Twilio to send the verification code to your phone, Resend to send account emails, and Google if you choose to sign in with it. They may process the information on servers outside the Kingdom of Bahrain.",
+          "We keep your account information for as long as your account is open. You can ask us to close it and delete its data at any time using the contact details at the bottom of this page, unless the law requires us to keep some of it.",
+        ] },
+        { id: "device", h: "Workers’ details and calculators", body: [
+          "What you type in “My workers and visas” (such as workers’ names, jobs, nationalities and visa dates) and in the calculators (such as salaries) is saved in your browser on your device only. It is not sent to our servers and our team cannot see it. We only receive what you choose to send us on WhatsApp.",
+          "This data stays in the browser after you sign out, and “My services” shows it only to your account. To delete it completely, clear the site’s data in your browser settings. We advise against entering it on a public device.",
+          "The website also keeps in your browser what is needed to keep you signed in, and a copy of your profile details so pages open faster. Both are removed when you sign out.",
         ] },
         { id: "form", h: "The contact form and WhatsApp", body: [
           "When you fill in the contact form and click “Continue to WhatsApp”, your browser prepares a message with what you typed and opens it in WhatsApp for you to review. This information is not sent to or stored on our website, and we only receive the message if you choose to send it from WhatsApp.",

@@ -308,10 +308,7 @@
       });
       w.appendChild(m);
       m.querySelector(".umenu__out").addEventListener("click", (e) => {
-        e.preventDefault();
-        if (window.qissaLogout) { window.qissaLogout(); return; }
-        try { [localStorage, sessionStorage].forEach((S) => Object.keys(S).filter((x) => /^sb-.+-auth-token$/.test(x) || x.indexOf("qissa:m:") === 0).forEach((x) => S.removeItem(x))); } catch (er) {}
-        location.replace(P + "/");
+        if (window.qissaLogout) { e.preventDefault(); window.qissaLogout(); }
       });
       const set = (o) => { m.hidden = !o; a.setAttribute("aria-expanded", String(o)); };
       const hov = matchMedia("(hover: hover) and (pointer: fine)").matches;

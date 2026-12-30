@@ -19,24 +19,24 @@
   ] });
   const AR = [
     { id: "svc", when: () => shown(".sv-hero") && !K(), steps: [
-      [".sv-hello", "هذه «خدماتي»", "كل حاسبات قصة في مكان واحد، ومجاناً لأنك مشترك."],
+      [".sv-hello", "هذه «خدماتي»", "كل حاسبات قصة في مكان واحد، ومجاناً."],
       [".sv-hero", "ابدأ من هنا", "اكتب عدد عمالك، ونبيّن لك كم ستدفع رسوماً كل سنة حتى 2029 بالقانون الجديد."],
-      ['a[href="#visas"]', "عمالي وتأشيراتهم", "سجّل عمالك وتواريخ تأشيراتهم مرة واحدة، ونذكّرك قبل انتهائها."],
+      ['a[href="#visas"]', "عمالي وتأشيراتهم", "سجّل عمالك وتواريخ تأشيراتهم، واعرف من اقترب انتهاؤه وكم يكلّف تجديده."],
       [".sv-group:has(a[href=\"#hire\"])||.sv-group", "حاسبات العمال", "التوظيف، والتأمينات، ونهاية الخدمة، والعمل الإضافي، وغيرها. اضغط أي حاسبة وسنمشي معك فيها."],
       [".sv-help", "تريد أن ننجزها عنك؟", "اضغط هنا وتواصل معنا بالواتساب، وفريقنا ينجز المعاملة."],
     ] },
     { id: "visas", when: () => K() === "visas" && shown(".vw-owner"), steps: [
       [".vw-owner", "بياناتك", "أخذناها من حسابك. إذا تغيّر شيء اضغط «عدّل»."],
       ['[data-vw="add"]', "أضف عمالك", "اكتب اسم العامل وتاريخ انتهاء تأشيرته. يمكنك إضافة أكثر من عامل بالتاريخ نفسه."],
-      [".vw-swl", "التذكير", "نرسل لك رسالة قبل انتهاء التأشيرة بشهر، ثم قبلها بأسبوع."],
-      ['[data-vw="confirm"]', "احفظ وفعّل", "بعد أن تضيف عمالك اضغط هنا ليُحفظ كل شيء."],
+      [".vw-local", "أين تُحفظ؟", "بيانات عمالك على هذا الجهاز فقط. احتفظ بنسخة PDF منها."],
+      ['[data-vw="confirm"]', "احفظ", "بعد أن تضيف عمالك اضغط هنا ليُحفظ كل شيء."],
     ] },
     tool({
       forecast: "اكتب عدد عمالك الأجانب، ونحسب لك رسوم هيئة تنظيم سوق العمل والرعاية الصحية لكل سنة حتى 2029.",
       hire: "اختر من أين ستستقدم العامل وترتيبه لديك، ثم اكتب راتبه والتذكرة والسكن.",
       vs: "اكتب راتب الأجنبي وتكاليفه وراتب البحريني، ونقارن لك تكلفة الوظيفة نفسها للاثنين.",
       sio: "اختر السنة، وبحريني أو أجنبي، ثم اكتب الأجر الشهري، ونبيّن حصتك وحصة الموظف.",
-      eos: "اكتب آخر راتب، وأول يوم وآخر يوم عمل، وأيام الإجازة التي أخذها.",
+      eos: "اكتب آخر راتب أساسي، وأول يوم وآخر يوم عمل، وأيام الإجازة، ثم اختر نوع العقد وكيف انتهت الخدمة.",
       ot: "اكتب الراتب وساعات الدوام، ثم الساعات الإضافية في النهار أو الليل أو العطل.",
       part: "اكتب الراتب الشهري والأيام التي عملها في الشهر.",
       quota: "اكتب عدد موظفيك البحرينيين وعمالك الأجانب، ونبيّن نسبتك.",
@@ -45,24 +45,24 @@
   ];
   const ENS = [
     { id: "svc", when: () => shown(".sv-hero") && !K(), steps: [
-      [".sv-hello", "My services", "All Qissa calculators in one place, free for members."],
+      [".sv-hello", "My services", "All Qissa calculators in one place, free."],
       [".sv-hero", "Start here", "Enter how many workers you have, and see what you’ll pay each year until 2029 under the new law."],
-      ['a[href="#visas"]', "My workers and visas", "Add your workers and their visa dates once, and we’ll remind you before they expire."],
+      ['a[href="#visas"]', "My workers and visas", "Add your workers and their visa dates, and see who is close to expiring and what renewal costs."],
       [".sv-group:has(a[href=\"#hire\"])||.sv-group", "Worker calculators", "Hiring, social insurance, end of service, overtime and more. Open any one and we’ll walk you through it."],
       [".sv-help", "Want us to handle it?", "Tap here to message us on WhatsApp, and our team will do it for you."],
     ] },
     { id: "visas", when: () => K() === "visas" && shown(".vw-owner"), steps: [
       [".vw-owner", "Your details", "Taken from your account. Tap “Edit” if anything changed."],
       ['[data-vw="add"]', "Add your workers", "Enter the worker’s name and visa expiry date. You can add several with the same date."],
-      [".vw-swl", "Reminders", "We’ll email you a month before the visa expires, and again a week before."],
-      ['[data-vw="confirm"]', "Save and turn on", "Once your workers are in, tap here to save everything."],
+      [".vw-local", "Where is it saved?", "Your workers’ data stays on this device only. Keep a PDF copy."],
+      ['[data-vw="confirm"]', "Save", "Once your workers are in, tap here to save everything."],
     ] },
     tool({
       forecast: "Enter how many foreign workers you have, and we’ll work out the LMRA and health care fees for each year until 2029.",
       hire: "Choose where you’re hiring from and the worker’s order, then enter the salary, ticket and housing.",
       vs: "Enter the foreign worker’s salary and costs and the Bahraini salary, and we’ll compare the cost of the same job.",
       sio: "Choose the year, Bahraini or foreign, then enter the monthly wage, and we’ll show your share and the employee’s.",
-      eos: "Enter the last salary, the first and last working days, and the leave days taken.",
+      eos: "Enter the last basic wage, the first and last working days and leave taken, then the contract type and how the service ended.",
       ot: "Enter the salary and daily hours, then the overtime hours by day, night or holidays.",
       part: "Enter the monthly salary and the days worked in the month.",
       quota: "Enter how many Bahraini employees and foreign workers you have, and we’ll show your ratio.",
@@ -129,7 +129,11 @@
 
   const fab = document.createElement("button"); fab.type = "button"; fab.className = "qt-fab"; fab.setAttribute("aria-label", T.help); fab.innerHTML = `<span class="qt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M11 8.5a1.8 1.8 0 1 1 2.4 1.7c-.7.3-1.1.8-1.1 1.5"/><path d="M12.3 14.2h.01"/></svg></span><span class="qt-lb"><b>${T.help}</b><small>${T.hint}</small></span>`;
   let mt = 0; const mini = (on) => { clearTimeout(mt); fab.classList.toggle("is-mini", on); };
-  const peek = () => { mini(false); mt = setTimeout(() => mini(true), 6000); };
+  const covers = () => { const a = fab.getBoundingClientRect(), w = Math.max(a.width, 230), l = EN ? a.right - w : a.left, r = l + w; return [...document.querySelectorAll("#sv a, #sv button, #sv input, #sv select, #sv .btn")].some((x) => { const b = x.getBoundingClientRect(); return b.width && b.bottom > a.top && b.top < a.bottom && b.right > l && b.left < r; }); };
+  const peek = () => { mini(false); if (covers()) { mini(true); return; } mt = setTimeout(() => mini(true), 6000); };
+  const typing = (on) => { fab.style.visibility = on ? "hidden" : ""; };
+  document.addEventListener("focusin", (e) => { if (e.target.matches("input:not([type=radio]):not([type=checkbox]),select")) typing(true); });
+  document.addEventListener("focusout", () => typing(false));
   addEventListener("scroll", () => { if (!fab.classList.contains("is-mini")) mini(true); lift(); }, { passive: true });
   // يرتفع فوق شريط النتيجة في الجوال لو كان ظاهر، وإلا يظل تحت في الزاوية
   const lift = () => { const j = document.querySelector(".sv-jump"); const on = j && !j.classList.contains("off") && getComputedStyle(j).display !== "none"; fab.style.setProperty("--qt-lift", on ? (j.offsetHeight + 10) + "px" : "0px"); };
@@ -139,14 +143,14 @@
 
   let last = null, t = 0;
   const check = () => {
-    const sc = current(), h = !sc || !!run || !!document.querySelector(".vw-modal"); if (fab.hidden !== h) fab.hidden = h;
+    const sc = current(), h = !sc || !!run || !!document.querySelector(".vw-modal") || document.documentElement.classList.contains("menu-open"); if (fab.hidden !== h) fab.hidden = h;
     if (run && (!sc || kid(sc) !== run.k)) stop();
     const k = sc ? kid(sc) : null;
     if (sc && k !== last && !run && !last) peek(); lift(); // ما يشتغل بروحه: بس الزر يكبر شوي ويصغر
     last = k;
   };
   const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(check, 150); });
-  const go = () => { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] }); check(); };
+  const go = () => { mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] }); check(); };
   addEventListener("hashchange", () => setTimeout(check, 200));
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", go); else go();
   window.qissaTour = () => { const sc = current(); if (sc) start(sc); };

@@ -867,3 +867,9 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 .mrem input { width: 18px; height: 18px; accent-color: #1b2a4e; margin: 0; flex: none; }
 /* مؤقت بطلب حسين (28 ديسمبر): زر «تسجيل الدخول» مخفي لين نعلن، ويطلع بس للمشترك الداخل */
 .hdr__tools .lang.signin:not(.is-in) { display: none !important; }
+
+/* التسجيل: نسيت كلمة المرور، والعداد، وموافقة الخصوصية */
+.mforgot { margin: 8px 0 0; font-size: 14px; } .mforgot a { display: inline-block; padding: 6px 0; color: var(--navy); font-weight: 700; text-decoration: underline; }
+.magree { text-align: center; margin-top: 12px; } .magree a { color: var(--navy); text-decoration: underline; }
+a.is-wait { opacity: .6; text-decoration: none !important; pointer-events: none; }
+[data-fail] { width: min(340px, 86vw); text-align: center; }
