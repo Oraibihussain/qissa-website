@@ -56,7 +56,7 @@
       try {
         if (mode === "signup") {
           if (password.length < 8) { msg(tr("كلمة السر لازم ٨ حروف أو أكثر."), true); return; }
-          const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: f.name.value.trim() }, emailRedirectTo: location.origin + home } });
+          const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: f.name.value.trim(), lang: document.documentElement.lang === "en" ? "en" : "ar" }, emailRedirectTo: location.origin + home } });
           if (error) { msg(error.message.includes("registered") ? tr("هذا الإيميل مسجّل عندنا. سجّل دخول.") : tr("صار خطأ، جرّب مرة ثانية."), true); return; }
           if (data.session) location.replace(home); else msg(tr("أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل."));
         } else {
