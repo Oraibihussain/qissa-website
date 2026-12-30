@@ -2,6 +2,7 @@
    الحسابات والبيانات في Supabase (جدول member_profiles وmember_activity)، وما تنحفظ في المستودع.
    SUPABASE_URL وSUPABASE_ANON مفتاح عام (anon) مسموح يكون في الصفحة؛ الحماية من قواعد RLS في القاعدة. */
 (function () {
+  const en = (x) => String(x || "").replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x6F0).replace(/[\u2010-\u2015\u2212]/g, "-");
   const EN = document.documentElement.lang === "en";
   const P = EN ? "/en" : "";
   const D = {"اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello", "اكتب الرمز من ٦ أرقام.": "Enter the 6-digit code.", "الرمز غلط أو انتهى. جرّب مرة ثانية.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب ثاني.": "This number is already used by another account.", "انتظر دقيقة وجرّب مرة ثانية.": "Please wait a minute and try again.", "ما قدرنا نرسل الرمز. جرّب مرة ثانية.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتين السر مو نفس الشي.": "The two passwords don't match."};
@@ -112,7 +113,7 @@
       const name = (p && p.full_name) || u.user_metadata.full_name || u.user_metadata.name || "";
       const prov = (u.app_metadata && u.app_metadata.provider) || "email";
       const read = (f) => {
-        const phone = f.phone.value.replace(/\D/g, "").replace(/^973/, ""), cr = f.cr.value.trim().replace(/\s/g, ""), company = f.company.value.trim();
+        const phone = en(f.phone.value).replace(/\D/g, "").replace(/^973/, ""), cr = en(f.cr.value).trim().replace(/\s/g, ""), company = f.company.value.trim();
         if (f.name && !f.name.value.trim()) return msg(tr("اكتب اسمك."), true);
         const kind = (f.querySelector("[name=kind]:checked") || {}).value;
         if (!kind) return msg(tr("اختر نوع المنشأة: مؤسسة فردية أو شركة."), true);
@@ -124,7 +125,7 @@
       const kindOf = () => (u.user_metadata && u.user_metadata.entity_type) || "";
       const kindName = () => ({ est: tr("مؤسسة فردية"), co: tr("شركة") })[kindOf()] || "";
       const setKind = async (k) => { if (!k || k === kindOf()) return; const { data } = await sb.auth.updateUser({ data: { entity_type: k } }); if (data && data.user) u = data.user; };
-      const digits = (x) => String(x || "").replace(/\D/g, "");
+      const digits = (x) => en(x).replace(/\D/g, "");
       const verified = (ph) => !cfg.otp || (!!u.phone && digits(u.phone) === digits(ph));
       const send = async (f, ph) => {
         const { error } = await sb.auth.updateUser({ phone: ph });
@@ -150,6 +151,7 @@
         return true;
       };
       const wire = (f) => {
+        ["cr", "phone", "code"].forEach((n) => { const i = f[n]; if (i) i.addEventListener("input", () => { const v = en(i.value); if (v !== i.value) i.value = v; }); });
         f.querySelector("[data-resend]").addEventListener("click", (e) => { e.preventDefault(); if (f.dataset.sent) send(f, f.dataset.sent); });
         f.phone.addEventListener("input", () => { if (f.dataset.sent && digits(f.phone.value) !== digits(f.dataset.sent).replace(/^973/, "")) { delete f.dataset.sent; f.querySelector("[data-otp]").hidden = true; } });
       };
