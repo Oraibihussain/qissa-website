@@ -1,11 +1,11 @@
 /* المرشد في «خدماتي»: يمشي مع المشترك في كل خدمة وحاسبة خطوة خطوة. يظلل العنصر ويكتب شرحاً قصيراً.
-   يشتغل مرة وحدة لكل شاشة (localStorage qissa:tour:<id>)، وزر «المرشد» يعيده في أي وقت. */
+   ما يطلع بروحه: زر «دليل الاستخدام» يطلع كبير أول كل شاشة، ويصغر لأيقونة بعد ٦ ثواني أو أول ما ينزل الصفحة. */
 (function () {
   const EN = document.documentElement.lang === "en";
   const vis = (el) => !!el && !el.closest("[hidden]") && el.getClientRects().length > 0;
   const $ = (s) => { for (const x of s.split("||")) { const el = document.querySelector(x.trim()); if (vis(el)) return el; } return null; };
   const shown = (s) => vis(document.querySelector(s));
-  const T = EN ? { next: "Next", back: "Back", done: "Got it", skip: "Skip", of: " of ", help: "Guide" } : { next: "التالي", back: "رجوع", done: "فهمت", skip: "تخطّي", of: " من ", help: "المرشد" };
+  const T = EN ? { next: "Next", back: "Back", done: "Got it", skip: "Skip", of: " of ", help: "User guide", hint: "Tap for a step-by-step tour" } : { next: "التالي", back: "رجوع", done: "فهمت", skip: "تخطّي", of: " من ", help: "دليل الاستخدام", hint: "اضغط ليشرح لك كل خطوة" };
   const num = (n) => EN ? String(n) : String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 
   const K = () => location.hash.slice(1);
@@ -77,9 +77,12 @@
 .qt-row{display:flex;align-items:center;gap:8px}.qt-n{font-size:.8rem;color:#6b7a90;margin-inline-end:auto}
 .qt-row button{font:inherit;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}.qt-go{background:#0b1830;color:#fff;font-weight:700}.qt-bk{background:#eef1f6;color:#0b1830}.qt-sk{background:none;color:#6b7a90;padding:8px 6px!important;text-decoration:underline}
 .qt-dots{display:flex;gap:5px;margin-bottom:10px}.qt-dots i{width:18px;height:4px;border-radius:4px;background:#e3e8f0}.qt-dots i.on{background:#f5c400}
-.qt-fab{position:fixed;z-index:9990;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline-end:16px;display:flex;align-items:center;gap:6px;background:#0b1830;color:#fff;border:2px solid #f5c400;border-radius:999px;padding:9px 15px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.qt-fab i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f5c400;color:#0b1830;font-style:normal;font-size:.8rem}
-@media (prefers-reduced-motion:reduce){.qt-dim,.qt-tip{transition:none}}`;
+.qt-fab{position:fixed;z-index:9990;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline-end:16px;display:flex;align-items:center;gap:10px;max-width:280px;background:#0b1830;color:#fff;border:0;border-radius:22px;padding:8px 18px 8px 8px;padding-inline:8px 18px;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(11,24,48,.35),0 0 0 3px rgba(245,196,0,.9);text-align:start;transition:max-width .45s cubic-bezier(.2,.8,.2,1),padding .45s,border-radius .45s,transform .2s}
+.qt-fab:active{transform:scale(.95)}
+.qt-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#f5c400;color:#0b1830}.qt-ico svg{width:26px;height:26px}
+.qt-lb{display:flex;flex-direction:column;white-space:nowrap;overflow:hidden;transition:opacity .25s}.qt-lb b{font-size:1rem;line-height:1.3}.qt-lb small{font-size:.78rem;opacity:.75}
+.qt-fab.is-mini{max-width:62px;padding-inline:8px;border-radius:18px}.qt-fab.is-mini .qt-lb{opacity:0;width:0}
+@media (prefers-reduced-motion:reduce){.qt-dim,.qt-tip,.qt-fab{transition:none}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   let run = null;
@@ -124,8 +127,11 @@
   addEventListener("resize", () => run && run.place());
   addEventListener("keydown", (e) => { if (run && e.key === "Escape") end(); });
 
-  const fab = document.createElement("button"); fab.type = "button"; fab.className = "qt-fab"; fab.innerHTML = `<i>?</i><span>${T.help}</span>`;
-  fab.hidden = true; fab.onclick = () => { const sc = current(); if (sc) start(sc); };
+  const fab = document.createElement("button"); fab.type = "button"; fab.className = "qt-fab"; fab.setAttribute("aria-label", T.help); fab.innerHTML = `<span class="qt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M11 8.5a1.8 1.8 0 1 1 2.4 1.7c-.7.3-1.1.8-1.1 1.5"/><path d="M12.3 14.2h.01"/></svg></span><span class="qt-lb"><b>${T.help}</b><small>${T.hint}</small></span>`;
+  let mt = 0; const mini = (on) => { clearTimeout(mt); fab.classList.toggle("is-mini", on); };
+  const peek = () => { mini(false); mt = setTimeout(() => mini(true), 6000); };
+  addEventListener("scroll", () => { if (scrollY > 120 && !fab.classList.contains("is-mini")) mini(true); }, { passive: true });
+  fab.hidden = true; fab.onclick = () => { const sc = current(); if (sc) { mini(true); start(sc); } };
   const boot = () => document.body.appendChild(fab);
   if (document.body) boot(); else addEventListener("DOMContentLoaded", boot);
 
@@ -134,7 +140,7 @@
     const sc = current(), h = !sc || !!run || !!document.querySelector(".vw-modal"); if (fab.hidden !== h) fab.hidden = h;
     if (run && (!sc || kid(sc) !== run.k)) stop();
     const k = sc ? kid(sc) : null;
-    if (sc && k !== last && !run && !seen(k)) { clearTimeout(t); t = setTimeout(() => { const s2 = current(); if (s2 && kid(s2) === k && !run) start(s2); }, 700); }
+    if (sc && k !== last && !run) peek(); // ما يشتغل بروحه: بس الزر يكبر شوي ويصغر
     last = k;
   };
   const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(check, 150); });
