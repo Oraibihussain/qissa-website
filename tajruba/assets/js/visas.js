@@ -11,6 +11,7 @@ const F={2026:{p:105,h:90,a:7.5,b:12.5},2027:{p:111,h:108,a:10,b:15},2028:{p:118
 const monthly=(n,y)=>{const f=F[Math.min(2029,Math.max(2026,y))];return Math.min(n,5)*f.a+Math.max(n-5,0)*f.b};
 const MS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const renew=w=>{const y=Math.min(2029,Math.max(2026,pd(w.exp).getFullYear())),f=F[y],m=+w.m||24;return Math.round((f.p+f.h)*m/12)};
+const normCR=x=>{const t=String(x||'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).trim().replace(/[\s\/\\._\u2010-\u2015\u2212]+/g,'-').replace(/[^\d-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');const m=t.match(/^(\d+)-(\d+)$/);return m?m[1]+'-'+parseInt(m[2],10):t};
 const KEY='qs:visas:',IDX='qs:visas:last';
 const keyOf=o=>KEY+(o.n.trim()+'|'+o.co.trim()).toLowerCase();
 const mem=()=>{try{const k=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0);return k?JSON.parse(localStorage.getItem(k))||{}:{}}catch(e){return{}}};
@@ -95,8 +96,8 @@ let root;function paint(){const ae=document.activeElement,fk=ae&&(ae.id?'#'+ae.i
 function syncMode(){const f=$('#wf');if(!f)return;const many=f.querySelector('[name=mode]:checked')?.value==='many';f.querySelector('[data-one]').hidden=many;f.querySelector('[data-many]').hidden=!many}
 window.SVV=r=>{root=r;load();if(!S)S=blank();r.innerHTML=`<a class="sv-back" href="#">${svg('back')} رجوع إلى خدماتي</a><div class="sv-th"><span class="sv-ic">${svg('bell')}</span><div><h1>عمالي وتأشيراتهم</h1><p>سجّل عمالك وتواريخ تأشيراتهم مرة واحدة، ونرسل لك رسالة قبل انتهائها.</p></div><span class="sv-new"><i></i>جديد</span></div><div id="vw"></div>`;paint()};
 document.addEventListener('click',e=>{if(!root||!document.body.contains(root))return;const b=e.target.closest('[data-vw]'),a=b?.dataset.vw;
- if(a==='setup'){e.preventDefault();const n=$('#on').value.trim(),co=$('#oco').value.trim(),cr=$('#ocr').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'').trim(),em=$('#oe').value.trim(),er=$('#oErr');
-  if(n.length<2||co.length<2){er.textContent='اكتب اسمك واسم الشركة';er.hidden=false;return}if(!em){er.textContent='اكتب بريدك الإلكتروني ليصلك التذكير';er.hidden=false;return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='البريد الإلكتروني غير صحيح';er.hidden=false;return}
+ if(a==='setup'){e.preventDefault();const n=$('#on').value.trim(),co=$('#oco').value.trim(),cr=normCR($('#ocr').value),em=$('#oe').value.trim(),er=$('#oErr');
+  if(cr&&!/^\d{3,7}-[1-9]\d{0,2}$/.test(cr)){er.textContent='اكتب رقم السجل ثم شرطة ثم رقم الفرع، مثل 123456-1';er.hidden=false;return}if(n.length<2||co.length<2){er.textContent='اكتب اسمك واسم الشركة';er.hidden=false;return}if(!em){er.textContent='اكتب بريدك الإلكتروني ليصلك التذكير';er.hidden=false;return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='البريد الإلكتروني غير صحيح';er.hidden=false;return}
   const old=S;let got=null;try{got=JSON.parse(localStorage.getItem(keyOf({n,co})))}catch(_){}S=got||{...old,owner:{n,co,cr,e:em},_edit:0};S.owner={n,co,cr,e:em};delete S._edit;save();paint();const pill=document.querySelector('.signin.is-in span');if(pill)pill.textContent=(window.SVfirst||(x=>x.split(' ')[0]))(n);return}
  if(a==='confirm'){S.conf=Date.now();S.dirty=0;save(false);paint();root.querySelector('.vw-ok')?.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(a==='pdf'){document.body.classList.add('vw-print');print();setTimeout(()=>document.body.classList.remove('vw-print'),500);return}
