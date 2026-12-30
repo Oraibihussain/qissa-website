@@ -303,7 +303,7 @@
       const w = document.createElement("div"); w.className = "umenu-w";
       a.parentNode.insertBefore(w, a); w.appendChild(a);
       const m = document.createElement("div"); m.className = "umenu"; m.setAttribute("role", "menu"); m.hidden = true;
-      [[P + "/account/#profile", t[0]], [P + "/account/", t[1]], [P + "/account/#out", t[2], "umenu__out"]].forEach(([h, x, c]) => {
+      [[P + "/account/#profile", t[0]], [P + "/account/#orgs", t[1]], [P + "/account/#out", t[2], "umenu__out"]].forEach(([h, x, c]) => {
         const l = document.createElement("a"); l.href = h; l.textContent = x; l.setAttribute("role", "menuitem"); if (c) l.className = c; m.appendChild(l);
       });
       w.appendChild(m);

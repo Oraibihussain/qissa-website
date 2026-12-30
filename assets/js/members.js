@@ -8,7 +8,7 @@
   const okCR = (x) => /^\d{3,7}-[1-9]\d{0,2}$/.test(x);
   const EN = document.documentElement.lang === "en";
   const P = EN ? "/en" : "";
-  const D = {"اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1.": "Enter the CR number, a dash, then the branch number, e.g. 123456-1.", "اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello", "اكتب الرمز من ٦ أرقام.": "Enter the 6-digit code.", "الرمز غلط أو انتهى. جرّب مرة ثانية.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب ثاني.": "This number is already used by another account.", "انتظر دقيقة وجرّب مرة ثانية.": "Please wait a minute and try again.", "ما قدرنا نرسل الرمز. جرّب مرة ثانية.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتين السر مو نفس الشي.": "The two passwords don't match."};
+  const D = {"هالسجل مضاف من قبل.": "This CR is already added.", "انضافت المنشأة.": "Business added.", "اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1.": "Enter the CR number, a dash, then the branch number, e.g. 123456-1.", "اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يشتغل قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "ما قدرنا نفتح جوجل. جرّب مرة ثانية.": "Couldn't open Google. Please try again.", "كلمة السر لازم ٨ حروف أو أكثر.": "Password must be at least 8 characters.", "هذا الإيميل مسجّل عندنا. سجّل دخول.": "This email is already registered. Please sign in.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong. Please try again.", "أرسلنا لك إيميل تأكيد. افتحه واضغط الرابط عشان تكمّل.": "We sent you a confirmation email. Open it and tap the link to continue.", "الإيميل أو كلمة السر غلط.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم بحريني من ٨ أرقام.": "Enter an 8-digit Bahraini number.", "انحفظ.": "Saved.", "هلا": "Hello", "اكتب الرمز من ٦ أرقام.": "Enter the 6-digit code.", "الرمز غلط أو انتهى. جرّب مرة ثانية.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب ثاني.": "This number is already used by another account.", "انتظر دقيقة وجرّب مرة ثانية.": "Please wait a minute and try again.", "ما قدرنا نرسل الرمز. جرّب مرة ثانية.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتين السر مو نفس الشي.": "The two passwords don't match."};
   const tr = (a) => (EN && D[a]) || a;
   const cfg = window.QISSA_MEMBERS || {};
   const root = document.querySelector("[data-members]");
@@ -189,9 +189,62 @@
       let pbusy = false;
       const openProfile = () => { fill(pf, p); show("profile"); };
       root.querySelector("[data-open-profile]").addEventListener("click", (e) => { e.preventDefault(); openProfile(); });
-      root.querySelector("[data-back]").addEventListener("click", (e) => { e.preventDefault(); show("home"); });
-      if (location.hash === "#profile") setTimeout(openProfile, 0);
-      window.addEventListener("hashchange", () => { if (location.hash === "#profile") openProfile(); });
+      root.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", location.pathname); show("home"); }));
+      // منشآتي: الأساسية من الملف، والإضافية في user_metadata.orgs، والمختارة تنحفظ في qs:org وتفتح خدماتي
+      const tile = root.querySelector("[data-open-orgs]"), svcU = tile ? tile.dataset.svc : P + "/tajruba/";
+      const box = $("[data-orgs]"), of = $("[data-org-form]"), addB = $("[data-add-org]");
+      let extra = ((u.user_metadata && u.user_metadata.orgs) || []).slice();
+      const kn = (k) => ({ est: tr("مؤسسة فردية"), co: tr("شركة") })[k] || "";
+      const pick = (o) => { try { localStorage.setItem("qs:org", JSON.stringify(o)); } catch (er) {} location.href = svcU; };
+      const drawOrgs = () => {
+        const all = [{ id: "main", name: p.company_name, cr: p.cr_number, kind: kindOf() }].concat(extra);
+        let cur = ""; try { cur = (JSON.parse(localStorage.getItem("qs:org") || "null") || {}).id || "main"; } catch (er) {}
+        box.innerHTML = "";
+        all.forEach((o) => {
+          const row = document.createElement("div"); row.className = "morg" + (o.id === cur ? " is-cur" : "");
+          const b = document.createElement("button"); b.type = "button"; b.className = "morg__go";
+          const nm = document.createElement("b"); nm.textContent = o.name;
+          const sm = document.createElement("small"); sm.textContent = [kn(o.kind), (EN ? "CR No.: " : "سجل رقم: ") + o.cr].filter(Boolean).join(" · ");
+          b.append(nm, sm); if (o.id === "main") { const t = document.createElement("i"); t.textContent = box.dataset.main; b.appendChild(t); }
+          b.addEventListener("click", () => pick(o)); row.appendChild(b);
+          if (o.id !== "main") {
+            const d = document.createElement("button"); d.type = "button"; d.className = "morg__del"; d.textContent = box.dataset.del;
+            d.addEventListener("click", async () => {
+              if (!d.dataset.sure) { d.dataset.sure = "1"; d.textContent = box.dataset.sure; return; }
+              extra = extra.filter((x) => x.id !== o.id);
+              const { error } = await sb.auth.updateUser({ data: { orgs: extra } });
+              if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
+              await log("org_remove", { company: o.name, cr: o.cr });
+              try { if ((JSON.parse(localStorage.getItem("qs:org") || "{}")).id === o.id) localStorage.removeItem("qs:org"); } catch (er) {}
+              drawOrgs();
+            });
+            row.appendChild(d);
+          }
+          box.appendChild(row);
+        });
+      };
+      const openOrgs = () => { drawOrgs(); of.hidden = true; addB.hidden = false; msg(""); show("orgs"); };
+      if (tile) tile.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#orgs"); openOrgs(); });
+      addB.addEventListener("click", () => { of.hidden = false; addB.hidden = true; of.company.focus(); });
+      $("[data-org-cancel]").addEventListener("click", (e) => { e.preventDefault(); of.reset(); of.hidden = true; addB.hidden = false; msg(""); });
+      of.cr.addEventListener("input", () => { const v = en(of.cr.value); if (v !== of.cr.value) of.cr.value = v; });
+      of.cr.addEventListener("blur", () => { if (of.cr.value.trim()) of.cr.value = normCR(of.cr.value); });
+      of.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const kind = (of.querySelector("[name=okind]:checked") || {}).value, name = of.company.value.trim(), cr = normCR(of.cr.value);
+        if (!kind) return msg(tr("اختر نوع المنشأة: مؤسسة فردية أو شركة."), true);
+        if (name.length < 2) return msg(tr("اكتب اسم المنشأة."), true);
+        if (!okCR(cr)) return msg(tr("اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1."), true);
+        if (cr === p.cr_number || extra.some((x) => x.cr === cr)) return msg(tr("هالسجل مضاف من قبل."), true);
+        const o = { id: "o" + Date.now().toString(36), name, cr, kind };
+        const next = extra.concat([o]);
+        const { error } = await sb.auth.updateUser({ data: { orgs: next } });
+        if (error) { msg(tr("صار خطأ، جرّب مرة ثانية."), true); return; }
+        extra = next; await log("org_add", { company: name, cr, type: kind });
+        of.reset(); of.hidden = true; addB.hidden = false; msg(tr("انضافت المنشأة.")); drawOrgs();
+      });
+      if (location.hash === "#profile") setTimeout(openProfile, 0); if (location.hash === "#orgs") setTimeout(() => openOrgs(), 0);
+      window.addEventListener("hashchange", () => { if (location.hash === "#profile") openProfile(); if (location.hash === "#orgs") openOrgs(); });
       pf.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (pbusy) return;
@@ -208,7 +261,7 @@
       });
       $("[data-hello]").textContent = name ? tr("هلا") + " " + name.split(" ")[0] : tr("هلا");
       $("[data-me]").textContent = [p.full_name, kindName(), p.company_name, p.cr_number].filter(Boolean).join(" · ");
-      show("home");
+      show(location.hash === "#orgs" ? "orgs" : "home"); if (location.hash === "#orgs") drawOrgs();
       sb.from("member_profiles").update({ last_seen: new Date().toISOString() }).eq("id", u.id);
     })();
     const out = $("[data-logout]");

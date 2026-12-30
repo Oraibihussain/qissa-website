@@ -91,7 +91,7 @@ const firstName=n=>{const w=String(n).trim().split(/\s+/);return /^(ابو|أب�
 const ownerName=()=>{try{const mk=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0),mp=mk&&JSON.parse(localStorage.getItem(mk));if(mp&&mp.full_name)return mp.full_name}catch(e){}try{const k=localStorage.getItem('qs:visas:last');const o=k&&JSON.parse(localStorage.getItem(k)).owner;return o&&o.n||window.TESTER||'ضيفنا الكريم'}catch(e){return window.TESTER||'ضيفنا الكريم'}};
 function hub(){
   const n=10,a=total(n,2026),b=total(n,2027);
-  return`<section class="sv-hello"><div><p class="sv-eyebrow">خدماتي</p><h1>مرحباً ${esc(ownerName())} 👋</h1><p class="sv-lead">كل حاسبات قصة في مكان واحد، مجاناً لأنك مشترك. احسب بنفسك، وإن أردت أن ننجزها عنك فتواصل معنا.</p></div></section>
+  return`<section class="sv-hello"><div><p class="sv-eyebrow">خدماتي</p><h1>مرحباً ${esc(ownerName())} 👋</h1>${orgBar()}<p class="sv-lead">كل حاسبات قصة في مكان واحد، مجاناً لأنك مشترك. احسب بنفسك، وإن أردت أن ننجزها عنك فتواصل معنا.</p></div></section>
   <a class="sv-hero" href="#forecast">
     <div class="sv-hero__tx"><span class="sv-new"><i></i>جديد</span><h2>حاسبة رسوم العمال<br>بالقانون الجديد</h2><p>ترتفع الرسوم ابتداءً من 1 يناير 2027. اكتب عدد عمالك، ونبيّن لك كم ستدفع كل سنة حتى 2029، ومن أين جاءت الزيادة.</p><span class="btn btn--yellow">احسب رسوم عمالك ${ic('arrow')}</span></div></a>
   ${GROUPS.map(g=>`<section class="sv-group"><div class="sv-gh"><h2>${g.t}</h2><p>${g.s}</p></div><div class="sv-grid">${g.items.map(card).join('')}</div></section>`).join('')}
@@ -183,7 +183,9 @@ const CALC={
 /* اسم المنشأة ورقم السجل مع النتيجة وفي PDF: من ملف المشترك، وإلا يكتبها بنفسه */
 const WHO='qs:who';
 const enD=x=>String(x||'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);
-function who(){try{const k=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0),m=k?JSON.parse(localStorage.getItem(k))||{}:{};const vk=localStorage.getItem('qs:visas:last'),v=vk?((JSON.parse(localStorage.getItem(vk))||{}).owner||{}):{};const w=JSON.parse(localStorage.getItem(WHO)||'{}');return{co:m.company_name||w.co||v.co||'',cr:m.cr_number||w.cr||v.cr||'',fixed:!!m.company_name}}catch(e){return{co:'',cr:''}}}
+const actOrg=()=>{try{return JSON.parse(localStorage.getItem('qs:org')||'null')}catch(e){return null}};
+function who(){try{const k=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0),m=k?JSON.parse(localStorage.getItem(k))||{}:{};const ao=actOrg();if(m.company_name&&ao&&ao.id&&ao.id!=='main')return{co:ao.name||'',cr:ao.cr||'',fixed:true};const vk=localStorage.getItem('qs:visas:last'),v=vk?((JSON.parse(localStorage.getItem(vk))||{}).owner||{}):{};const w=JSON.parse(localStorage.getItem(WHO)||'{}');return{co:m.company_name||w.co||v.co||'',cr:m.cr_number||w.cr||v.cr||'',fixed:!!m.company_name}}catch(e){return{co:'',cr:''}}}
+function orgBar(){let mm=null;try{const k=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0);mm=k&&JSON.parse(localStorage.getItem(k))}catch(e){}if(!mm||!mm.company_name)return'';const o=who();return`<a class="sv-org" href="/account/#orgs"><span><b>${esc(o.co)}</b>${o.cr?` <small>سجل رقم: <span dir="ltr">${esc(o.cr)}</span></small>`:''}</span><em>تغيير المنشأة</em></a>`}
 function whoHtml(){const o=who();if(o.fixed)return`<div class="sv-who"><b>${esc(o.co)}</b>${o.cr?`<span class="sv-who-cr">سجل رقم: <span dir="ltr">${esc(o.cr)}</span></span>`:''}</div>`;
  return`<div class="sv-who sv-who--ask"><p>اكتب اسم منشأتك ورقم السجل ليظهرا مع النتيجة وفي PDF.</p><div><input id="whoCo" value="${esc(o.co)}" placeholder="اسم المنشأة" autocomplete="organization"><input id="whoCr" value="${esc(o.cr)}" dir="ltr" inputmode="numeric" placeholder="رقم السجل"></div></div>`}
 function whoPrint(){const o=who();return o.co?'<b>'+esc(o.co)+'</b>'+(o.cr?'&nbsp;&nbsp; سجل رقم: <span dir="ltr">'+esc(o.cr)+'</span>':''):''}

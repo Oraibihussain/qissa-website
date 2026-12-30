@@ -867,3 +867,16 @@ a.chip:hover, a.chip:focus-visible { background: rgba(255, 255, 255, .18); borde
 .mrem input { width: 18px; height: 18px; accent-color: #1b2a4e; margin: 0; flex: none; }
 /* مؤقت بطلب حسين (28 ديسمبر): زر «تسجيل الدخول» مخفي لين نعلن، ويطلع بس للمشترك الداخل */
 .hdr__tools .lang.signin:not(.is-in) { display: none !important; }
+/* منشآتي */
+.morgs { display: grid; gap: 10px; margin: 18px 0 14px; }
+.morg { display: flex; align-items: stretch; gap: 8px; }
+.morg__go { flex: 1; display: grid; gap: 4px; text-align: start; padding: 16px 18px; border-radius: 16px; border: 2px solid #e3e6ee; background: #fff; color: var(--navy); font: inherit; cursor: pointer; position: relative; transition: border-color .2s, box-shadow .2s, transform .15s; }
+.morg__go:hover, .morg__go:focus-visible { border-color: var(--yellow); box-shadow: 0 8px 20px rgba(20,28,51,.1); outline: none; }
+.morg__go:active { transform: scale(.98); }
+.morg__go b { font-size: 18px; font-weight: 800; padding-inline-end: 70px; }
+.morg__go small { font-size: 14px; color: #5b6478; }
+.morg__go i { position: absolute; top: 14px; inset-inline-end: 14px; font-style: normal; font-size: 12px; font-weight: 700; background: var(--navy); color: #fff; padding: 3px 10px; border-radius: 999px; }
+.morg.is-cur .morg__go { border-color: var(--navy); }
+.morg__del { flex: none; border: 0; background: none; color: #b3261e; font: inherit; font-size: 13px; padding: 0 6px; cursor: pointer; text-decoration: underline; }
+.mbtn--ghost { background: #fff; border: 2px dashed var(--navy); color: var(--navy); }
+.mh2 { font-size: 18px; margin: 10px 0 4px; }
