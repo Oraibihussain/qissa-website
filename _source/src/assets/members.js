@@ -65,11 +65,11 @@
   const ready = () => { window.qissaReady = true; const x = $("[data-fail]"); if (x) x.hidden = true; root.querySelectorAll("[data-busy]").forEach((y) => { y.hidden = false; }); };
   // «خلّني داخل»: إذا انشال الصح، الدخول ينحفظ في sessionStorage ويروح لما يتسكّر المتصفح
   const remembered = () => { try { return localStorage.getItem("qissa:remember") !== "0"; } catch (e) { return true; } };
-  const mk = () => window.supabase.createClient(cfg.url, cfg.anon, { db: { schema: "members" }, global: { fetch: (...a) => fetch(...a).then((r) => { if (/access_token=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); return r; }) }, auth: { storage: remembered() ? window.localStorage : window.sessionStorage } });
+  const mk = () => window.supabase.createClient(cfg.url, cfg.anon, { db: { schema: "members" }, global: { fetch: (...a) => fetch(...a).then((r) => { if ((r.ok || (r.status < 500 && r.status !== 429)) && /access_token=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); return r; }) }, auth: { storage: remembered() ? window.localStorage : window.sessionStorage } });
   // الجلسة المحفوظة في هالمتصفح مثل ما هي، بدون شبكة
-  const stored = () => { for (const g of [() => sessionStorage, () => localStorage]) { try { const S = g(), k = Object.keys(S).find((x) => /^sb-.+-auth-token$/.test(x)), o = k && JSON.parse(S.getItem(k)), u = o && (o.user || (o.currentSession && o.currentSession.user)); if (u && u.id) return u; } catch (e) {} } return null; };
+  const stored = () => { for (const g of [remembered() ? () => localStorage : () => sessionStorage]) { try { const S = g(), k = Object.keys(S).find((x) => /^sb-.+-auth-token$/.test(x)), o = k && JSON.parse(S.getItem(k)), u = o && (o.user || (o.currentSession && o.currentSession.user)); if (u && u.id) return u; } catch (e) {} } return null; };
   // رابط فيه دخول لحساب ثاني وأنت داخل بحسابك: نسأل قبل ما نبدّل
-  const claim = (() => { try { const x = JSON.parse(decodeURIComponent(escape(atob(H.get("access_token").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); return x && x.sub ? x : null; } catch (e) { return null; } })();
+  let claim = (() => { try { const x = JSON.parse(decodeURIComponent(escape(atob(H.get("access_token").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); return x && x.sub ? x : null; } catch (e) { return null; } })();
   const other = view === "account" && claim && stored() && stored().id !== claim.sub ? stored() : null;
   let sb = other ? null : mk();
   const home = P + "/account/";
@@ -104,10 +104,12 @@
     const sentTo = (x) => tr("أرسلنا رسالة التأكيد إلى") + " \u2066" + x + "\u2069. " + tr("افتحها واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.");
     const forgotCool = cool("forgot", null, "");
     $("form").email.addEventListener("input", () => { again.hidden = true; });
+    let sending = false;
     again.querySelector("a").addEventListener("click", async (e) => {
-      e.preventDefault(); if (mailCool.left() || !mailTo) return;
-      const { error } = await sb.auth.resend({ type: "signup", email: mailTo, options: { emailRedirectTo: location.origin + home } });
-      if (error) mailCool.hold(secs(error) || 60); else mailCool.hit();
+      e.preventDefault(); if (sending || mailCool.left() || !mailTo) return; sending = true;
+      const { error } = await sb.auth.resend({ type: "signup", email: mailTo, options: { emailRedirectTo: location.origin + home } }).catch((er) => ({ error: er }));
+      sending = false;
+      if (!error) mailCool.hit(); else if (secs(error) || error.status === 429) mailCool.hold(secs(error) || 60);
       msg(error ? why(error) : sentTo(mailTo), !!error);
     });
     sb.auth.getSession().then(({ data }) => { if (data.session) location.replace(home); });
@@ -193,7 +195,7 @@
         show("switch");
         $("[data-switch-text]").textContent = tr("هذا الرابط يفتح حساباً آخر:") + " \u2066" + (claim.email || "") + "\u2069. " + tr("وأنت داخل الآن بحساب") + " \u2066" + (other.email || "") + "\u2069.";
         const go = await new Promise((r) => { $("[data-stay]").addEventListener("click", () => r(false)); $("[data-switch]").addEventListener("click", (e) => { e.preventDefault(); r(true); }); });
-        if (!go) { history.replaceState(null, "", location.pathname); recovery = false; }
+        if (!go) { history.replaceState(null, "", location.pathname); claim = null; }
         show("loading"); sb = mk();
       }
       const got = await Promise.race([sb.auth.getSession(), wait(12000).then(() => null)]);
@@ -201,10 +203,19 @@
       const session = got.data.session;
       if (!session && /access_token=/.test(location.hash)) return failed(); // الشبكة طاحت قبل ما يكتمل الرابط: «حاول مرة أخرى» يكمله
       if (!session) {
-        try { if (linkErr) sessionStorage.setItem("qissa:linkerr", linkErr); } catch (e) {}
+        if (linkErr || claim) ss.set("qissa:linkerr", linkErr || "otp_expired");
         location.replace(P + "/join/#login"); return;
       }
       let u = session.user;
+      // الرابط ما فتح حسابه (منتهي مثلاً) وباقي الحساب القديم: نقول له، وما نغيّر كلمة سر الحساب الغلط
+      if (claim && claim.sub !== u.id) {
+        show("switch"); $("[data-switch]").hidden = true;
+        $("[data-switch-text]").textContent = tr("انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً.") + " " + tr("وأنت داخل الآن بحساب") + " \u2066" + (u.email || "") + "\u2069.";
+        await new Promise((r) => $("[data-stay]").addEventListener("click", r)); claim = null; show("loading");
+      }
+      recovery = recovery && !!claim && claim.sub === u.id;
+      // جلسة ثانية قديمة في التخزين الثاني تخلط الحسابات
+      try { const S = remembered() ? sessionStorage : localStorage; Object.keys(S).filter((k) => /^sb-.+-auth-token/.test(k)).forEach((k) => S.removeItem(k)); } catch (e) {}
       // نعرض آخر نسخة محفوظة على الجهاز على طول، ونجيب الجديدة من القاعدة
       const ck = "qissa:m:" + u.id;
       // نفس مكان الدخول: إذا ما اختار «أبقني مسجّلاً» تروح النسخة ويا الجلسة
@@ -314,7 +325,7 @@
         ["cr", "phone", "code"].forEach((n) => { const i = f[n]; if (i) i.addEventListener("input", () => { const v = en(i.value); if (v !== i.value) i.value = v; }); });
         f.cr.addEventListener("blur", () => { if (f.cr.value.trim()) f.cr.value = normCR(f.cr.value); });
         f.phone.addEventListener("blur", () => { const x = ph8(f.phone.value); if (x.length === 8) f.phone.value = x; });
-        f.querySelector("[data-resend]").addEventListener("click", (e) => { e.preventDefault(); if (f.dataset.sent && !f.dataset.busy) send(f, f.dataset.sent).catch((er) => msg(why(er), true)); });
+        f.querySelector("[data-resend]").addEventListener("click", (e) => { e.preventDefault(); if (!f.dataset.sent || f.dataset.busy) return; f.dataset.busy = "1"; send(f, f.dataset.sent).catch((er) => msg(why(er), true)).finally(() => { delete f.dataset.busy; }); });
         f.addEventListener("input", () => {
           const o = pend();
           if (f.dataset.sent && "+973" + ph8(f.phone.value) !== f.dataset.sent) closeCode(f);
@@ -322,7 +333,7 @@
         });
       };
       const restore = (f) => {
-        const o = pend(); if (!o || o.form !== f.dataset.form || verified(o.ph)) return false;
+        const o = pend(); if (!o || o.form !== f.dataset.form || verified(o.ph) || (o.form === "profile" && !live(o))) return false;
         const d = o.d || {}; if (f.name && d.name) f.name.value = d.name;
         f.company.value = d.company || ""; f.cr.value = d.cr || ""; f.phone.value = ph8(o.ph);
         const k = d.kind && f.querySelector(`[name=kind][value="${d.kind}"]`); if (k) k.checked = true;
@@ -355,8 +366,8 @@
       // وصلت النسخة الجديدة والملف مفتوح: نحدّث الخانات اللي ما لمسها
       refill = (old) => { me(); [["name", "full_name"], ["company", "company_name"], ["cr", "cr_number"]].forEach(([n, k]) => { if (pf[n].value === (old[k] || "")) pf[n].value = p[k] || ""; }); if (pf.phone.value === String(old.phone || "").replace(/^\+973/, "")) pf.phone.value = String(p.phone || "").replace(/^\+973/, ""); };
       root.querySelector("[data-open-profile]").addEventListener("click", (e) => { e.preventDefault(); openProfile(); });
-      root.querySelector("[data-back]").addEventListener("click", (e) => { e.preventDefault(); setPend(null); show("home"); });
-      const pw = pend(); if (location.hash === "#profile" || (pw && pw.form === "profile" && live(pw))) setTimeout(openProfile, 0);
+      root.querySelector("[data-back]").addEventListener("click", (e) => { e.preventDefault(); const o = pend(); if (o) setPend(Object.assign(o, { shut: 1 })); show("home"); });
+      const pw = pend(); if (location.hash === "#profile" || (pw && pw.form === "profile" && !pw.shut && live(pw))) setTimeout(openProfile, 0);
       window.addEventListener("hashchange", () => { if (location.hash === "#profile") openProfile(); });
       onSubmit(pf, async (v) => {
         const kind = v._kind, kind0 = kindOf(); delete v._kind; await setKind(kind);

@@ -13,18 +13,21 @@ const MS=['يناير','فبراير','مارس','أبريل','مايو','يون
 // السعر بسنة الدفع: اللي انتهت من قبل تندفع اليوم بسعر اليوم
 const due=d=>d<T0?T0:d,renew=w=>{const y=Math.min(2029,Math.max(2026,due(pd(w.exp)).getFullYear())),f=F[y],m=+w.m||24;return Math.round((f.p+f.h)*m/12)};
 const normCR=x=>{const t=String(x||'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).trim().replace(/[\s\/\\._\u2010-\u2015\u2212]+/g,'-').replace(/[^\d-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');const m=t.match(/^(\d+)-(\d+)$/);return m?m[1]+'-'+parseInt(m[2],10):t};
-const KEY='visas:',IDX='visas:last'; // ينحفظ عن طريق QS (scope.js) لكل حساب بروحه
-const keyOf=o=>KEY+(o.n.trim()+'|'+o.co.trim()).toLowerCase();
+const IDX='visas:last',LIST='visas:list'; // قائمة وحدة لكل حساب (QS في scope.js)، واسم المنشأة بيانات داخلها مو مفتاح
 const mem=()=>QS.profile();
 const blank=()=>{const p=mem();return{owner:{n:p.full_name||'',co:p.company_name||'',cr:p.cr_number||'',e:p.email||''},w:[]}};
 let S=null,EDIT=null;
-function load(){const k=QS.get(IDX);S=k?QS.get(k):null;if(S&&!(S.owner&&Array.isArray(S.w)))S=null;if(S)follow()}
-// غيّر اسم منشأته في «ملفي»: القائمة تمشي معاه
-function follow(){const p=mem(),o=S.owner,co=p.company_name;if(!co||!S.pc||S.pc===co){if(co&&!S.pc&&o.co===co)S.pc=co;return}const ok=keyOf(o),same=o.co===S.pc;S.pc=co;if(!same)return;o.co=co;o.cr=p.cr_number||o.cr;const nk=keyOf(o);if(nk!==ok&&QS.get(nk)){S=QS.get(nk);QS.set(IDX,nk);return}if(QS.set(nk,S)&&QS.set(IDX,nk)&&nk!==ok)QS.del(ok)}
+const good=o=>o&&o.owner&&Array.isArray(o.w)?o:null;
+function load(){S=good(QS.get(LIST));
+ // النسخ القديمة كانت تحفظ بمفتاح الاسم والمنشأة: نجمعها في القائمة الثابتة، والمستخدمة آخر مرة أول
+ const last=QS.get(IDX),old=QS.keys('visas:').filter(k=>k!==IDX&&k!==LIST).sort((a,b)=>(b===last)-(a===last));
+ if(old.length){old.forEach(k=>{const o=good(QS.get(k));if(!o)return;if(!S){S=o;return}const h=new Set(S.w.map(w=>w.id+''));S.w.push(...o.w.filter(w=>!h.has(w.id+'')))});if(S&&QS.set(LIST,S)&&QS.set(IDX,LIST))old.forEach(k=>QS.del(k))}
+ // غيّر اسم منشأته في «ملفي»: الاسم هني يتغيّر معاه (عرض بس، وينحفظ مع أول تعديل)
+ if(S){const p=mem(),co=p.company_name,o=S.owner;if(co&&S.pc&&S.pc!==co&&o.co===S.pc){o.co=co;o.cr=p.cr_number||o.cr;S.pc=co}else if(co&&!S.pc&&o.co===co)S.pc=co}}
 // صفحتين مفتوحة: نقرا آخر نسخة محفوظة قبل أي تعديل، فما تمسح وحدة شغل الثانية
 let SAVED=true;function sync(){if(!SAVED||!S||!S.owner.co)return;const e=S._edit,old=S;load();if(!S)S=old;if(e)S._edit=e}
 QS.onChange(k=>{if(k.indexOf('visas:')!==0||!root||!document.body.contains(root)||EDIT||(S&&S._edit))return;sync();paint()});
-function save(dirty=true){if(!S.owner.co)return false;if(dirty)S.dirty=1;if(!S.pc&&mem().company_name===S.owner.co)S.pc=S.owner.co;const k=keyOf(S.owner),ok=QS.set(k,S)&&QS.set(IDX,k);SAVED=ok;if(ok){flash();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}else{S.conf=0;toast('تعذّر الحفظ. المتصفح يمنع التخزين أو امتلأت مساحته، وستضيع القائمة عند إغلاق الصفحة. احفظها بصيغة PDF.')}return ok}
+function save(dirty=true){if(!S.owner.co)return false;if(dirty)S.dirty=1;if(!S.pc&&mem().company_name===S.owner.co)S.pc=S.owner.co;const ok=QS.set(LIST,S)&&QS.set(IDX,LIST);SAVED=ok;if(ok){flash();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}else{S.conf=0;toast('تعذّر الحفظ. المتصفح يمنع التخزين أو امتلأت مساحته، وستضيع القائمة عند إغلاق الصفحة. احفظها بصيغة PDF.')}return ok}
 let ft;function flash(){const e=$('#vwSaved');if(!e)return;e.classList.add('on');clearTimeout(ft);ft=setTimeout(()=>e.classList.remove('on'),1600)}
 const ic=k=>({bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',back:'<path d="M4 12h15M13 6l6 6-6 6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12l5 5 9-10"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>'}[k]);
 const svg=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ic(k)}</svg>`;
@@ -35,7 +38,7 @@ function setup(){return`<div class="vw-setup sv-form"><h2>أولاً: باسم �
  <div class="sv-f"><label for="oco">اسم الشركة أو المشروع</label><input id="oco" value="${esc(S.owner.co)}" autocomplete="organization"></div>
  <div class="sv-f"><label for="ocr">رقم السجل التجاري (إن وجد)</label><input id="ocr" dir="ltr" inputmode="numeric" placeholder="123456-1" value="${esc(S.owner.cr||'')}"></div>
  <p class="vw-err" id="oErr" hidden></p><div class="vw-row"><button class="btn btn--yellow" data-vw="setup">${S._edit?'احفظ':'متابعة'} ${svg('back')}</button>${S._edit?'<button type="button" class="btn vw-ghost" style="width:auto" data-vw="cancelOwner">إلغاء</button>':''}</div></div>`}
-function guestBox(){if(!QS.signedIn)return`<p class="vw-local" role="note">أنت بدون تسجيل دخول، وما تكتبه هنا يراه كل من يستخدم هذا المتصفح. <a href="/join/#login">تسجيل الدخول</a></p>`;const g=QS.guest.get();if(!g||QS.get('noguest'))return'';return`<div class="vw-confirm"><div><b>وجدنا قائمة محفوظة على هذا الجهاز بدون تسجيل دخول (${g.w.length} ${g.w.length===1?'عامل':g.w.length===2?'عاملان':'عمال'}). هل هي لك؟</b></div><button type="button" class="btn btn--yellow" data-vw="guestYes">نعم، أضفها إلى قائمتي</button><button type="button" class="vw-link" data-vw="guestNo">ليست لي</button></div>`}
+function guestBox(){if(!QS.signedIn)return`<p class="vw-local" role="note">أنت بدون تسجيل دخول، وما تكتبه هنا يراه كل من يستخدم هذا المتصفح. <a href="/join/#login">تسجيل الدخول</a></p>`;const g=QS.guest.get();if(!g||QS.get('noguest')===g.w.map(w=>w.id).join())return'';return`<div class="vw-confirm"><div><b>وجدنا قائمة محفوظة على هذا الجهاز بدون تسجيل دخول (${g.w.length} ${g.w.length===1?'عامل':g.w.length===2?'عاملان':'عمال'}). هل هي لك؟</b></div><button type="button" class="btn btn--yellow" data-vw="guestYes">نعم، أضفها إلى قائمتي</button><button type="button" class="vw-link" data-vw="guestNo">ليست لي</button></div>`}
 /* ===== الصفحة ===== */
 function view(){const W=[...S.w].sort((a,b)=>left(a)-left(b)),exp=W.filter(w=>left(w)<0),soon=W.filter(w=>left(w)>=0&&left(w)<=30),q=W.filter(w=>left(w)>30&&left(w)<=90),cost=exp.concat(soon,q).reduce((s,w)=>s+renew(w),0);
  return`<div class="vw-owner"><span class="vw-av">${svg('user')}</span><div><b>${esc(S.owner.n)}</b><small><b class="vw-co">${esc(S.owner.co)}</b>${S.owner.cr?`&nbsp;&nbsp;سجل رقم: <span dir="ltr">${esc(S.owner.cr)}</span>`:''}</small></div><button type="button" class="vw-link" data-vw="owner">${svg('edit')} عدّل</button><span class="vw-saved" id="vwSaved">${svg('check')} تم الحفظ</span></div>
@@ -89,10 +92,9 @@ window.SVV=r=>{root=r;load();if(!S)S=blank();r.innerHTML=`<a class="sv-back" hre
 document.addEventListener('click',e=>{if(!root||!document.body.contains(root))return;const b=e.target.closest('[data-vw]'),a=b?.dataset.vw;
  if(a==='setup'){e.preventDefault();const n=$('#on').value.trim(),co=$('#oco').value.trim(),cr=normCR($('#ocr').value),er=$('#oErr');
   if(cr&&!/^\d{3,7}-[1-9]\d{0,2}$/.test(cr)){er.textContent='اكتب رقم السجل ثم شرطة ثم رقم الفرع، مثل 123456-1';er.hidden=false;return}if(n.length<2||co.length<2){er.textContent='اكتب اسمك واسم الشركة';er.hidden=false;return}
-  sync();const ok=S.owner.co&&S.owner.n?keyOf(S.owner):'',nk=keyOf({n,co}),got=nk!==ok?QS.get(nk):null,moved=ok&&nk!==ok&&!got;
-  if(got)S=got;S.owner={...S.owner,n,co,cr};delete S._edit;if(save()&&moved)QS.del(ok);paint();const pill=document.querySelector('.signin.is-in span');if(pill)pill.textContent=(window.SVfirst||(x=>x.split(' ')[0]))(n);return}
+  sync();S.owner={...S.owner,n,co,cr};delete S._edit;save();paint();const pill=document.querySelector('.signin.is-in span');if(pill)pill.textContent=(window.SVfirst||(x=>x.split(' ')[0]))(n);return}
  if(a==='guestYes'){const g=QS.guest.get();if(g){sync();const h=new Set(S.w.map(w=>w.id+''));S.w.push(...g.w.filter(w=>!h.has(w.id+'')));if(save())QS.guest.del()}paint();return}
- if(a==='guestNo'){QS.set('noguest',1);paint();return}
+ if(a==='guestNo'){{const g=QS.guest.get();g&&QS.set('noguest',g.w.map(w=>w.id).join())};paint();return}
  if(a==='confirm'){sync();S.conf=Date.now();S.dirty=0;save(false);paint();root.querySelector('.vw-ok')?.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(a==='pdf'){const off=()=>document.body.classList.remove('vw-print');document.body.classList.add('vw-print');addEventListener('afterprint',()=>setTimeout(off,300),{once:true});print();return}
  if(a==='toForecast'){{const o=QS.get('in:forecast')||{};o.n=String(S.w.length);QS.set('in:forecast',o)}location.hash='forecast';return}

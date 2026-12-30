@@ -1,8 +1,10 @@
 /* تخزين «خدماتي» لكل مشترك بروحه على نفس الجهاز.
    كل مفتاح يبدأ بـ qs:<رقم الحساب>: والزائر بدون دخول qs:guest: ، فما تطلع بيانات مشترك لمشترك ثاني. */
 (function () {
+  // نفس المكان اللي تختاره مكتبة الدخول («أبقني مسجّلاً» أو لا)
+  const keepIn = () => { try { return localStorage.getItem("qissa:remember") !== "0"; } catch (e) { return true; } };
   const who = () => {
-    for (const g of [() => sessionStorage, () => localStorage]) {
+    for (const g of [keepIn() ? () => localStorage : () => sessionStorage]) {
       try {
         const S = g(), k = Object.keys(S).find((x) => /^sb-.+-auth-token$/.test(x));
         const s = k && JSON.parse(S.getItem(k)), u = s && (s.user || (s.currentSession && s.currentSession.user));
@@ -14,6 +16,7 @@
   const user = who(), id = user ? user.id : "guest", pre = "qs:" + id + ":";
   const QS = window.QS = {
     signedIn: !!user,
+    keys(p) { try { return Object.keys(localStorage).filter((k) => k.indexOf(pre + p) === 0).map((k) => k.slice(pre.length)); } catch (e) { return []; } },
     get(k) { try { return JSON.parse(localStorage.getItem(pre + k) || "null"); } catch (e) { return null; } },
     set(k, v) { try { const t = JSON.stringify(v); localStorage.setItem(pre + k, t); return localStorage.getItem(pre + k) === t; } catch (e) { return false; } },
     del(k) { try { localStorage.removeItem(pre + k); } catch (e) {} },
@@ -41,7 +44,7 @@
   } catch (e) {}
   // تغيّر الحساب في صفحة ثانية: نحدّث عشان ما تنحفظ بيانات الأول عند الثاني
   const check = () => { const u = who(); if ((u ? u.id : "guest") !== id) location.reload(); };
-  addEventListener("storage", (e) => { if (!e.key || /^sb-.+-auth-token$/.test(e.key)) check(); });
+  addEventListener("storage", (e) => { if (!e.key || e.key === "qissa:remember" || /^sb-.+-auth-token$/.test(e.key)) check(); });
   addEventListener("pageshow", (e) => { if (e.persisted) check(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
   // زر الاسم فوق: يطلع للمشترك الداخل بس، ويفتح حسابه

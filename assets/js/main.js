@@ -277,8 +277,7 @@
 (window.qissaSignin = () => {
   try {
     const re = /^sb-.+-auth-token$/;
-    let st = localStorage, k = Object.keys(localStorage).find((x) => re.test(x));
-    if (!k) { st = sessionStorage; k = Object.keys(sessionStorage).find((x) => re.test(x)); }
+    const st = localStorage.getItem("qissa:remember") !== "0" ? localStorage : sessionStorage, k = Object.keys(st).find((x) => re.test(x));
     if (!k) return;
     const s = JSON.parse(st.getItem(k) || "null");
     const u = s && (s.user || (s.currentSession && s.currentSession.user));
