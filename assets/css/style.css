@@ -900,3 +900,10 @@ a.is-wait { opacity: .6; text-decoration: none !important; pointer-events: none;
 @media (max-width: 379px) { .btn { white-space: normal; } }
 .mwhy a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 .mtile--team { background: rgba(245, 196, 0, .1); border: 1.5px solid #f5c400; color: #fff; } .mtile--team span { color: #e9dcae; } .mmsg[data-team-msg] { margin-top: 14px; color: #fff; text-align: center; }
+/* نافذة الموافقة قبل جوجل */
+.gcd { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100% - 28px); overflow: auto; border: 0; border-radius: 20px; padding: 24px 22px 18px; width: min(440px, calc(100% - 28px)); box-shadow: 0 20px 60px rgba(10,24,64,.35); color: var(--navy); }
+.gcd::backdrop { background: rgba(10,24,64,.55); }
+.gcd h2 { margin: 0 0 8px; font-size: 20px; } .gcd-p { margin: 0 0 6px; line-height: 1.7; color: var(--muted); font-size: 15px; }
+.gcd .mck { display: flex; gap: 8px; font-size: 15px; } .gcd-go { margin-top: 18px; background: var(--yellow, #ffc83d); border-color: transparent; } .gcd-go:hover { border-color: var(--navy); }
+.gcd-x { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--muted); font-size: 15px; text-decoration: underline; padding: 8px; cursor: pointer; }
+.gcd-err { margin: 10px 0 0; color: #b42318; font-weight: 700; font-size: 14px; }
