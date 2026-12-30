@@ -117,7 +117,7 @@
     const fromHash = () => setMode(location.hash === "#login" ? "login" : location.hash === "#forgot" ? "forgot" : "signup");
     fromHash(); window.addEventListener("hashchange", fromHash);
     let came = linkErr; try { came = came || sessionStorage.getItem("qissa:linkerr") || ""; sessionStorage.removeItem("qissa:linkerr"); } catch (e) {}
-    if (came) { ss.del("qissa:go"); setMode("login"); msg(tr(came === "otp_expired" ? "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً." : "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى."), true); }
+    if (came) { ss.del("qissa:go"); ss.del(CK); setMode("login"); msg(tr(came === "otp_expired" ? "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً." : "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى."), true); }
     const go = () => { ss.set("qissa:go", "1"); location.replace(home); }; // من الدخول على طول لـ«خدماتي»
     const forgotAgain = $("[data-forgot-again]");
     // بعد الإرسال: شاشة «افتح بريدك» بدل النموذج، وترجع لو تحدّثت الصفحة
@@ -204,7 +204,7 @@
       if (gone) return; gone = true;
       try { if (sb) await Promise.race([sb.auth.signOut({ scope: "local" }), wait(4000)]); } catch (er) {}
       // لو الشبكة طاحت، نمسح الدخول من المتصفح بكل الحالات
-      [() => localStorage, () => sessionStorage].forEach((g) => { try { const S = g(); Object.keys(S).filter((k) => /^sb-.+-auth-token/.test(k) || /^qissa:(m|cool|otp|recovery|go|sent|consent)/.test(k)).forEach((k) => S.removeItem(k)); } catch (er) {} });
+      [() => localStorage, () => sessionStorage].forEach((g) => { try { const S = g(); Object.keys(S).filter((k) => /^sb-.+-auth-token/.test(k) || /^qissa:(m|cool|otp|recovery|go|to|sent|consent)/.test(k)).forEach((k) => S.removeItem(k)); } catch (er) {} });
       location.replace(P + "/");
     };
     window.qissaLogout = leave;
@@ -391,15 +391,16 @@
         f.company.value = (q && q.company_name) || ""; f.cr.value = (q && q.cr_number) || "";
         f.phone.value = q && q.phone ? q.phone.replace(/^\+973/, "") : "";
         const k = f.querySelector(`[name=kind][value="${kindOf()}"]`); if (k) k.checked = true;
-        if (f.name) f.marketing.checked = wantsMail();
+        f.marketing.checked = wantsMail();
         [...f.elements].forEach((x) => { x.dataset.was = x.value; });
       };
       // وافق وقت التسجيل (بالإيميل في بيانات حسابه، وبجوجل في الصفحة)؟ وإلا نسأله هني
       let agreed = okd(u.user_metadata) ? {} : null;
       // وافق قبل ما يروح لجوجل: تنحفظ أول ما يرجع، حتى لو حسابه قديم. وترك خانة التسويق فاضية ما يلغي موافقة سابقة
       { let c = null; try { c = JSON.parse(ss.get(CK) || "null"); } catch (e) {}
-        if (okd(c) && Date.now() - Date.parse(c.privacy_at) < 36e5) { if (!c.marketing && wantsMail()) { delete c.marketing; delete c.marketing_at; } try { await setMeta(c); agreed = {}; } catch (e) { agreed = c; } }
-        if (agreed) ss.del(CK); }
+        // بس إذا هالصفحة هي رجعة جوجل لنفس الحساب، فما تنحسب موافقة واحد على غيره
+        if (okd(c) && claim && claim.sub === u.id && H.has("provider_token") && Date.now() - Date.parse(c.privacy_at) < 36e5) { if (!c.marketing && wantsMail()) { delete c.marketing; delete c.marketing_at; } try { await setMeta(c); agreed = {}; } catch (e) { agreed = c; } }
+        ss.del(CK); }
       if (!p || !p.phone || !p.company_name || !p.cr_number || !kindOf() || !verified(p.phone)) {
         show("phone");
         const f = $("[data-phone-form]"); f.querySelector("[data-consent]").hidden = !!agreed; fill(f, p); wire(f, "last"); restore(f);
@@ -449,7 +450,7 @@
       const seen = sb.from("member_profiles").update({ last_seen: new Date().toISOString() }).eq("id", u.id).then(() => {}, () => {}); // بدون then ما ينرسل الطلب
       // توّه داخل: على طول لـ«خدماتي». واللي فتح «حسابي» من القائمة يشوف حسابه
       const go = (ss.get("qissa:go") || claim) && !/^#profile/.test(location.hash) && !(pw && pw.form === "profile" && !pw.shut && live(pw)); ss.del("qissa:go");
-      if (go) { await Promise.race([Promise.all([seen, fresh.catch(() => {})]), wait(2500)]); location.replace(root.dataset.svc); return; }
+      if (go) { await Promise.race([Promise.all([seen, fresh.catch(() => {})]), wait(2500)]); const to = ss.get("qissa:to") || ""; ss.del("qissa:to"); location.replace(root.dataset.svc + (/^#[a-z]+$/.test(to) ? to : "")); return; }
       show("home");
     })().catch(failed);
   }

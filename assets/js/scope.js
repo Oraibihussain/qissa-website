@@ -15,7 +15,8 @@
   };
   const user = who();
   // مشترك ما وافق على السياسة للحين: نمر على «حسابي» يسأله مرة وحدة، ويرجع هني
-  if (user && !(user.user_metadata && user.user_metadata.privacy_version)) { try { sessionStorage.setItem("qissa:go", "1"); } catch (e) {} location.replace((document.documentElement.lang === "en" ? "/en" : "") + "/account/"); }
+  const POLICY = "2026-12-30", UM = (user && user.user_metadata) || {}; // نفس POLICY في members.js، والبناء يوقف لو اختلفوا
+  if (user && (UM.privacy_version !== POLICY || UM.terms_version !== POLICY)) { try { sessionStorage.setItem("qissa:go", "1"); sessionStorage.setItem("qissa:to", location.hash); } catch (e) {} location.replace((document.documentElement.lang === "en" ? "/en" : "") + "/account/"); }
   const id = user ? user.id : "guest", pre = "qs:" + id + ":";
   // قائمة الزائر من النسخة القديمة (qs:visas:الاسم|المنشأة): ما تضيع، نسأله إذا هي له. وآخر وحدة استعملها أول
   const old = {

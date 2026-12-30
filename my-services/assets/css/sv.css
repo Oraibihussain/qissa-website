@@ -257,5 +257,5 @@ html[dir="ltr"] .sv-back .ic,html[dir="ltr"] .sv-hero .btn .ic,html[dir="ltr"] .
 .sv-disc{font-weight:700}.sv-src .sv-disc a{color:inherit;text-decoration:underline}
 @media print{.sv-guide,.sv-disc a{display:none!important}}
 @media (max-width:379px){.sv-acts{flex-wrap:wrap}.sv-act{flex:1 1 100%;white-space:nowrap}}
-.sv-how .sv-lines b{white-space:normal;min-width:0}.sv-hero__tx{min-width:0}.sv-hero .btn{white-space:normal;max-width:100%}
+.sv-how .sv-lines b{white-space:normal}.sv-hero__tx{min-width:0}.sv-hero .btn{white-space:normal;max-width:100%}
 @media print{#out,#out *{orphans:1;widows:1}}

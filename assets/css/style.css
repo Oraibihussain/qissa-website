@@ -899,3 +899,5 @@ a.is-wait { opacity: .6; text-decoration: none !important; pointer-events: none;
 /* التسجيل: الموافقة وسبب طلب البيانات */
 .mck { align-items: flex-start; margin: 10px 0 0; line-height: 1.65; user-select: auto; } .mck input { margin-top: 1px; } .mck a { color: var(--navy); font-weight: 700; text-decoration: underline; }
 [data-consent] { margin: 14px 0 16px; } .mck + .mbtn { margin-top: 16px; } .mwhy { line-height: 1.7; } .mdel a { color: var(--muted); font-weight: 400; text-decoration: underline; }
+@media (max-width: 379px) { .btn { white-space: normal; } }
+.mwhy a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
