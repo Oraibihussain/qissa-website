@@ -62,7 +62,7 @@ const IC={
  case:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
  people:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 14c3 0 5.5 2 5.5 5"/>',
- back:'<path d="M9 6l6 6-6 6"/>',arrow:'<path d="M15 6l-6 6 6 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6M12 17h0"/>',
+ back:'<path d="M4 12h15M13 6l6 6-6 6"/>',arrow:'<path d="M15 6l-6 6 6 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6M12 17h0"/>',
  wa:'<path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9z"/>'
 };
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -179,6 +179,15 @@ const CALC={
   <p class="sv-say sv-muted">Some activities have extra fees or approvals from other authorities.</p>`},
 };
 
+
+/* اسم المنشأة ورقم السجل مع النتيجة وفي PDF: من ملف المشترك، وإلا يكتبها بنفسه */
+const WHO='qs:who';
+const enD=x=>String(x||'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);
+function who(){try{const k=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0),m=k?JSON.parse(localStorage.getItem(k))||{}:{};const vk=localStorage.getItem('qs:visas:last'),v=vk?((JSON.parse(localStorage.getItem(vk))||{}).owner||{}):{};const w=JSON.parse(localStorage.getItem(WHO)||'{}');return{co:m.company_name||w.co||v.co||'',cr:m.cr_number||w.cr||v.cr||'',fixed:!!m.company_name}}catch(e){return{co:'',cr:''}}}
+function whoHtml(){const o=who();if(o.fixed)return`<div class="sv-who"><span class="sv-who-l">Business</span><b>${esc(o.co)}</b>${o.cr?`<span class="sv-who-cr">CR <span dir="ltr">${esc(o.cr)}</span></span>`:''}</div>`;
+ return`<div class="sv-who sv-who--ask"><p>Add your business name and CR number to show them with the result and in the PDF.</p><div><input id="whoCo" value="${esc(o.co)}" placeholder="Business name" autocomplete="organization"><input id="whoCr" value="${esc(o.cr)}" dir="ltr" inputmode="numeric" placeholder="CR number"></div></div>`}
+function whoPrint(){const o=who();return o.co?esc('Business: '+o.co)+(o.cr?' · CR <span dir="ltr">'+esc(o.cr)+'</span>':''):''}
+document.addEventListener('input',e=>{if(e.target.id!=='whoCo'&&e.target.id!=='whoCr')return;if(e.target.id==='whoCr'){const v=enD(e.target.value);if(v!==e.target.value)e.target.value=v}try{localStorage.setItem(WHO,JSON.stringify({co:document.getElementById('whoCo').value.trim(),cr:document.getElementById('whoCr').value.trim()}))}catch(_){}const h=document.querySelector('[data-who-print]');if(h)h.innerHTML=whoPrint()});
 /* ===== التنقل ===== */
 window.SVfirst=firstName;
 function syncName(){const n=document.querySelector('.signin.is-in span');if(n)n.textContent=firstName(ownerName())}
@@ -186,9 +195,9 @@ function render(){syncName();const k=location.hash.slice(1),x=TOOLS[k],root=$('#
   if(k==='visas'&&window.SVV){document.title='My workers and visas | My services';window.SVV(root);scrollTo({top:0});return}
   if(!x){root.innerHTML=hub();document.title='My services | Qissa Business Services';return}
   document.title=`${x.t} | My services`;
-  root.innerHTML=`<a class="sv-back" href="#">${ic('back')} All services</a><div class="sv-th"><span class="sv-ic">${ic(x.i)}</span><div><h1>${x.t}</h1><p>${x.s}</p></div>${k==='forecast'?'<span class="sv-new"><i></i>New</span>':''}</div>
-  <div class="sv-calc"><form class="sv-form" data-tool="${k}" novalidate>${FORMS[k]()}</form><div class="sv-res"><div id="out"></div><div class="sv-src"><span class="sv-conf ${CONF[k]}">${CONF[k]==='ok'?'Straight from the decision':'An estimate; we can check your case'}</span><p>${SRC[k]}</p></div>
-  <a class="btn btn--yellow sv-wa" href="https://wa.me/97338177593?text=${encodeURIComponent('Hello, I used «'+x.t+'» on the Qissa website and I have a question.')}" target="_blank" rel="noopener">${ic('wa')} Have a question? Contact us</a><p class="sv-wa-note">A WhatsApp message opens with your figures and the result, and you can edit it before sending.</p><div class="sv-acts"><button type="button" class="sv-act" data-pdf>${ic('doc')} Save as PDF</button>${navigator.share?`<button type="button" class="sv-act" data-share>${ic('arrow')} Share</button>`:''}</div></div></div><div class="sv-print"><img src="../assets/img/qissa-logo.png" alt=""><div><b>Qissa Business Services</b><small>${x.t} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · WhatsApp: 38177593 · qissabusiness.com</small></div></div><a class="sv-back sv-back--end" href="#">${ic('back')} Back to all services</a>`;
+  root.innerHTML=`<a class="sv-back" href="#">${ic('back')} Back to My services</a><div class="sv-th"><span class="sv-ic">${ic(x.i)}</span><div><h1>${x.t}</h1><p>${x.s}</p></div>${k==='forecast'?'<span class="sv-new"><i></i>New</span>':''}</div>
+  <div class="sv-calc"><form class="sv-form" data-tool="${k}" novalidate>${FORMS[k]()}</form><div class="sv-res">${whoHtml()}<div id="out"></div><div class="sv-src"><span class="sv-conf ${CONF[k]}">${CONF[k]==='ok'?'Straight from the decision':'An estimate; we can check your case'}</span><p>${SRC[k]}</p></div>
+  <a class="btn btn--yellow sv-wa" href="https://wa.me/97338177593?text=${encodeURIComponent('Hello, I used «'+x.t+'» on the Qissa website and I have a question.')}" target="_blank" rel="noopener">${ic('wa')} Have a question? Contact us</a><p class="sv-wa-note">A WhatsApp message opens with your figures and the result, and you can edit it before sending.</p><div class="sv-acts"><button type="button" class="sv-act" data-pdf>${ic('doc')} Save as PDF</button>${navigator.share?`<button type="button" class="sv-act" data-share>${ic('arrow')} Share</button>`:''}</div></div></div><div class="sv-print"><img src="../assets/img/qissa-logo.png" alt=""><div><b>Qissa Business Services</b><small>${x.t} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · WhatsApp: 38177593 · qissabusiness.com</small><small class="sv-print-co" data-who-print>${whoPrint()}</small></div></div><a class="sv-back sv-back--end" href="#">${ic('back')} Back to My services</a>`;
   const F=root.querySelector('[data-tool]');const T=iso(NOW);F.querySelectorAll('input:not([type=radio]):not([type=checkbox])').forEach(i=>{if(i.value===''||i.value===T)return;i.dataset.eg=i.value;i.value=''});F.insertAdjacentHTML('afterbegin','<p class="sv-eg-ask">Enter your figures to see the result. <button type="button" data-eg-fill>Not sure what to enter? Show an example</button></p>');if(loadIn(F))root.querySelector('.sv-form').insertAdjacentHTML('afterbegin','<p class="sv-mem">We restored the last figures you entered. <button type="button" data-reset-in>Start over</button></p>');
   run();scrollTo({top:0});addJump()}
 function addJump(){document.querySelectorAll('.sv-jump').forEach(x=>x.remove());const a=document.createElement('a');a.className='sv-jump';a.href='#out';a.setAttribute('aria-label','Go to result');a.innerHTML='<span class="sv-jl"></span><b class="sv-jv"></b><i aria-hidden="true">↓</i>';a.addEventListener('click',e=>{e.preventDefault();document.querySelector('.sv-res')?.scrollIntoView({behavior:'smooth',block:'start'})});document.body.appendChild(a);
