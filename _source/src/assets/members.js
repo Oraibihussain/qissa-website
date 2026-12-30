@@ -452,6 +452,26 @@
       const go = (ss.get("qissa:go") || claim) && !/^#profile/.test(location.hash) && !(pw && pw.form === "profile" && !pw.shut && live(pw)); ss.del("qissa:go");
       if (go) { await Promise.race([Promise.all([seen, fresh.catch(() => {})]), wait(2500)]); const to = ss.get("qissa:to") || ""; ss.del("qissa:to"); location.replace(root.dataset.svc + (/^#[a-z]+$/.test(to) ? to : "")); return; }
       show("home");
+      // لوحة الفريق: نسأل اللوحة نفسها هالحساب من الفريق؟ والدخول يتحقق من جديد هناك
+      (() => {
+        const tt = root.querySelector("[data-team]"), tf = root.querySelector("[data-team-form]"), tm = root.querySelector("[data-team-msg]");
+        if (!tt || !tf) return;
+        const code = new URLSearchParams(location.search).get("team");
+        if (code && tm) { tm.textContent = tm.dataset[code === "no" ? "no" : code === "phone" ? "phone" : "err"]; tm.hidden = false; }
+        const base = tf.action.replace(/\/api\/.*$/, "");
+        sb.auth.getSession().then(({ data }) => {
+          const tk = data && data.session && data.session.access_token;
+          if (!tk) return;
+          fetch(base + "/api/auth/staff-check", { headers: { Authorization: "Bearer " + tk } }).then((r) => r.json()).then((j) => { if (j && j.team) tt.hidden = false; }).catch(() => {});
+        });
+        tt.addEventListener("click", async (e) => {
+          e.preventDefault();
+          const { data } = await sb.auth.getSession();
+          if (!data || !data.session) return;
+          tf.access_token.value = data.session.access_token;
+          tf.submit();
+        });
+      })();
     })().catch(failed);
   }
 })();
