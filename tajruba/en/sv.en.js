@@ -67,7 +67,7 @@ const IC={
 };
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const GROUPS=[
- {t:'My workers',s:'Their details and visa dates, saved under your name and company.',items:['visas']},
+ {t:'My workers',s:'Workers’ details and visa dates, saved under your name and company.',items:['visas']},
  {t:'Worker calculators',s:'Before hiring, every month, and when a worker leaves.',items:['hire','vs','sio','eos','ot','part']},
  {t:'My business',s:'Commercial registration and Bahrainisation.',items:['quota','cr']}
 ];
