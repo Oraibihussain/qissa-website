@@ -34,15 +34,16 @@ const eosM=y=>Math.min(y,3)*.5+Math.max(0,y-3);
 const EOS0=new Date(2024,2,1);
 // by: من أنهى العقد (0 صاحب العمل، 1 العامل، 2 انتهت المدة أو باتفاق). fixed: عقد محدد المدة وينتهي في ce
 // المادة 99: إذا أنهاه صاحب العمل بدون إخطار تدخل مهلة الـ30 يوم في مدة الخدمة، وإذا العامل ترك بدون إخطار فالتعويض عليه هو
+// المادة 98: العقد المحدد إذا زاد هو وتجديداته على 5 سنين يصير غير محدد المدة
 // المادة 111: يومين عن كل شهر (كسر الشهر شهر كامل)، من شهر إلى 12 شهر. والعقد المحدد: أجر المدة الباقية
-function eos({w,h,e,taken,by,fired,noNotice,fixed,ce}){const a=parse(h),z=parse(e);z.setDate(z.getDate()+1);const boss=by===0,worked=years(a,z);if(boss&&noNotice)z.setDate(z.getDate()+30);const y=years(a,z),day=w/30,l=[],up=x=>Math.ceil(x*12-1e-6);
+function eos({w,h,e,taken,by,fired,noNotice,fixed,ce}){const a=parse(h),z=parse(e);z.setDate(z.getDate()+1);const boss=by===0,worked=years(a,z);let open5=false;if(fixed&&ce){const c5=parse(ce);c5.setDate(c5.getDate()+1);if(years(a,c5)>5+1e-6){fixed=false;open5=true}}if(boss&&noNotice)z.setDate(z.getDate()+30);const y=years(a,z),day=w/30,l=[],up=x=>Math.ceil(x*12-1e-6);
   const pre=a>=EOS0?0:eosM(years(a,z<EOS0?z:EOS0)),fund=Math.max(0,eosM(y)-pre)*w;
   if(pre)l.push(['Gratuity for the period before March 2024',pre*w]);
   const left=Math.max(0,y*30-taken);if(left)l.push([`Leave balance (${c(left,1)} days)`,left*day]);
   if(boss&&noNotice)l.push(['Notice pay (30 days)',w]);
-  if(boss&&fired){if(fixed){const c1=parse(ce);c1.setDate(c1.getDate()+1);const from=parse(e);from.setDate(from.getDate()+1);const m=c1>from?up(years(from,c1)):0;if(m)l.push([`Compensation for the rest of the contract (${m} months)`,m*w])}
+  if(boss&&fired){if(fixed){const c1=parse(ce);c1.setDate(c1.getDate()+1);const from=parse(e);from.setDate(from.getDate()+1);const m=c1>from?up(years(from,c1)):0;if(m)l.push([`Compensation for the rest of the contract (${m} month${m===1?'':'s'})`,m*w])}
     else if(worked*12>3){const d=Math.min(360,Math.max(30,up(y)*2));l.push([`Compensation for termination without valid reason (${c(d,0)} days)`,d*day])}}
-  return{y,worked,lines:l,boss:l.reduce((t,i)=>t+i[1],0),fund,owed:by===1&&noNotice?w:0}}
+  return{y,worked,open5,lines:l,boss:l.reduce((t,i)=>t+i[1],0),fund,owed:by===1&&noNotice?w:0}}
 
 /* ===== السجل التجاري ===== */
 // تجديد السجل 50، والأنشطة 100 (دليل الخدمات الحكومي). غرامة التأخير: 10 بالشهر أول سنة، 20 الثانية، 30 الثالثة، وبعدها 500 لكل سنة أو جزء منها، والحد 5000
@@ -124,7 +125,7 @@ const SRC={
  hire:'Permit, health care and monthly fees from Decisions 79 and 44 of 2025. The 5 BD admin fee from LMRA Decision No. (1) of 2017 (Article 1), and the 30 BD vacancy advertisement per application from the recruitment FAQ on the LMRA website. Social insurance from Law 14 of 2022. The rest comes from the figures you entered.',
  vs:'Foreign worker fees from Decisions 79 and 44 of 2025. Social insurance from Law 14 of 2022. Tamkeen support is not included, as it depends on approval.',
  sio:'Social Insurance Law (14 of 2022, Articles 4 and 33): the employer’s pension share is 15% in 2026, 16% in 2027 and 17% from 2028. Health care for Bahrainis is 22.5 BD a year under Minister of Health Decision No. (29) of 2014, and there is a parliamentary proposal to cancel it (December 2026). The end-of-service gratuity for foreigners is paid through SIO from 1 March 2024. From 1 January 2027, contributions are calculated on the actual wage each month (Decision 41 of 2026).',
- eos:'Labour Law for the Private Sector (36 of 2012), Articles 47, 59, 99, 111 and 116, and the end-of-service gratuity for foreigners through SIO from 1 March 2024.',
+ eos:'Labour Law for the Private Sector (36 of 2012), Articles 47, 59, 98, 99, 110, 111 and 116, and the end-of-service gratuity for foreigners through SIO from 1 March 2024.',
  ot:'Labour Law for the Private Sector (36 of 2012): day +25%, night +50%, rest days and holidays +150%. Hourly rate = salary ÷ 30 ÷ daily hours.',
  part:'Calculated on a 30-day month. Some contracts use the actual days of the month. Leave and notice from the Labour Law for the Private Sector (36 of 2012).',
  quota:'Calculated by headcount. Some activities are calculated differently by LMRA.',
@@ -137,13 +138,13 @@ const val=(f,n)=>{const e=f.elements[n];if(!e)return 0;if(e instanceof RadioNode
 const lines=l=>`<div class="sv-lines">${l.map(([a,b,cls])=>`<div class="${cls||''}"><span>${a}</span><b>${typeof b==='number'?bd(b):b}</b></div>`).join('')}</div>`;
 const how=l=>`<details class="sv-how"><summary>${ic('help')} How we calculated it</summary>${lines(l)}</details>`;
 const CALC={
- forecast(f){const n=Math.round(val(f,'n')),yrs=[2026,2027,2028,2029],rows=yrs.map(y=>({y,...yearCost(n,y)}));rows.forEach(r=>r.t=r.p+r.h+r.m);
+ forecast(f){const n=Math.round(val(f,'n')),yrs=[2026,2027,2028,2029],rows=yrs.map(y=>({y,...yearCost(n,y)})),Y=Math.max(2027,Y0),iy=Y-2026;rows.forEach(r=>r.t=r.p+r.h+r.m);
   if(!n)return`<p class="sv-empty">Enter your number of foreign workers, and we will calculate it.</p>`;
-  const mx=rows[3].t||1,nx=rows[1].t-rows[0].t,d=rows[3].t-rows[0].t,dm=rows[3].m-rows[0].m,dh=rows[3].h-rows[0].h,dp=rows[3].p-rows[0].p,pct=x=>d>0?Math.round(x/d*100)+'%':'—';
-  return`<div class="sv-rh"><span>Fees for ${n===1?'1 worker':`${n} workers`} in 2027</span><span class="sv-badge">Yearly estimate</span></div>
-  <p class="sv-big">${bd(rows[1].t,0)}</p><p class="sv-say">That is <b>${bd(nx,0)}</b> more than 2026, or about <b>${bd(nx/12,1)}</b> extra every month.</p>
+  const mx=rows[3].t||1,nx=rows[iy].t-rows[iy-1].t,d=rows[3].t-rows[0].t,dm=rows[3].m-rows[0].m,dh=rows[3].h-rows[0].h,dp=rows[3].p-rows[0].p,pct=x=>d>0?Math.round(x/d*100)+'%':'—';
+  return`<div class="sv-rh"><span>Fees for ${n===1?'1 worker':`${n} workers`} in ${Y}</span><span class="sv-badge">Yearly estimate</span></div>
+  <p class="sv-big">${bd(rows[iy].t,0)}</p><p class="sv-say">That is <b>${bd(nx,0)}</b> more than ${Y-1}, or about <b>${bd(nx/12,1)}</b> extra every month.</p>
   <div class="sv-lg"><span><i class="p"></i>Permits</span><span><i class="h"></i>Health care</span><span><i class="m"></i>Monthly fee</span></div>
-  <div class="sv-bars">${rows.map(r=>`<div class="sv-bar ${r.y===2027?'on':''}"><span>${r.y}</span><span class="sv-tr">${[['p',r.p],['h',r.h],['m',r.m]].map(([k,v])=>`<i class="${k}" style="width:${v/mx*100}%"></i>`).join('')}</span><b>${c(r.t,0)}</b></div>`).join('')}</div>
+  <div class="sv-bars">${rows.map(r=>`<div class="sv-bar ${r.y===Y?'on':''}"><span>${r.y}</span><span class="sv-tr">${[['p',r.p],['h',r.h],['m',r.m]].map(([k,v])=>`<i class="${k}" style="width:${v/mx*100}%"></i>`).join('')}</span><b>${c(r.t,0)}</b></div>`).join('')}</div>
   <p class="sv-say">By 2029: <b>${bd(d,0)} more</b> per year than in 2026.</p>
   <div class="sv-box"><b>Where does the increase come from by 2029?</b>${lines([[`Monthly fee (${pct(dm)})`,bd(dm,0)],[`Health care (${pct(dh)})`,bd(dh,0)],[`Permits (${pct(dp)})`,bd(dp,0)]])}<p>Most of the increase comes from the monthly fee, not the permit price.</p></div>
   <div class="sv-box"><b>How much to set aside each month?</b>${lines(rows.map(r=>[String(r.y),bd(r.t/12,1)]))}<p>On average. What you actually pay depends on each worker’s renewal date.</p></div>
@@ -169,7 +170,7 @@ const CALC={
  eos(f){const h=f.elements.h.value,e=f.elements.e.value;if(!h||!e)return`<p class="sv-empty">Enter the first and last working days.</p>`;if(parse(e)<parse(h))return`<p class="sv-empty">The last working day must be after the first.</p>`;
   const r=eos({w:val(f,'w'),h,e,taken:val(f,'taken'),by:val(f,'by'),fixed:val(f,'ct')===1,ce:f.elements.ce.value,fired:val(f,'fired'),noNotice:val(f,'by')===1?val(f,'noNoticeW'):val(f,'noNotice')});
   return`<div class="sv-rh"><span>What you pay the worker</span></div><p class="sv-big">${bd(r.boss,1)}</p><p class="sv-say">Service: ${c(r.worked,1)} years.${r.fund?` The gratuity for the period from March 2024 (about <b>${bd(r.fund,1)}</b>) is paid to him by SIO from the contributions you made, not by you.`:''}</p>
-  ${r.lines.length?`<div class="sv-box"><b>Breakdown</b>${lines(r.lines)}</div>`:`<p class="sv-say">You owe nothing directly apart from the last salary.</p>`}${r.owed?`<div class="sv-box"><b>The worker owes you</b>${lines([['Notice pay (30 days)',r.owed]])}<p>Because he left without notice (Article 99). We have not deducted it from the amount above.</p></div>`:''}<p class="sv-say sv-muted">This is for a foreign worker. A Bahraini’s gratuity is part of the pension system.</p>`},
+  ${r.lines.length?`<div class="sv-box"><b>Breakdown</b>${lines(r.lines)}</div>`:`<p class="sv-say">You owe nothing directly apart from the last salary.</p>`}${r.owed?`<div class="sv-box"><b>The worker owes you</b>${lines([['Notice pay (30 days)',r.owed]])}<p>Because he left without notice (Article 99). We have not deducted it from the amount above.</p></div>`:''}<p class="sv-say sv-muted">This is for a foreign worker. A Bahraini’s gratuity is part of the pension system.</p>${r.open5?`<p class="sv-say">The contract and its renewals run for more than 5 years, so the law treats it as open-ended (Article 98). We calculated it that way.</p>`:''}${val(f,'by')===0&&val(f,'fired')?`<p class="sv-say sv-muted">If a court finds the dismissal arbitrary, compensation may rise by half. It may also differ if the business closes or downsizes (Articles 110 and 111).</p>`:''}`},
  ot(f){if(!val(f,'hpd'))return`<p class="sv-empty">Enter the normal daily working hours.</p>`;const w=val(f,'w'),hr=w/30/Math.max(1,val(f,'hpd')),d=val(f,'hd')*hr*1.25,n=val(f,'hn')*hr*1.5,r=val(f,'hr')*hr*2.5;
   return`<div class="sv-rh"><span>Overtime pay</span></div><p class="sv-big">${bd(d+n+r,3)}</p><p class="sv-say">Normal hourly rate <b>${bd(hr,3)}</b>.</p><div class="sv-box"><b>Breakdown</b>${lines([['Day: hourly rate + 25%',bd(d,3)],['Night: hourly rate + 50%',bd(n,3)],['Rest days and holidays: hourly rate + 150%',bd(r,3)]])}</div>${r?`<p class="sv-say">If his monthly salary already covers the rest day or holiday, the extra due for these hours may be <b>${bd(r*.6,3)}</b> instead of ${bd(r,3)}. Please check your case.</p>`:''}<p class="sv-say sv-muted">This is the legal minimum. If the contract sets a higher rate, the contract rate applies.</p>`},
  part(f){const w=val(f,'w'),d=Math.min(31,val(f,'d')),day=w/30,full=val(f,'full'),pay=full?w:Math.min(w,day*d),last=val(f,'last'),lv=last?val(f,'lv')*day:0,nt=last&&val(f,'noNotice')?w:0,tot=pay+lv+nt;
@@ -178,9 +179,9 @@ const CALC={
  quota(f){const B=Math.round(val(f,'B')),E=Math.round(val(f,'E')),r=Math.min(100,val(f,'r')),n=B+E,now=n?B/n*100:0,q=r/100;
   const need=q>=1?(E?Infinity:0):Math.max(0,Math.ceil((q*n-B)/(1-q)-1e-9)),room=q>0?Math.max(0,Math.floor(B*(1-q)/q+1e-9)-E):Infinity;
   return`<div class="sv-rh"><span>Your current ratio</span></div><p class="sv-big">${c(now,1)}% <small>required: ${c(r,0)}%</small></p><div class="sv-meter"><i style="width:${Math.min(100,now)}%" class="${now>=r?'ok':''}"></i><em style="inset-inline-start:${r}%"></em></div>
-  <div class="sv-split"><div><small>How many Bahrainis do I need to hire?</small><b>${!n?'—':need===Infinity?'Not possible':need}</b><span>${!n?'Enter your headcount':need===Infinity?'A 100% ratio allows no foreign workers':need?'to reach the ratio':'You meet the ratio'}</span></div><div><small>Each Bahraini you hire</small><b>${q>0&&q<1?c((1-q)/q,1):'—'}</b><span>foreign workers allowed</span></div></div><p class="sv-say">${!n?'Enter your headcount.':need===Infinity?'The required ratio is 100%, so you cannot have foreign workers.':need?`You need <b>${need}</b> more Bahraini${need===1?'':'s'} to reach the ratio.`:room===Infinity?'There is no required ratio for your activity.':`You are above the ratio, and can add up to <b>${room}</b> foreign worker${room===1?'':'s'} while staying above it.`}</p>`},
+  <div class="sv-split"><div><small>How many Bahrainis do I need to hire?</small><b>${!n?'—':need===Infinity?'Not possible':need}</b><span>${!n?'Enter your headcount':need===Infinity?'A 100% ratio allows no foreign workers':need?'to reach the ratio':'You meet the ratio'}</span></div><div><small>Each Bahraini you hire</small><b>${q>0&&q<1?c((1-q)/q,1):'—'}</b><span>foreign workers allowed</span></div></div><p class="sv-say">${!n?'Enter your headcount.':need===Infinity?'The required ratio is 100%, so you cannot have foreign workers.':need?`You need <b>${need}</b> more Bahraini${need===1?'':'s'} to reach the ratio.`:room===Infinity?'There is no required ratio for your activity.':room===0?'You meet the ratio, but you can’t add a foreign worker now without hiring a Bahraini.':`You are above the ratio, and can add up to <b>${room}</b> foreign worker${room===1?'':'s'} while staying above it.`}</p>`},
  cr(f){const m=Math.ceil(val(f,'late')),l=crLate(m),n=Math.max(1,Math.round(val(f,'acts'))),ac=crActs(n),sus=val(f,'sus'),rv=sus?50:0,t=50+ac+l+rv;
-  return`<div class="sv-rh"><span>${m?'Renewal with fine':sus?'Renewal with reinstatement':'Renewal fees'}</span></div><p class="sv-big">${bd(t,0)}</p><div class="sv-box">${lines([['CR renewal',50],[`Activities fee (${n===1?'1 activity':n+' activities'})`,ac],...(rv?[['Reviving a suspended CR (reinstatement)',rv]]:[]),...(m?[[`Late fine: ${m} months`,l,'hl']]:[])])}</div>
+  return`<div class="sv-rh"><span>${m?'Renewal with fine':sus?'Renewal with reinstatement':'Renewal fees'}</span></div><p class="sv-big">${bd(t,0)}</p><div class="sv-box">${lines([['CR renewal',50],[`Activities fee (${n===1?'1 activity':n+' activities'})`,ac],...(rv?[['Reviving a suspended CR (reinstatement)',rv]]:[]),...(m?[[`Late fine: ${m} month${m===1?'':'s'}`,l,'hl']]:[])])}</div>
   ${m?`<div class="sv-box"><b>How the fine was calculated</b>${lines([['Year 1: 10 BD per month',Math.min(12,m)*10],...(m>12?[['Year 2: 20 BD per month',Math.min(12,m-12)*20]]:[]),...(m>24?[['Year 3: 30 BD per month',Math.min(12,m-24)*30]]:[]),...(m>36?[['After 3 years: 500 BD per year or part of a year',Math.ceil((m-36)/12)*500]]:[]),...(m>36&&720+Math.ceil((m-36)/12)*500>5000?[['The fine is capped at 5,000 BD, so this is deducted',-(720+Math.ceil((m-36)/12)*500-5000)]]:[])])}${l>=5000?'<p>You have reached the 5,000 BD cap.</p>':''}</div>`:''}
   <p class="sv-say sv-muted">Some activities have extra fees or approvals from other authorities.</p>`},
 };
@@ -198,7 +199,8 @@ document.addEventListener('input',e=>{if(e.target.id!=='whoCo'&&e.target.id!=='w
 /* ===== التنقل ===== */
 window.SVfirst=firstName;
 function syncName(){const n=document.querySelector('.signin.is-in span');if(n)n.textContent=firstName(ownerName())}
-function render(){syncName();const k=location.hash.slice(1),x=TOOLS[k],root=$('#sv');
+let LASTK='';function render(){syncName();const k0=location.hash.slice(1),k=k0==='main'?LASTK:k0,x=Object.prototype.hasOwnProperty.call(TOOLS,k)?TOOLS[k]:null,root=$('#sv');
+  if(k0==='main'&&root.children.length){const m=$('#main');if(m){m.tabIndex=-1;m.focus()}history.replaceState(null,'',location.pathname+(LASTK?'#'+LASTK:''));return}LASTK=k;
   if(k==='visas'&&window.SVV){document.title='My workers and visas | My services';window.SVV(root);scrollTo({top:0});return}
   if(!x){root.innerHTML=hub();document.title='My services | Qissa Business Services';return}
   document.title=`${x.t} | My services`;

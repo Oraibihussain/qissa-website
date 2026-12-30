@@ -284,7 +284,7 @@
     const u = s && (s.user || (s.currentSession && s.currentSession.user));
     if (!u || !s.refresh_token) return;
     let p = null;
-    try { p = JSON.parse(localStorage.getItem("qissa:m:" + u.id) || "null"); } catch (e) {}
+    try { p = JSON.parse(sessionStorage.getItem("qissa:m:" + u.id) || localStorage.getItem("qissa:m:" + u.id) || "null"); } catch (e) {}
     const m = u.user_metadata || {};
     const full = ((p && p.full_name) || m.full_name || m.name || "").trim();
     const first = full.split(/\s+/)[0];

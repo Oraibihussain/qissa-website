@@ -251,14 +251,14 @@ export const t = {
             "طريقة دخولك (البريد الإلكتروني أو جوجل). إذا دخلت بجوجل، نستلم منها اسمك وبريدك وصورة حسابك إن وجدت، ولا نستلم كلمة مرور جوجل.",
             "سجل نشاط الحساب: تاريخ التسجيل وآخر دخول، وتعديلات بيانات الملف (القيمة قبل التعديل وبعده).",
           ] },
-          "نستخدم هذه البيانات لفتح حسابك وحمايته، والتأكد من رقم هاتفك برمز في رسالة نصية، وإظهار اسم منشأتك في نتائجك، والتواصل معك بشأن حسابك وخدماتنا. ويطّلع عليها فريق قصة المخوّل فقط، ولا نبيعها لأي جهة.",
+          "نستخدم هذه البيانات لفتح حسابك وحمايته، والتأكد من رقم هاتفك برمز في رسالة نصية، وإظهار اسم منشأتك في نتائجك، والتواصل معك بشأن حسابك، وقد نراسلك عن خدماتنا. ويمكنك في أي وقت أن تطلب منا التوقف عن ذلك. ويطّلع عليها فريق قصة المخوّل فقط، ولا نبيعها لأي جهة.",
           "تُحفظ كلمة مرورك مشفّرة، ولا يستطيع فريقنا قراءتها.",
           "نستعين بمزودي خدمات لتشغيل الحساب، ولا نعطيهم إلا ما يلزم لذلك: Supabase للحسابات وقاعدة البيانات، وTwilio لإرسال رمز التحقق إلى هاتفك، وResend لإرسال رسائل الحساب إلى بريدك، وGoogle إذا اخترت الدخول بها. وقد تعالج هذه الجهات البيانات على خوادم خارج مملكة البحرين.",
           "نحتفظ ببيانات حسابك ما دام مفتوحًا. ويمكنك طلب إغلاقه وحذف بياناته في أي وقت من وسائل التواصل أسفل هذه الصفحة، ما لم يلزمنا القانون بالاحتفاظ ببعضها.",
         ] },
         { id: "device", h: "بيانات العمال والحاسبات", body: [
           "ما تكتبه في «عمالي وتأشيراتهم» (مثل أسماء العمال ووظائفهم وجنسياتهم وتواريخ تأشيراتهم) وفي الحاسبات (مثل الرواتب) يُحفظ في متصفحك على جهازك فقط. لا يُرسل إلى خوادمنا، ولا يستطيع فريقنا الاطلاع عليه، ولا تصلنا منه إلا المعلومات التي ترسلها لنا بنفسك عبر واتساب.",
-          "تبقى هذه البيانات في المتصفح حتى بعد تسجيل الخروج، ولا تظهر في «خدماتي» إلا لحسابك. ولحذفها نهائيًا، امسح بيانات الموقع من إعدادات المتصفح. ولا ننصح بكتابتها على جهاز عام.",
+          "تبقى هذه البيانات في المتصفح حتى بعد تسجيل الخروج، وما تكتبه وأنت داخل بحسابك لا يظهر في «خدماتي» إلا لحسابك. أما ما تكتبه بدون تسجيل الدخول فيراه كل من يستخدم المتصفح نفسه. ولحذفها نهائيًا، امسح بيانات الموقع من إعدادات المتصفح. ولا ننصح بكتابتها على جهاز عام.",
           "كما يحفظ الموقع في متصفحك ما يلزم لإبقائك مسجّلاً، ونسخة من بيانات ملفك لتسريع فتح الصفحة، ويحذفهما عند تسجيل الخروج.",
         ] },
         { id: "form", h: "نموذج التواصل والواتساب", body: [
@@ -517,14 +517,14 @@ export const t = {
             "How you sign in (email or Google). If you use Google, we receive your name, email and profile picture if you have one. We do not receive your Google password.",
             "An activity record: when you signed up and last signed in, and changes to your profile details (the value before and after).",
           ] },
-          "We use this information to open and protect your account, confirm your phone number with a code by SMS, show your business name on your results, and contact you about your account and our services. Only authorised Qissa staff can see it, and we do not sell it to anyone.",
+          "We use this information to open and protect your account, confirm your phone number with a code by SMS, show your business name on your results, contact you about your account, and we may message you about our services. You can ask us to stop at any time. Only authorised Qissa staff can see it, and we do not sell it to anyone.",
           "Your password is stored in encrypted form, and our team cannot read it.",
           "We use service providers to run the account and share only what they need: Supabase for accounts and the database, Twilio to send the verification code to your phone, Resend to send account emails, and Google if you choose to sign in with it. They may process the information on servers outside the Kingdom of Bahrain.",
           "We keep your account information for as long as your account is open. You can ask us to close it and delete its data at any time using the contact details at the bottom of this page, unless the law requires us to keep some of it.",
         ] },
         { id: "device", h: "Workers’ details and calculators", body: [
           "What you type in “My workers and visas” (such as workers’ names, jobs, nationalities and visa dates) and in the calculators (such as salaries) is saved in your browser on your device only. It is not sent to our servers and our team cannot see it. We only receive what you choose to send us on WhatsApp.",
-          "This data stays in the browser after you sign out, and “My services” shows it only to your account. To delete it completely, clear the site’s data in your browser settings. We advise against entering it on a public device.",
+          "This data stays in the browser after you sign out, and what you enter while signed in is shown in “My services” only to your account. What you enter without signing in can be seen by anyone using the same browser. To delete it completely, clear the site’s data in your browser settings. We advise against entering it on a public device.",
           "The website also keeps in your browser what is needed to keep you signed in, and a copy of your profile details so pages open faster. Both are removed when you sign out.",
         ] },
         { id: "form", h: "The contact form and WhatsApp", body: [

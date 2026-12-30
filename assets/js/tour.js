@@ -137,6 +137,9 @@
   addEventListener("scroll", () => { if (!fab.classList.contains("is-mini")) mini(true); lift(); }, { passive: true });
   // يرتفع فوق شريط النتيجة في الجوال لو كان ظاهر، وإلا يظل تحت في الزاوية
   const lift = () => { const j = document.querySelector(".sv-jump"); const on = j && !j.classList.contains("off") && getComputedStyle(j).display !== "none"; fab.style.setProperty("--qt-lift", on ? (j.offsetHeight + 10) + "px" : "0px"); };
+  // الأيقونة الصغيرة فوق خانة أو زر: تختفي والضغطة تروح للي تحتها
+  let ov = 0; const over = () => { clearTimeout(ov); ov = setTimeout(() => { const a = fab.getBoundingClientRect(); const on = fab.classList.contains("is-mini") && !run && [...document.querySelectorAll("#sv button,#sv input,#sv select,#sv .btn,#sv .sv-seg label")].some((x) => { const b = x.getBoundingClientRect(); return b.width && b.bottom > a.top && b.top < a.bottom && b.right > a.left && b.left < a.right; }); fab.style.opacity = on ? "0" : ""; fab.style.pointerEvents = on ? "none" : ""; }, 120); };
+  addEventListener("scroll", over, { passive: true });
   fab.hidden = true; fab.onclick = () => { const sc = current(); if (sc) { mini(true); start(sc); } };
   const boot = () => document.body.appendChild(fab);
   if (document.body) boot(); else addEventListener("DOMContentLoaded", boot);
@@ -146,7 +149,7 @@
     const sc = current(), h = !sc || !!run || !!document.querySelector(".vw-modal") || document.documentElement.classList.contains("menu-open"); if (fab.hidden !== h) fab.hidden = h;
     if (run && (!sc || kid(sc) !== run.k)) stop();
     const k = sc ? kid(sc) : null;
-    if (sc && k !== last && !run && !last) peek(); lift(); // ما يشتغل بروحه: بس الزر يكبر شوي ويصغر
+    if (sc && k !== last && !run && !last) peek(); lift(); over(); // ما يشتغل بروحه: بس الزر يكبر شوي ويصغر
     last = k;
   };
   const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(check, 150); });

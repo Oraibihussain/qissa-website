@@ -9,7 +9,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
 const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "88"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "89"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -651,18 +651,21 @@ copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.
 /* ---------- دخول المشتركين: /join/ و/account/ (عربي) و/en/join/ و/en/account/ ---------- */
 {
   const G = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
-  const cfg = `<script>window.QISSA_MEMBERS=${JSON.stringify({ url: site.supabaseUrl, anon: site.supabaseAnon, otp: !!site.membersOtp })}</script><script src="/assets/js/supabase.js?v=2.121.0" defer></script><script src="/assets/js/members.js?v=${V}" defer></script>`;
+  // قبل ما تتحمّل الملفات: ما ينرسل أي نموذج (كانت كلمة السر تطلع في الرابط)، ولو ما تحمّلت نقول له
+  const pre0 = (m) => `<script>if(/[?&]password=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);window.qissaFail=function(){if(window.qissaReady)return;document.querySelectorAll("[data-fail]").forEach(function(x){x.hidden=false});document.querySelectorAll("[data-busy]").forEach(function(x){x.hidden=true})};window.qissaHold=function(){if(!window.qissaReady)document.querySelectorAll("[data-msg]").forEach(function(x){x.textContent=${JSON.stringify(m.hold)}});return false};setTimeout(window.qissaFail,20000)</script>`;
+  const FAIL = (m) => `<div data-fail hidden><p class="mtip" role="alert">${m.retryS}</p><button class="mbtn" type="button" onclick="location.reload()">${m.retry}</button></div>`;
+  const cfg = `<script>window.QISSA_MEMBERS=${JSON.stringify({ url: site.supabaseUrl, anon: site.supabaseAnon, otp: !!site.membersOtp })}</script><script src="/assets/js/supabase.js?v=2.121.0" defer onerror="qissaFail()"></script><script src="/assets/js/members.js?v=${V}" defer onerror="qissaFail()"></script>`;
   const MT = {
-    ar: { brand: "قصة لخدمات الأعمال", desc: "حساب مجاني في قصة لخدمات الأعمال.", joinT: "سجّل في قصة", loginT: "تسجيل الدخول", joinS: "حساب مجاني يفتح لك خدمات المشتركين.", loginS: "أهلاً بك من جديد.", google: "المتابعة بحساب جوجل", or: "أو بالبريد الإلكتروني", name: "الاسم", email: "البريد الإلكتروني", pass: "كلمة المرور", remember: "أبقني مسجّلاً على هذا الجهاز", create: "إنشاء الحساب", have: "لديك حساب؟", nohave: "ليس لديك حساب؟", signupNow: "سجّل الآن", forgot: "نسيت كلمة المرور؟", forgotT: "كلمة مرور جديدة", forgotS: "اكتب بريدك، ونرسل لك رابطاً تختار منه كلمة مرور جديدة.", backLogin: "رجوع إلى تسجيل الدخول", mailAgain: "أرسل رسالة التأكيد مرة أخرى", agree: ["بالتسجيل أنت توافق على", "سياسة الخصوصية"], retryS: "تعذّر تحميل حسابك. تأكد من الإنترنت ثم حاول مرة أخرى.", retry: "حاول مرة أخرى", recS: "اختر كلمة مرور جديدة لحسابك.", team: "دخول الفريق", accountT: "حسابي", last: "خطوة أخيرة", kind: "نوع المنشأة", est: "مؤسسة فردية", co: "شركة", company: "اسم المنشأة", cr: "رقم السجل التجاري", phone: "رقم الهاتف", next: "متابعة", hello: "مرحباً", svc: "خدمات المشتركين", svcS: "حاسبات العمال، وتواريخ تأشيرات عمالك.", svcU: "/tajruba/", prof: "ملفي", profS: "اسم المنشأة ورقم السجل والهاتف.", out: "تسجيل الخروج", outS: "يمكنك الدخول مجدداً في أي وقت.", save: "حفظ", back: "رجوع", code: "رمز التحقق", codeS: "أرسلنا رمزاً من 6 أرقام في رسالة إلى هاتفك. لم يصلك؟", resend: "أرسل رمزاً جديداً", cancel: "إلغاء", newPassT: "اختر كلمة مرور جديدة", newPassS: "أنشأ فريق قصة حسابك. اختر كلمة مرور خاصة بك لتكمل.", newPass: "كلمة المرور الجديدة", newPass2: "أعد كتابتها", help: "واجهتك مشكلة؟ راسلنا على واتساب", helpMsg: "مرحباً، واجهتني مشكلة في التسجيل بموقع قصة.", tips: ["نجهّز حسابك…", "ننجز معاملات الشركات في البحرين منذ ٢٠١٨.", "أكثر من ٨٠٠ مشروع تأسّس معنا.", "مكتب محترف لدى وزارة الصناعة والتجارة.", "قصة لخدمات الأعمال، الأقرب لك."] },
-    en: { brand: "Qissa Business Services", desc: "A free account with Qissa Business Services.", joinT: "Join Qissa", loginT: "Sign in", joinS: "A free account that opens members-only services.", loginS: "Welcome back.", google: "Continue with Google", or: "or with email", name: "Name", email: "Email", pass: "Password", remember: "Keep me signed in on this device", create: "Create account", have: "Already have an account?", nohave: "No account yet?", signupNow: "Sign up", forgot: "Forgot password?", forgotT: "Reset your password", forgotS: "Enter your email and we’ll send you a link to choose a new password.", backLogin: "Back to sign in", mailAgain: "Resend the confirmation email", agree: ["By signing up you agree to our", "privacy policy"], retryS: "Couldn’t load your account. Check your internet and try again.", retry: "Try again", recS: "Choose a new password for your account.", team: "Team sign in", accountT: "My account", last: "One last step", kind: "Business type", est: "Sole proprietorship", co: "Company", company: "Business name", cr: "CR number", phone: "Phone number", next: "Continue", hello: "Hello", svc: "Members services", svcS: "Worker calculators, and your workers’ visa dates.", svcU: "/tajruba/en/", prof: "My profile", profS: "Company name, CR number and phone.", out: "Sign out", outS: "You can sign back in anytime.", save: "Save", back: "Back", code: "Verification code", codeS: "We sent a 6-digit code by SMS to your phone. Didn’t get it?", resend: "Send a new code", cancel: "Cancel", newPassT: "Choose a new password", newPassS: "Your account was created by the Qissa team. Choose your own password to continue.", newPass: "New password", newPass2: "Type it again", help: "Having trouble? Message us on WhatsApp", helpMsg: "Hi, I had a problem signing up on the Qissa website.", tips: ["Getting your account ready…", "Handling company paperwork in Bahrain since 2018.", "More than 800 projects set up with us.", "A professional office with the Ministry of Industry and Commerce.", "Qissa Business Services, closer to you."] },
+    ar: { brand: "قصة لخدمات الأعمال", desc: "حساب مجاني في قصة لخدمات الأعمال.", joinT: "سجّل في قصة", loginT: "تسجيل الدخول", joinS: "حساب مجاني يفتح لك خدمات المشتركين.", loginS: "أهلاً بك من جديد.", google: "المتابعة بحساب جوجل", or: "أو بالبريد الإلكتروني", name: "الاسم", email: "البريد الإلكتروني", pass: "كلمة المرور", remember: "أبقني مسجّلاً على هذا الجهاز", create: "إنشاء الحساب", have: "لديك حساب؟", nohave: "ليس لديك حساب؟", signupNow: "سجّل الآن", forgot: "نسيت كلمة المرور؟", forgotT: "كلمة مرور جديدة", forgotS: "اكتب بريدك، ونرسل لك رابطاً تختار منه كلمة مرور جديدة.", backLogin: "رجوع إلى تسجيل الدخول", mailAgain: "أرسل رسالة التأكيد مرة أخرى", agree: ["بالمتابعة أنت توافق على", "سياسة الخصوصية"], hold: "لم تكتمل الصفحة بعد. حاول بعد ثوانٍ.", swT: "حساب آخر", stay: "البقاء في حسابي", sw: "الدخول بالحساب الآخر", retryS: "تعذّر تحميل الصفحة. تأكد من الإنترنت ثم حاول مرة أخرى.", retry: "حاول مرة أخرى", recS: "اختر كلمة مرور جديدة لحسابك.", team: "دخول الفريق", accountT: "حسابي", last: "خطوة أخيرة", kind: "نوع المنشأة", est: "مؤسسة فردية", co: "شركة", company: "اسم المنشأة", cr: "رقم السجل التجاري", phone: "رقم الهاتف النقال", next: "متابعة", hello: "مرحباً", svc: "خدمات المشتركين", svcS: "حاسبات العمال، وتواريخ تأشيرات عمالك.", svcU: "/tajruba/", prof: "ملفي", profS: "اسم المنشأة ورقم السجل والهاتف.", out: "تسجيل الخروج", outS: "يمكنك الدخول مجدداً في أي وقت.", save: "حفظ", back: "رجوع", code: "رمز التحقق", codeS: "أرسلنا رمزاً من 6 أرقام في رسالة إلى هاتفك. لم يصلك؟", resend: "أرسل رمزاً جديداً", cancel: "إلغاء", newPassT: "اختر كلمة مرور جديدة", newPassS: "أنشأ فريق قصة حسابك. اختر كلمة مرور خاصة بك لتكمل.", newPass: "كلمة المرور الجديدة", newPass2: "أعد كتابتها", help: "واجهتك مشكلة؟ راسلنا على واتساب", helpMsg: "مرحباً، واجهتني مشكلة في التسجيل بموقع قصة.", tips: ["نجهّز حسابك…", "ننجز معاملات الشركات في البحرين منذ ٢٠١٨.", "أكثر من ٨٠٠ مشروع تأسّس معنا.", "مكتب محترف لدى وزارة الصناعة والتجارة.", "قصة لخدمات الأعمال، الأقرب لك."] },
+    en: { brand: "Qissa Business Services", desc: "A free account with Qissa Business Services.", joinT: "Join Qissa", loginT: "Sign in", joinS: "A free account that opens members-only services.", loginS: "Welcome back.", google: "Continue with Google", or: "or with email", name: "Name", email: "Email", pass: "Password", remember: "Keep me signed in on this device", create: "Create account", have: "Already have an account?", nohave: "No account yet?", signupNow: "Sign up", forgot: "Forgot password?", forgotT: "Reset your password", forgotS: "Enter your email and we’ll send you a link to choose a new password.", backLogin: "Back to sign in", mailAgain: "Resend the confirmation email", agree: ["By continuing you agree to our", "privacy policy"], hold: "The page is still loading. Try again in a few seconds.", swT: "A different account", stay: "Stay in my account", sw: "Sign in to the other account", retryS: "Couldn’t load the page. Check your internet and try again.", retry: "Try again", recS: "Choose a new password for your account.", team: "Team sign in", accountT: "My account", last: "One last step", kind: "Business type", est: "Sole proprietorship", co: "Company", company: "Business name", cr: "CR number", phone: "Mobile number", next: "Continue", hello: "Hello", svc: "Members services", svcS: "Worker calculators, and your workers’ visa dates.", svcU: "/tajruba/en/", prof: "My profile", profS: "Company name, CR number and phone.", out: "Sign out", outS: "You can sign back in anytime.", save: "Save", back: "Back", code: "Verification code", codeS: "We sent a 6-digit code by SMS to your phone. Didn’t get it?", resend: "Send a new code", cancel: "Cancel", newPassT: "Choose a new password", newPassS: "Your account was created by the Qissa team. Choose your own password to continue.", newPass: "New password", newPass2: "Type it again", help: "Having trouble? Message us on WhatsApp", helpMsg: "Hi, I had a problem signing up on the Qissa website.", tips: ["Getting your account ready…", "Handling company paperwork in Bahrain since 2018.", "More than 800 projects set up with us.", "A professional office with the Ministry of Industry and Commerce.", "Qissa Business Services, closer to you."] },
   };
   const HELP = (m) => `<a class="mhelp" href="${wa(m.helpMsg)}" target="_blank" rel="noopener">${WA_ICON}<span>${m.help}</span></a>`;
   const FIELDS = (m, px) => `<span class="mfl">${m.kind}</span><div class="mkind" role="radiogroup" aria-label="${m.kind}"><label><input type="radio" name="kind" value="est" required><span>${m.est}</span></label><label><input type="radio" name="kind" value="co"><span>${m.co}</span></label></div>
     <label class="mfl" for="${px}-company">${m.company}</label><input class="mfi" id="${px}-company" name="company" autocomplete="organization" required>
     <label class="mfl" for="${px}-cr">${m.cr}</label><input class="mfi" id="${px}-cr" name="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required>
     <label class="mfl" for="${px}-phone">${m.phone}</label>
-    <div class="mphone"><span>+973</span><input class="mfi" id="${px}-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required></div>
-    <div class="motp" data-otp hidden><label class="mfl" for="${px}-code">${m.code}</label><input class="mfi mcode" id="${px}-code" name="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+    <div class="mphone"><span>+973</span><input class="mfi" id="${px}-phone" name="phone" inputmode="numeric" autocomplete="tel-national" required></div>
+    <div class="motp" data-otp hidden><label class="mfl" for="${px}-code">${m.code}</label><input class="mfi mcode" id="${px}-code" name="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••">
     <p class="mnote2">${m.codeS} <a href="#" data-resend>${m.resend}</a></p></div>`;
   for (const lang of ["ar", "en"]) {
     const L = t[lang], m = MT[lang], pre = lang === "ar" ? "" : "/en";
@@ -670,15 +673,16 @@ copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.
       const path = { ar: `/${slug}/`, en: `/en/${slug}/` };
       const dir = lang === "ar" ? join(ROOT, slug) : join(ROOT, "en", slug);
       mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, "index.html"), head(L, "home", path, { title: `${title} | ${m.brand}`, desc: m.desc }).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/<link rel="alternate"[^>]*>/g, "") + header(L, "", path) + `<main id="main">${body}</main>` + footer(L) + cfg + end());
+      writeFileSync(join(dir, "index.html"), head(L, "home", path, { title: `${title} | ${m.brand}`, desc: m.desc }).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/<link rel="alternate"[^>]*>/g, "") + header(L, "", path) + `<main id="main">${pre0(m)}${body}</main>` + footer(L) + cfg + end());
     };
     page("join", m.joinT, `<section class="mm"><div class="mcard" data-members="join">
   <div class="msteps"><i class="on"></i><i></i></div>
   <h1 data-only="signup">${m.joinT}</h1><h1 data-only="login" hidden>${m.loginT}</h1><h1 data-only="forgot" hidden>${m.forgotT}</h1>
   <p class="msub" data-only="signup">${m.joinS}</p><p class="msub" data-only="login" hidden>${m.loginS}</p><p class="msub" data-only="forgot" hidden>${m.forgotS}</p>
-  <div data-only="signup login"><button class="gbtn" type="button" data-google>${G}<span>${m.google}</span></button>
+  ${FAIL(m)}
+  <div data-only="signup login"><button class="gbtn" type="button" data-google onclick="qissaHold()">${G}<span>${m.google}</span></button>
   <div class="mor">${m.or}</div></div>
-  <form novalidate>
+  <form method="post" onsubmit="return qissaHold()" novalidate>
     <div data-only="signup"><label class="mfl" for="m-name">${m.name}</label><input class="mfi" id="m-name" name="name" autocomplete="name"></div>
     <label class="mfl" for="m-email">${m.email}</label><input class="mfi" id="m-email" name="email" type="email" dir="ltr" autocomplete="email" required>
     <div data-only="signup login"><label class="mfl" for="m-pass">${m.pass}</label><input class="mfi" id="m-pass" name="password" type="password" dir="ltr" autocomplete="new-password" required minlength="8">
@@ -688,7 +692,7 @@ copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.
   </form>
   <p class="mmsg" data-msg role="status"></p>
   <p class="mnote" data-mail-again hidden><a href="#">${m.mailAgain}</a></p>
-  <p class="mnote2 magree" data-only="signup">${m.agree[0]} <a href="${pre}/privacy/">${m.agree[1]}</a>.</p>
+  <p class="mnote2 magree" data-only="signup login">${m.agree[0]} <a href="${pre}/privacy/">${m.agree[1]}</a>.</p>
   <p class="mnote" data-only="forgot" hidden><a href="#login" data-mode="login">${m.backLogin}</a></p>
   <p class="mnote" data-only="signup">${m.have} <a href="#login" data-mode="login">${m.loginT}</a></p>
   <p class="mnote" data-only="login" hidden>${m.nohave} <a href="#" data-mode="signup">${m.signupNow}</a></p>
@@ -699,7 +703,7 @@ copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.
   <div class="mcard" data-step="phone" hidden>
     <div class="msteps"><i class="on"></i><i class="on"></i></div>
     <h1>${m.last}</h1>
-    <form data-phone-form novalidate>${FIELDS(m, "m")}
+    <p class="msub2" data-acct></p><form data-phone-form method="post" onsubmit="return qissaHold()" novalidate>${FIELDS(m, "m")}
     <button class="mbtn" type="submit">${m.next}</button></form>
     <p class="mmsg" data-msg role="status"></p>
     <p class="mnote"><a href="#" data-cancel>${m.cancel}</a></p>
@@ -707,11 +711,17 @@ copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.
   </div>
   <div class="mcard" data-step="password" hidden>
     <h1>${m.newPassT}</h1><p class="msub2" style="color:var(--navy)" data-pass-sub data-recovery="${m.recS}">${m.newPassS}</p>
-    <form data-pass-form novalidate><label class="mfl" for="np1">${m.newPass}</label><input class="mfi" id="np1" name="p1" type="password" autocomplete="new-password" minlength="8" required dir="ltr">
+    <p class="msub2" data-acct></p><form data-pass-form method="post" onsubmit="return qissaHold()" novalidate><label class="mfl" for="np1">${m.newPass}</label><input class="mfi" id="np1" name="p1" type="password" autocomplete="new-password" minlength="8" required dir="ltr">
     <label class="mfl" for="np2">${m.newPass2}</label><input class="mfi" id="np2" name="p2" type="password" autocomplete="new-password" minlength="8" required dir="ltr">
     <button class="mbtn" type="submit">${m.save}</button></form>
     <p class="mmsg" data-msg role="status"></p>
+    <p class="mnote"><a href="#" data-cancel>${m.cancel}</a></p>
     ${HELP(m)}
+  </div>
+  <div class="mcard" data-step="switch" hidden>
+    <h1>${m.swT}</h1><p class="msub" data-switch-text></p>
+    <button class="mbtn" type="button" data-stay>${m.stay}</button>
+    <p class="mnote"><a href="#" data-switch>${m.sw}</a></p>
   </div>
   <div class="mem" data-step="home" hidden>
     <h1 data-hello>${m.hello}</h1><p class="msub2" data-me></p>
@@ -723,13 +733,13 @@ copyFileSync(join(SRC, "assets", "track.js"), join(ROOT, "assets", "js", "track.
   </div>
   <div class="mcard" data-step="profile" hidden>
     <h1>${m.prof}</h1>
-    <form data-profile-form novalidate><label class="mfl" for="p-name">${m.name}</label><input class="mfi" id="p-name" name="name" autocomplete="name" required>
+    <form data-profile-form method="post" onsubmit="return qissaHold()" novalidate><label class="mfl" for="p-name">${m.name}</label><input class="mfi" id="p-name" name="name" autocomplete="name" required>
     ${FIELDS(m, "p")}
     <button class="mbtn" type="submit">${m.save}</button></form>
     <p class="mmsg" data-msg role="status"></p>
     <p class="mnote"><a href="#" data-back>${m.back}</a></p>
   </div>
-  <div data-step="loading"><div data-fail hidden><p class="mtip" role="alert">${m.retryS}</p><button class="mbtn" type="button" data-retry>${m.retry}</button></div><span class="mspin" data-busy aria-hidden="true"></span><p class="mtip" data-busy data-tips='${JSON.stringify(m.tips).replace(/'/g, "&#39;")}' aria-live="polite">${m.tips[0]}</p><p class="mmsg" data-msg role="status"></p></div>
+  <div data-step="loading">${FAIL(m)}<span class="mspin" data-busy aria-hidden="true"></span><p class="mtip" data-busy data-tips='${JSON.stringify(m.tips).replace(/'/g, "&#39;")}' aria-live="polite">${m.tips[0]}</p><p class="mmsg" data-msg role="status"></p></div>
 </section>`);
   }
 }
