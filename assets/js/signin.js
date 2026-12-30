@@ -15,7 +15,7 @@
     const first = full.split(/\s+/)[0];
     const en = document.documentElement.lang === "en";
     const P = en ? "/en" : "";
-    const LINKS = [[en ? "/tajruba/en/" : "/tajruba/", en ? "My services" : "خدماتي"], [P + "/account/", en ? "My account" : "حسابي"], [P + "/account/#out", en ? "Sign out" : "تسجيل الخروج", "umenu__out"]];
+    const LINKS = [[en ? "/my-services/en/" : "/my-services/", en ? "My services" : "خدماتي"], [P + "/account/", en ? "My account" : "حسابي"], [P + "/account/#out", en ? "Sign out" : "تسجيل الخروج", "umenu__out"]];
     const out = (l) => l.addEventListener("click", (e) => { if (window.qissaLogout) { e.preventDefault(); window.qissaLogout(); } });
     const nav = document.querySelector("[data-nav]");
     if (nav && !nav.querySelector(".nav__me")) {

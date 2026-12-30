@@ -3,14 +3,13 @@
 (function () {
   const EN = document.documentElement.lang === "en", A = (a, e) => (EN ? e : a);
   const W = 1240, H = 1754, M = 90, NAVY = "#1E2A4A", YEL = "#FDB515", GREY = "#5b6478";
-  const asset = (p) => (EN ? "../" : "") + "assets/img/" + p;
   const img = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   // الرسم: صفحات A4، والعربي يرسمه المتصفح نفسه فيطلع مضبوط
   async function pages(d) {
     const disp = EN ? "800 {}px Manrope,Plex,sans-serif" : "400 {}px Hayyakum,Plex,sans-serif", body = EN ? "{w} {}px Manrope,Plex,sans-serif" : "{w} {}px Plex,Manrope,sans-serif";
     const F = (s, w) => body.replace("{}", s).replace("{w}", w || 400), D = (s) => disp.replace("{}", s);
     await Promise.all([D(40), F(26), F(26, 700)].map((f) => document.fonts.load(f, A("قصة 12", "Qissa 12")).catch(() => {})));
-    const logo = await img(asset("qissa-logo.png")), out = []; let c, x, y;
+    const logo = await img("/assets/img/qissa-logo-s.png"), out = []; let c, x, y;
     const S = EN ? M : W - M, E = EN ? W - M : M; // بداية السطر ونهايته
     const say = (t, at, yy, font, col, end) => { x.font = font; x.fillStyle = col; x.textAlign = end ? "end" : "start"; x.fillText(t, at, yy); };
     const wrap = (t, font, w) => { x.font = font; const L = []; let l = ""; String(t).split(/ +/).forEach((k) => { while (x.measureText(k).width > w) { let n = k.length; while (n > 1 && x.measureText(k.slice(0, n)).width > w) n--; if (l) { L.push(l); l = ""; } L.push(k.slice(0, n)); k = k.slice(n); } const z = l ? l + " " + k : k; if (x.measureText(z).width > w && l) { L.push(l); l = k; } else l = z; }); if (l) L.push(l); return L; };

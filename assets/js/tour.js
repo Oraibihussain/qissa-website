@@ -20,10 +20,10 @@
   const AR = [
     { id: "svc", when: () => shown(".sv-hero") && !K(), steps: [
       [".sv-hello", "هذه «خدماتي»", "كل حاسبات قصة في مكان واحد، ومجاناً."],
-      [".sv-hero", "ابدأ من هنا", "اكتب عدد عمالك، ونبيّن لك كم ستدفع رسوماً كل سنة حتى 2029 بالقانون الجديد."],
+      [".sv-hero", "ابدأ من هنا", "اكتب عدد عمالك، ونبيّن لك كم ستدفع رسوماً كل سنة حتى 2029 بالقرارات الجديدة."],
       ['a[href="#visas"]', "عمالي وتأشيراتهم", "سجّل عمالك وتواريخ تأشيراتهم، واعرف من اقترب انتهاؤه وكم يكلّف تجديده."],
       [".sv-group:has(a[href=\"#hire\"])||.sv-group", "حاسبات العمال", "التوظيف، والتأمينات، ونهاية الخدمة، والعمل الإضافي، وغيرها. اضغط أي حاسبة وسنمشي معك فيها."],
-      [".sv-help", "تريد أن ننجزها عنك؟", "اضغط هنا وتواصل معنا بالواتساب، وفريقنا ينجز المعاملة."],
+      [".sv-help", "تريد أن ننجزها عنك؟", "اضغط هنا وتواصل معنا عبر واتساب، وفريقنا ينجز المعاملة."],
     ] },
     { id: "visas", when: () => K() === "visas" && shown(".vw-owner"), steps: [
       [".vw-owner", "منشأتك", "أخذناها من حسابك. إذا تغيّر شيء اضغط «عدّل»."],
@@ -46,7 +46,7 @@
   const ENS = [
     { id: "svc", when: () => shown(".sv-hero") && !K(), steps: [
       [".sv-hello", "My services", "All Qissa calculators in one place, free."],
-      [".sv-hero", "Start here", "Enter how many workers you have, and see what you’ll pay each year until 2029 under the new law."],
+      [".sv-hero", "Start here", "Enter how many workers you have, and see what you’ll pay each year until 2029 under the new decisions."],
       ['a[href="#visas"]', "My workers and visas", "Add your workers and their visa dates, and see who is close to expiring and what renewal costs."],
       [".sv-group:has(a[href=\"#hire\"])||.sv-group", "Worker calculators", "Hiring, social insurance, end of service, overtime and more. Open any one and we’ll walk you through it."],
       [".sv-help", "Want us to handle it?", "Tap here to message us on WhatsApp, and our team will do it for you."],
@@ -55,7 +55,7 @@
       [".vw-owner", "Your business", "Taken from your account. Tap “Edit” if anything changed."],
       ['[data-vw="add"]', "Add your workers", "Enter the name and visa expiry date, then tap Save. You can add several with the same date."],
       [".vw-local", "Where is it saved?", "Your workers’ data stays on this device only. Keep a PDF copy."],
-      [".vw-ph", "Your workers statement", "What you’ll pay over 12 months. Open the details to see it month by month, and save it as a PDF."],
+      [".vw-ph", "Your workers’ statement", "What you’ll pay over 12 months. Open the details to see it month by month, and save it as a PDF."],
     ] },
     tool({
       forecast: "Enter how many foreign workers you have, and we’ll work out the LMRA and health care fees for each year until 2029.",

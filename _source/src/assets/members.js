@@ -8,7 +8,10 @@
   const okCR = (x) => /^\d{3,7}-[1-9]\d{0,2}$/.test(x);
   const EN = document.documentElement.lang === "en";
   const P = EN ? "/en" : "";
-  const D = {"أرسلنا رابط التأكيد إلى": "We sent the confirmation link to", "إن لم تجده فابحث في البريد غير المرغوب.": "If you can’t find it, check your spam folder.", "إذا كان هذا البريد مسجّلاً لدينا، فستجد فيه رابطاً لاختيار كلمة مرور جديدة:": "If this email is registered with us, you’ll find a link there to choose a new password:", "أرسلنا رسالة جديدة.": "We sent a new email.", "ستفقد ما كتبته. اضغط مرة أخرى للخروج.": "You’ll lose what you typed. Tap again to sign out.", "يمكنك المحاولة مرة أخرى بعد": "You can try again in", "لحظة من فضلك…": "One moment…", "اكتب الرمز الذي أرسلناه إلى": "Enter the code we sent to", "اكتب رقم هاتف نقال بحريني من 8 أرقام يبدأ بـ3 أو 6. إذا لم يكن لديك رقم بحريني، فكلّمنا واتساب.": "Enter an 8-digit Bahraini mobile number starting with 3 or 6. If you don’t have one, message us on WhatsApp.", "أرسلنا رسالة التأكيد إلى": "We sent the confirmation email to", "افتحها واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "Open it and tap the link to continue. If you can’t find it, check your spam folder.", "أنت داخل بحساب": "You’re signed in as", "هذا الرابط يفتح حساباً آخر:": "This link opens a different account:", "وأنت داخل الآن بحساب": "You’re currently signed in as", "تأكيد الرمز": "Confirm code", "إرسال الرابط": "Send the link", "اكتب بريدك الإلكتروني بشكل صحيح.": "Enter a valid email address.", "اكتب كلمة المرور.": "Enter your password.", "لم تؤكد بريدك بعد. افتح رسالة التأكيد واضغط الرابط، أو اطلب رسالة جديدة من الزر أدناه.": "You haven’t confirmed your email yet. Open the confirmation email and tap the link, or request a new one below.", "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.": "Too many attempts. Please wait a little and try again.", "وصلنا الحد الأقصى للرسائل في هذه الساعة. سجّل بحساب جوجل الآن، أو حاول بعد ساعة.": "We’ve reached the email limit for this hour. Continue with Google now, or try again in an hour.", "تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t connect. Check your internet and try again.", "الخدمة متوقفة مؤقتاً. حاول بعد دقائق.": "The service is temporarily unavailable. Try again in a few minutes.", "كلمة المرور ضعيفة. اختر كلمة أطول فيها حروف وأرقام.": "That password is too weak. Choose a longer one with letters and numbers.", "اختر كلمة مرور تختلف عن القديمة.": "Choose a password different from the old one.", "إذا كان هذا البريد مسجّلاً لدينا، فستصلك رسالة فيها رابط لاختيار كلمة مرور جديدة.": "If this email is registered with us, you’ll receive a link to choose a new password.", "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً.": "This link has expired or was already used. Sign in, or request a new link.", "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى.": "Google sign-in wasn’t completed. Please try again.", "يمكنك طلب رسالة جديدة بعد": "You can request a new one in", "يمكنك طلب رمز جديد بعد": "You can request a new code in", "تعذّر تحميل حسابك. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t load your account. Check your internet and try again.", "اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1.": "Enter the CR number, a dash, then the branch number, e.g. 123456-1.", "اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يبدأ قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "تعذّر فتح جوجل. حاول مرة أخرى.": "Couldn't open Google. Please try again.", "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.": "Password must be at least 8 characters.", "هذا البريد مسجّل لدينا. سجّل الدخول، أو اضغط «نسيت كلمة المرور؟».": "This email is already registered. Sign in, or tap “Forgot password?”.", "حدث خطأ. حاول مرة أخرى.": "Something went wrong. Please try again.", "أرسلنا لك رسالة تأكيد. افتح بريدك واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "We sent you a confirmation email. Open it and tap the link to continue. If you can’t find it, check your spam folder.", "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم هاتف بحريني من 8 أرقام.": "Enter an 8-digit Bahraini number.", "تم الحفظ.": "Saved.", "مرحباً": "Hello", "اكتب الرمز المكوّن من 6 أرقام.": "Enter the 6-digit code.", "الرمز غير صحيح أو انتهت صلاحيته. حاول مرة أخرى.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب آخر.": "This number is already used by another account.", "انتظر دقيقة ثم حاول مرة أخرى.": "Please wait a minute and try again.", "تعذّر إرسال الرمز. حاول مرة أخرى.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتا المرور غير متطابقتين.": "The two passwords don't match."};
+  const D = {"وافق على شروط الاستخدام وسياسة الخصوصية لتكمل.": "Please agree to the terms of use and privacy policy to continue.", "أرسلنا رابط التأكيد إلى": "We sent the confirmation link to", "إن لم تجده فابحث في البريد غير المرغوب.": "If you can’t find it, check your spam folder.", "إذا كان هذا البريد مسجّلاً لدينا، فستجد فيه رابطاً لاختيار كلمة مرور جديدة:": "If this email is registered with us, you’ll find a link there to choose a new password:", "أرسلنا رسالة جديدة.": "We sent a new email.", "ستفقد ما كتبته. اضغط مرة أخرى للخروج.": "You’ll lose what you typed. Tap again to sign out.", "يمكنك المحاولة مرة أخرى بعد": "You can try again in", "لحظة من فضلك…": "One moment…", "اكتب الرمز الذي أرسلناه إلى": "Enter the code we sent to", "اكتب رقم هاتف نقال بحريني من 8 أرقام يبدأ بـ3 أو 6. إذا لم يكن لديك رقم بحريني، فكلّمنا واتساب.": "Enter an 8-digit Bahraini mobile number starting with 3 or 6. If you don’t have one, message us on WhatsApp.", "أرسلنا رسالة التأكيد إلى": "We sent the confirmation email to", "افتحها واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "Open it and tap the link to continue. If you can’t find it, check your spam folder.", "أنت داخل بحساب": "You’re signed in as", "هذا الرابط يفتح حساباً آخر:": "This link opens a different account:", "وأنت داخل الآن بحساب": "You’re currently signed in as", "تأكيد الرمز": "Confirm code", "إرسال الرابط": "Send the link", "اكتب بريدك الإلكتروني بشكل صحيح.": "Enter a valid email address.", "اكتب كلمة المرور.": "Enter your password.", "لم تؤكد بريدك بعد. افتح رسالة التأكيد واضغط الرابط، أو اطلب رسالة جديدة من الزر أدناه.": "You haven’t confirmed your email yet. Open the confirmation email and tap the link, or request a new one below.", "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.": "Too many attempts. Please wait a little and try again.", "وصلنا الحد الأقصى للرسائل في هذه الساعة. سجّل بحساب جوجل الآن، أو حاول بعد ساعة.": "We’ve reached the email limit for this hour. Continue with Google now, or try again in an hour.", "تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t connect. Check your internet and try again.", "الخدمة متوقفة مؤقتاً. حاول بعد دقائق.": "The service is temporarily unavailable. Try again in a few minutes.", "كلمة المرور ضعيفة. اختر كلمة أطول فيها حروف وأرقام.": "That password is too weak. Choose a longer one with letters and numbers.", "اختر كلمة مرور تختلف عن القديمة.": "Choose a password different from the old one.", "إذا كان هذا البريد مسجّلاً لدينا، فستصلك رسالة فيها رابط لاختيار كلمة مرور جديدة.": "If this email is registered with us, you’ll receive a link to choose a new password.", "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً.": "This link has expired or was already used. Sign in, or request a new link.", "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى.": "Google sign-in wasn’t completed. Please try again.", "يمكنك طلب رسالة جديدة بعد": "You can request a new one in", "يمكنك طلب رمز جديد بعد": "You can request a new code in", "تعذّر تحميل حسابك. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t load your account. Check your internet and try again.", "اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1.": "Enter the CR number, a dash, then the branch number, e.g. 123456-1.", "اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يبدأ قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "تعذّر فتح جوجل. حاول مرة أخرى.": "Couldn't open Google. Please try again.", "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.": "Password must be at least 8 characters.", "هذا البريد مسجّل لدينا. سجّل الدخول، أو اضغط «نسيت كلمة المرور؟».": "This email is already registered. Sign in, or tap “Forgot password?”.", "حدث خطأ. حاول مرة أخرى.": "Something went wrong. Please try again.", "أرسلنا لك رسالة تأكيد. افتح بريدك واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "We sent you a confirmation email. Open it and tap the link to continue. If you can’t find it, check your spam folder.", "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم هاتف بحريني من 8 أرقام.": "Enter an 8-digit Bahraini number.", "تم الحفظ.": "Saved.", "مرحباً": "Hello", "اكتب الرمز المكوّن من 6 أرقام.": "Enter the 6-digit code.", "الرمز غير صحيح أو انتهت صلاحيته. حاول مرة أخرى.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب آخر.": "This number is already used by another account.", "انتظر دقيقة ثم حاول مرة أخرى.": "Please wait a minute and try again.", "تعذّر إرسال الرمز. حاول مرة أخرى.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتا المرور غير متطابقتين.": "The two passwords don't match."};
+  // الموافقة تنحفظ في بيانات الحساب: رقم نسخة السياسة ووقتها، والتسويق بروحه (نفس تاريخ «آخر تحديث» في السياسة)
+  const POLICY = "2026-12-30", CK = "qissa:consent";
+  const consentOf = (f) => { const at = new Date().toISOString(), k = !!f.marketing.checked; return { privacy_version: POLICY, privacy_at: at, marketing: k, marketing_at: at }; };
   const tr = (a) => (EN && D[a]) || a;
   const cfg = window.QISSA_MEMBERS || {};
   const root = document.querySelector("[data-members]");
@@ -62,7 +65,7 @@
   // الخطأ يطلع عند الخانة نفسها، ويختفي أول ما يعدّلها
   const nope = (i, t) => {
     msg(""); if (!i) { msg(tr(t), true); return; }
-    const box = i.closest(".mkind,.mphone,.mpw") || i, kind = box.classList.contains("mkind"), f = i.form || root;
+    const box = i.closest(".mkind,.mphone,.mpw,.mck") || i, kind = box.classList.contains("mkind"), f = i.form || root;
     f.querySelectorAll(".mferr").forEach((x) => x.remove()); f.querySelectorAll(".is-bad,[aria-invalid]").forEach((x) => { x.classList.remove("is-bad"); x.removeAttribute("aria-invalid"); });
     const p = document.createElement("p"); p.className = "mferr"; p.id = "mferr"; p.setAttribute("role", "alert"); p.textContent = tr(t); box.after(p);
     if (kind) box.classList.add("is-bad"); i.setAttribute("aria-invalid", "true"); i.setAttribute("aria-describedby", "mferr");
@@ -150,6 +153,8 @@
     if (rem) rem.checked = remembered();
     const useRemember = () => { if (!rem) return; try { if (rem.checked) localStorage.removeItem("qissa:remember"); else localStorage.setItem("qissa:remember", "0"); } catch (e) {} sb = mk(); };
     $("[data-google]").addEventListener("click", async () => {
+      const f = $("form"); ss.del(CK);
+      if (mode === "signup") { if (!f.agree.checked) return nope(f.agree, "وافق على شروط الاستخدام وسياسة الخصوصية لتكمل."); ss.set(CK, JSON.stringify(consentOf(f))); }
       useRemember();
       ss.set("qissa:go", "1");
       const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + home } });
@@ -163,6 +168,7 @@
       if (!okMail(email)) return nope(f.email, "اكتب بريدك الإلكتروني بشكل صحيح.");
       if (mode === "login" && !password) return nope(f.password, "اكتب كلمة المرور.");
       if (mode === "signup" && password.length < 8) return nope(f.password, "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.");
+      if (mode === "signup" && !f.agree.checked) return nope(f.agree, "وافق على شروط الاستخدام وسياسة الخصوصية لتكمل.");
       const btn = $("[data-submit]"); btn.disabled = true; msg(""); useRemember();
       try {
         if (mode === "forgot") {
@@ -172,7 +178,7 @@
           if (error) { if (secs(error)) forgotCool.hold(secs(error)); } else forgotCool.hit();
           if (error) msg(why(error), true); else sent("forgot", email);
         } else if (mode === "signup") {
-          const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: f.name.value.trim(), lang: document.documentElement.lang === "en" ? "en" : "ar" }, emailRedirectTo: location.origin + home } });
+          const { data, error } = await sb.auth.signUp({ email, password, options: { data: Object.assign({ full_name: f.name.value.trim(), lang: document.documentElement.lang === "en" ? "en" : "ar" }, consentOf(f)), emailRedirectTo: location.origin + home } });
           if (error) { msg(why(error), true); return; }
           // إيميل مسجّل من قبل: Supabase يرجّع نجاح بدون هوية وما يرسل شي
           if (data.user && data.user.identities && !data.user.identities.length) { setMode("login"); msg(tr("هذا البريد مسجّل لدينا. سجّل الدخول، أو اضغط «نسيت كلمة المرور؟»."), true); return; }
@@ -197,7 +203,7 @@
       if (gone) return; gone = true;
       try { if (sb) await Promise.race([sb.auth.signOut({ scope: "local" }), wait(4000)]); } catch (er) {}
       // لو الشبكة طاحت، نمسح الدخول من المتصفح بكل الحالات
-      [() => localStorage, () => sessionStorage].forEach((g) => { try { const S = g(); Object.keys(S).filter((k) => /^sb-.+-auth-token/.test(k) || /^qissa:(m|cool|otp|recovery|go|sent)/.test(k)).forEach((k) => S.removeItem(k)); } catch (er) {} });
+      [() => localStorage, () => sessionStorage].forEach((g) => { try { const S = g(); Object.keys(S).filter((k) => /^sb-.+-auth-token/.test(k) || /^qissa:(m|cool|otp|recovery|go|sent|consent)/.test(k)).forEach((k) => S.removeItem(k)); } catch (er) {} });
       location.replace(P + "/");
     };
     window.qissaLogout = leave;
@@ -304,11 +310,13 @@
         f.cr.value = cr;
         if (!/^[36]\d{7}$/.test(phone)) return nope(f.phone, "اكتب رقم هاتف نقال بحريني من 8 أرقام يبدأ بـ3 أو 6. إذا لم يكن لديك رقم بحريني، فكلّمنا واتساب.");
         f.phone.value = phone;
+        if (f.agree && !agreed && !f.agree.checked) return nope(f.agree, "وافق على شروط الاستخدام وسياسة الخصوصية لتكمل.");
         return { company_name: company, cr_number: cr, phone: "+973" + phone, _kind: kind };
       };
       const kindOf = () => (u.user_metadata && u.user_metadata.entity_type) || "";
+      const wantsMail = () => !!(u.user_metadata && u.user_metadata.marketing);
       const kindName = () => ({ est: tr("مؤسسة فردية"), co: tr("شركة") })[kindOf()] || "";
-      const setKind = async (k) => { if (!k || k === kindOf()) return; const { data, error } = await sb.auth.updateUser({ data: { entity_type: k } }); if (error) throw error; if (data && data.user) u = data.user; };
+      const setMeta = async (o) => { if (!Object.keys(o).length) return; const { data, error } = await sb.auth.updateUser({ data: o }); if (error) throw error; if (data && data.user) u = data.user; };
       const digits = (x) => en(x).replace(/\D/g, "");
       const verified = (ph) => !cfg.otp || (!!u.phone && digits(u.phone) === digits(ph));
       const cools = new Map(), key = (ph) => "otp:" + u.id + ":" + digits(ph);
@@ -382,18 +390,22 @@
         f.company.value = (q && q.company_name) || ""; f.cr.value = (q && q.cr_number) || "";
         f.phone.value = q && q.phone ? q.phone.replace(/^\+973/, "") : "";
         const k = f.querySelector(`[name=kind][value="${kindOf()}"]`); if (k) k.checked = true;
+        if (f.name) f.marketing.checked = wantsMail();
         [...f.elements].forEach((x) => { x.dataset.was = x.value; });
       };
+      // وافق وقت التسجيل (بالإيميل في بيانات حسابه، وبجوجل في الصفحة)؟ وإلا نسأله هني
+      let agreed = u.user_metadata && u.user_metadata.privacy_version ? {} : null;
+      if (!agreed) { try { agreed = JSON.parse(ss.get(CK) || "null"); } catch (e) {} }
       if (!p || !p.phone || !p.company_name || !p.cr_number || !kindOf() || !verified(p.phone)) {
         show("phone");
-        const f = $("[data-phone-form]"); fill(f, p); wire(f, "last"); restore(f);
+        const f = $("[data-phone-form]"); f.querySelector("[data-consent]").hidden = !!agreed; fill(f, p); wire(f, "last"); restore(f);
         onSubmit(f, async (v) => {
-          const kind = v._kind; delete v._kind; await setKind(kind);
+          const kind = v._kind; delete v._kind; await setMeta(Object.assign({ entity_type: kind }, agreed || consentOf(f))); ss.del(CK);
           const row = Object.assign({ id: u.id, email: u.email, full_name: name, provider: prov }, v);
           const { error } = await sb.from("member_profiles").upsert(row);
           if (error) throw error;
           keep(row);
-          await log("signup_complete", { company: v.company_name, cr: v.cr_number, type: kind }).catch(() => {});
+          await log("signup_complete", { company: v.company_name, cr: v.cr_number, type: kind, privacy: u.user_metadata.privacy_version, marketing: wantsMail() }).catch(() => {});
           ss.set("qissa:go", "1"); location.reload(); return true;
         });
         return;
@@ -408,14 +420,15 @@
       const pw = pend(); if (location.hash === "#profile" || (pw && pw.form === "profile" && !pw.shut && live(pw))) setTimeout(openProfile, 0);
       window.addEventListener("hashchange", () => { if (location.hash === "#profile") openProfile(); });
       onSubmit(pf, async (v) => {
-        const kind = v._kind, kind0 = kindOf(); delete v._kind; await setKind(kind);
+        const kind = v._kind, kind0 = kindOf(), mk0 = wantsMail(), mk1 = pf.marketing.checked, o = {}; delete v._kind;
+        if (kind !== kind0) o.entity_type = kind; if (mk1 !== mk0) { o.marketing = mk1; o.marketing_at = new Date().toISOString(); } await setMeta(o);
         v.full_name = pf.name.value.trim();
         const { data, error } = await sb.from("member_profiles").update(v).eq("id", u.id).select("id");
         if (error) throw error;
         if (!data || !data.length) throw new Error("no row");
-        const before = { type: kind0, company: p.company_name, cr: p.cr_number, phone: p.phone, name: p.full_name };
+        const before = { type: kind0, marketing: mk0, company: p.company_name, cr: p.cr_number, phone: p.phone, name: p.full_name };
         p = Object.assign(p, v); keep(p); closeCode(pf); me(); msg(tr("تم الحفظ."));
-        await log("profile_update", { before, after: { type: kind, company: v.company_name, cr: v.cr_number, phone: v.phone, name: v.full_name } }).catch(() => {});
+        await log("profile_update", { before, after: { type: kind, marketing: mk1, company: v.company_name, cr: v.cr_number, phone: v.phone, name: v.full_name } }).catch(() => {});
       });
       $("[data-hello]").textContent = name ? tr("مرحباً") + " " + name.split(" ")[0] : tr("مرحباً");
       me();

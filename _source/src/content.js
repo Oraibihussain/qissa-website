@@ -42,6 +42,7 @@ export const t = {
       contact: ["تواصل معنا | قصة لخدمات الأعمال", "تواصل مع فريق قصة عبر واتساب للاستفسار عن معاملتك، أو اطّلع على عنوان المكتب وساعات العمل في البحرين."],
       renamed: ["قصة للتخليص صارت قصة لخدمات الأعمال | Qissa Clearance", "قصة للتخليص (Qissa Clearance) أصبح اسمها قصة لخدمات الأعمال. نفس الفريق ونفس الخدمات ونفس رقم الواتساب، في مكتبنا في بو قوة."],
       privacy: ["سياسة الخصوصية | قصة لخدمات الأعمال", "كيف يتعامل موقع قصة لخدمات الأعمال مع بياناتك: نموذج التواصل والواتساب، والكوكيز التحليلية بعد موافقتك، وحقوقك وطرق التواصل معنا."],
+      terms: ["شروط الاستخدام | قصة لخدمات الأعمال", "شروط استخدام موقع قصة لخدمات الأعمال والحاسبات المجانية في «خدماتي»، وحدود الاعتماد على نتائجها."],
     },
     nav: { home: "الرئيسية", services: "خدماتنا", about: "من نحن", process: "طريقة العمل", faq: "الأسئلة الشائعة", contact: "تواصل معنا" },
     menu: "القائمة الرئيسية",
@@ -216,6 +217,7 @@ export const t = {
       contactT: "تواصل",
       rights: "جميع الحقوق محفوظة.",
       privacy: "سياسة الخصوصية",
+      terms: "شروط الاستخدام",
       formerly: "سابقاً قصة للتخليص - formerly Qissa Clearance",
     },
     renamed: {
@@ -240,8 +242,8 @@ export const t = {
           "«قصة لخدمات الأعمال» مؤسسة بحرينية تساعد الشركات في تأسيسها ومتابعة معاملاتها الحكومية، ومقرها: مكتب 51، مبنى 2791، طريق 5764، مجمع 457، بو قوة، مملكة البحرين. ونحن المسؤولون عن هذا الموقع (qissabusiness.com) وعن البيانات المذكورة في هذه السياسة.",
         ] },
         { id: "site", h: "زيارة الموقع", body: [
-          "يمكنك تصفح صفحات خدماتنا بدون حساب. وفي الموقع أيضًا حساب مجاني للمشتركين يفتح لهم «خدماتي». لا توجد مدفوعات في الموقع.",
-          "ومثل أي موقع على الإنترنت، قد يسجّل مزوّد الاستضافة تلقائيًا بيانات تقنية عن الزيارة، مثل عنوان IP ونوع المتصفح ووقت الطلب، لتشغيل الموقع وحمايته.",
+          "يمكنك تصفح صفحات خدماتنا بدون حساب. وفي الموقع أيضاً حساب مجاني للمشتركين يفتح لهم «خدماتي». لا توجد مدفوعات في الموقع.",
+          "ومثل أي موقع على الإنترنت، قد يسجّل مزوّد الاستضافة تلقائياً بيانات تقنية عن الزيارة، مثل عنوان IP ونوع المتصفح ووقت الطلب، لتشغيل الموقع وحمايته.",
         ] },
         { id: "account", h: "حساب المشترك", body: [
           "عند فتح حساب، نحفظ في قاعدة بياناتنا:",
@@ -250,21 +252,26 @@ export const t = {
             "اسم منشأتك ونوعها ورقم سجلها التجاري.",
             "طريقة دخولك (البريد الإلكتروني أو جوجل). إذا دخلت بجوجل، نستلم منها اسمك وبريدك وصورة حسابك إن وجدت، ولا نستلم كلمة مرور جوجل.",
             "سجل نشاط الحساب: تاريخ التسجيل وآخر دخول، وتعديلات بيانات الملف (القيمة قبل التعديل وبعده).",
+            "موافقاتك: نسخة هذه السياسة التي وافقت عليها ووقت الموافقة، واختيارك في رسائل الخدمات.",
+            "بيانات تقنية يسجّلها مزوّد خدمة الدخول لحماية الحسابات، مثل عنوان IP ونوع المتصفح ووقت الدخول.",
           ] },
-          "نستخدم هذه البيانات لفتح حسابك وحمايته، والتأكد من رقم هاتفك برمز في رسالة نصية، وإظهار اسم منشأتك في نتائجك، والتواصل معك بشأن حسابك، وقد نراسلك عن خدماتنا. ويمكنك في أي وقت أن تطلب منا التوقف عن ذلك. ويطّلع عليها فريق قصة المخوّل فقط، ولا نبيعها لأي جهة.",
+          "نستخدم هذه البيانات لفتح حسابك وحمايته، والتأكد من رقم هاتفك برمز في رسالة نصية، وإظهار اسم منشأتك في نتائجك، والتواصل معك بشأن حسابك. رقم السجل ورقم الهاتف مطلوبان لإكمال التسجيل، وبدونهما لا يُفتح الحساب.",
+          "لا نراسلك عن خدماتنا إلا إذا اخترت ذلك في خانة منفصلة، وهي اختيارية ولا تؤثر على حسابك. ويمكنك تغيير اختيارك في أي وقت من «ملفي».",
+          "يطّلع على بيانات حسابك فريق قصة المخوّل فقط، ولا نبيعها لأي جهة.",
           "تُحفظ كلمة مرورك مشفّرة، ولا يستطيع فريقنا قراءتها.",
           "نستعين بمزودي خدمات لتشغيل الحساب، ولا نعطيهم إلا ما يلزم لذلك: Supabase للحسابات وقاعدة البيانات، وTwilio لإرسال رمز التحقق إلى هاتفك، وResend لإرسال رسائل الحساب إلى بريدك، وGoogle إذا اخترت الدخول بها. وقد تعالج هذه الجهات البيانات على خوادم خارج مملكة البحرين.",
-          "نحتفظ ببيانات حسابك ما دام مفتوحًا. ويمكنك طلب إغلاقه وحذف بياناته في أي وقت من وسائل التواصل أسفل هذه الصفحة، ما لم يلزمنا القانون بالاحتفاظ ببعضها.",
+          "نحتفظ ببيانات حسابك ما دام مفتوحاً. ويمكنك طلب إغلاقه وحذف بياناته في أي وقت من «ملفي» أو من وسائل التواصل أسفل هذه الصفحة، ما لم يلزمنا القانون بالاحتفاظ ببعضها.",
         ] },
         { id: "device", h: "بيانات العمال والحاسبات", body: [
           "ما تكتبه في «عمالي وتأشيراتهم» (مثل أسماء العمال ووظائفهم وجنسياتهم وتواريخ تأشيراتهم) وفي الحاسبات (مثل الرواتب) يُحفظ في متصفحك على جهازك فقط. لا يُرسل إلى خوادمنا، ولا يستطيع فريقنا الاطلاع عليه، ولا تصلنا منه إلا المعلومات التي ترسلها لنا بنفسك عبر واتساب.",
-          "تبقى هذه البيانات في المتصفح حتى بعد تسجيل الخروج، وما تكتبه وأنت داخل بحسابك لا يظهر في «خدماتي» إلا لحسابك. أما ما تكتبه بدون تسجيل الدخول فيراه كل من يستخدم المتصفح نفسه. ولحذفها نهائيًا، امسح بيانات الموقع من إعدادات المتصفح. ولا ننصح بكتابتها على جهاز عام.",
+          "تبقى هذه البيانات في المتصفح حتى بعد تسجيل الخروج، وما تكتبه وأنت داخل بحسابك لا يظهر في «خدماتي» إلا لحسابك. أما ما تكتبه بدون تسجيل الدخول فيراه كل من يستخدم المتصفح نفسه. ولحذفها نهائياً، امسح بيانات الموقع من إعدادات المتصفح. ولا ننصح بكتابتها على جهاز عام.",
+          "وإذا كتبت بيانات عمالك أو شاركتها مع غيرك، فأنت المسؤول عن أن يكون لك الحق في استخدامها ومشاركتها.",
           "كما يحفظ الموقع في متصفحك ما يلزم لإبقائك مسجّلاً، ونسخة من بيانات ملفك لتسريع فتح الصفحة، ويحذفهما عند تسجيل الخروج.",
         ] },
         { id: "form", h: "نموذج التواصل والواتساب", body: [
           "عند تعبئة نموذج «تواصل معنا» والضغط على «متابعة إلى واتساب»، يجهّز متصفحك رسالة فيها ما كتبته ويفتحها في واتساب لتراجعها. لا تُرسَل هذه البيانات إلى موقعنا ولا نحفظها فيه، ولا تصلنا الرسالة إلا إذا أرسلتها أنت من واتساب.",
           "عندما تراسلنا عبر واتساب أو البريد الإلكتروني أو تتصل بنا، نستخدم ما ترسله للرد على استفسارك وتقديم الخدمة التي تطلبها. ولإنجاز معاملتك، نقدّم إلى الجهة الحكومية المختصة المستندات والبيانات التي تتطلبها تلك المعاملة. ونتعامل مع مستندات شركتك وبياناتها بسرية، ولا نبيعها لأي جهة.",
-          "وتخضع المحادثات على واتساب أيضًا لشروط واتساب وسياسة الخصوصية الخاصة به.",
+          "وتخضع المحادثات على واتساب أيضاً لشروط واتساب وسياسة الخصوصية الخاصة به.",
         ] },
         { id: "cookies", when: "on", h: "الكوكيز والتحليلات", body: [
           "نستخدم Google Analytics، وهي خدمة من Google، لنفهم كيف يُستخدم الموقع: عدد الزيارات، والصفحات الأكثر قراءة، وعدد الضغطات على أزرار الواتساب والاتصال والبريد الإلكتروني والخريطة. ويساعدنا ذلك على تحسين الموقع.",
@@ -280,7 +287,7 @@ export const t = {
           { cc: "تغيير اختياري للكوكيز" },
         ] },
         { id: "cookies", when: "off", h: "الكوكيز والتحليلات", body: [
-          "لا يستخدم الموقع حاليًا أي أداة تحليل، ولا يضع كوكيز إعلانية. وإذا أضفنا أداة تحليل لاحقًا، فلن تعمل إلا بعد موافقتك، وسنحدّث هذه السياسة قبل ذلك.",
+          "لا يستخدم الموقع حالياً أي أداة تحليل، ولا يضع كوكيز إعلانية. وإذا أضفنا أداة تحليل لاحقاً، فلن تعمل إلا بعد موافقتك، وسنحدّث هذه السياسة قبل ذلك.",
         ] },
         { id: "links", h: "الخريطة والروابط الخارجية", body: [
           "تعرض صفحة «تواصل معنا» وأسفل كل صفحة خريطة من Google Maps لموقع مكتبنا. عند ظهور الخريطة يتصل متصفحك بخوادم Google، وقد تستخدم Google ملفاتها الخاصة وفق سياستها. وتنقلك روابط الخريطة وواتساب وإنستغرام إلى مواقع تلك الجهات، وتخضع هناك لسياسات الخصوصية الخاصة بها.",
@@ -304,6 +311,37 @@ export const t = {
         ] },
         { id: "changes", h: "تحديث هذه السياسة", body: [
           "قد نحدّث هذه السياسة إذا تغيّرت طريقة عمل الموقع أو الأدوات التي يستخدمها، ونوضّح تاريخ آخر تحديث أعلى الصفحة.",
+        ] },
+      ],
+    },
+    terms: {
+      kicker: "الشروط",
+      title: "شروط الاستخدام",
+      sub: "ما يحق لك وما نتوقعه منك عند استخدام الموقع و«خدماتي»، وحدود الاعتماد على الحاسبات.",
+      updated: "آخر تحديث: 30 ديسمبر 2026",
+      sections: [
+        { id: "use", h: "الموقع والحساب", body: [
+          "يقدّم هذا الموقع (qissabusiness.com) معلومات عن خدمات «قصة لخدمات الأعمال» وحاسبات مجانية في «خدماتي». باستخدامك للموقع فأنت تقبل هذه الشروط.",
+          "الحاسبات متاحة بدون حساب. وإذا فتحت حساباً، فاكتب بيانات صحيحة تخصك أو تخص منشأة يحق لك تمثيلها، وحافظ على سرية كلمة مرورك ورمز التحقق.",
+        ] },
+        { id: "calc", h: "الحاسبات والتقارير", body: [
+          "نتائج الحاسبات وملفات PDF والرسائل التي تنتجها تقدير للاسترشاد، وليست استشارة قانونية أو محاسبية، ولا مطالبة رسمية ولا شهادة صادرة من قصة أو من أي جهة حكومية.",
+          "نحسب النتيجة من الأرقام التي تكتبها ومن القرارات المذكورة أسفل كل حاسبة. وقد تتغيّر الرسوم والقوانين أو تختلف حسب حالتك، والمرجع دائماً هو الجهة الرسمية المختصة. تأكد منها قبل أن تدفع أو توظف أو تنهي عقداً.",
+        ] },
+        { id: "data", h: "بيانات عمالك", body: [
+          "ما تكتبه عن عمالك يبقى في متصفحك على جهازك. أنت المسؤول عن أن يكون لك الحق في كتابة هذه البيانات ومشاركتها، وعن الاحتفاظ بنسخة منها. وتفاصيل ذلك في <a href=\"/privacy/\">سياسة الخصوصية</a>.",
+        ] },
+        { id: "fair", h: "الاستخدام المقبول", body: [
+          "لا تستخدم الموقع لانتحال صفة غيرك، أو لمحاولة الدخول إلى حسابات الآخرين، أو لإرسال طلبات آلية تعطّل الخدمة. ويمكننا إيقاف أي حساب يخالف ذلك.",
+          "اسم قصة وشعارها وتصميم الموقع ومحتواه ملك لقصة لخدمات الأعمال. ويمكنك حفظ تقاريرك ومشاركتها لاستخدام منشأتك.",
+        ] },
+        { id: "liability", h: "حدود المسؤولية", body: [
+          "نحرص على صحة المعلومات واستمرار الخدمة، لكننا لا نضمن خلوّها من الخطأ أو الانقطاع. وفي الحدود التي يسمح بها القانون، لا نتحمل الخسارة الناتجة عن الاعتماد على نتيجة حاسبة بدون التأكد منها من الجهة الرسمية.",
+          "إذا طلبت من فريقنا إنجاز معاملة، فتحكمها الاتفاقية بيننا وبينك، لا هذه الشروط.",
+        ] },
+        { id: "law", h: "القانون والتعديلات", body: [
+          "تخضع هذه الشروط لقوانين مملكة البحرين، وتختص محاكمها بأي نزاع ينشأ عنها.",
+          "قد نعدّل هذه الشروط، ونوضّح تاريخ آخر تحديث أعلى الصفحة. ولأي سؤال، راسلنا على <a href=\"mailto:" + site.email + "\" dir=\"ltr\">" + site.email + "</a>.",
         ] },
       ],
     },
@@ -335,6 +373,7 @@ export const t = {
       contact: ["Contact Qissa Business Services | Bahrain", "Contact Qissa on WhatsApp about your business request, or find our office address, directions and opening hours in Bahrain."],
       renamed: ["Qissa Clearance is now Qissa Business Services", "Qissa Clearance (قصة للتخليص) is now Qissa Business Services. Same team, same services and the same WhatsApp number, at our office in Bu Quwah."],
       privacy: ["Privacy Policy | Qissa Business Services", "How the Qissa Business Services website handles your data: the contact form and WhatsApp, analytics cookies only with your consent, and your rights."],
+      terms: ["Terms of Use | Qissa Business Services", "Terms for using the Qissa Business Services website and its free calculators, and how far you can rely on the results."],
     },
     nav: { home: "Home", services: "Services", about: "About", process: "How it works", faq: "FAQ", contact: "Contact" },
     menu: "Main menu",
@@ -483,6 +522,7 @@ export const t = {
       contactT: "Contact",
       rights: "All rights reserved.",
       privacy: "Privacy policy",
+      terms: "Terms of use",
       formerly: "سابقاً قصة للتخليص - formerly Qissa Clearance",
     },
     renamed: {
@@ -516,15 +556,20 @@ export const t = {
             "Your business name, type and commercial registration (CR) number.",
             "How you sign in (email or Google). If you use Google, we receive your name, email and profile picture if you have one. We do not receive your Google password.",
             "An activity record: when you signed up and last signed in, and changes to your profile details (the value before and after).",
+            "Your consents: the version of this policy you agreed to and when, and your choice about service messages.",
+            "Technical details logged by the sign-in provider to protect accounts, such as IP address, browser type and sign-in time.",
           ] },
-          "We use this information to open and protect your account, confirm your phone number with a code by SMS, show your business name on your results, contact you about your account, and we may message you about our services. You can ask us to stop at any time. Only authorised Qissa staff can see it, and we do not sell it to anyone.",
+          "We use this information to open and protect your account, confirm your phone number with a code by SMS, show your business name on your results, and contact you about your account. Your CR number and phone number are required to complete sign-up; without them the account cannot be opened.",
+          "We only message you about our services if you choose that in a separate box. It is optional and does not affect your account, and you can change your choice at any time in “My profile”.",
+          "Only authorised Qissa staff can see your account information, and we do not sell it to anyone.",
           "Your password is stored in encrypted form, and our team cannot read it.",
           "We use service providers to run the account and share only what they need: Supabase for accounts and the database, Twilio to send the verification code to your phone, Resend to send account emails, and Google if you choose to sign in with it. They may process the information on servers outside the Kingdom of Bahrain.",
-          "We keep your account information for as long as your account is open. You can ask us to close it and delete its data at any time using the contact details at the bottom of this page, unless the law requires us to keep some of it.",
+          "We keep your account information for as long as your account is open. You can ask us to close it and delete its data at any time from “My profile” or using the contact details at the bottom of this page, unless the law requires us to keep some of it.",
         ] },
         { id: "device", h: "Workers’ details and calculators", body: [
           "What you type in “My workers and visas” (such as workers’ names, jobs, nationalities and visa dates) and in the calculators (such as salaries) is saved in your browser on your device only. It is not sent to our servers and our team cannot see it. We only receive what you choose to send us on WhatsApp.",
           "This data stays in the browser after you sign out, and what you enter while signed in is shown in “My services” only to your account. What you enter without signing in can be seen by anyone using the same browser. To delete it completely, clear the site’s data in your browser settings. We advise against entering it on a public device.",
+          "If you enter your workers’ details or share them with others, you are responsible for having the right to use and share them.",
           "The website also keeps in your browser what is needed to keep you signed in, and a copy of your profile details so pages open faster. Both are removed when you sign out.",
         ] },
         { id: "form", h: "The contact form and WhatsApp", body: [
@@ -570,6 +615,37 @@ export const t = {
         ] },
         { id: "changes", h: "Changes to this policy", body: [
           "We may update this policy if the way the site works, or the tools it uses, change. The date of the latest update is shown at the top of this page.",
+        ] },
+      ],
+    },
+    terms: {
+      kicker: "Terms",
+      title: "Terms of use",
+      sub: "What you can expect from the website and “My services”, what we expect from you, and how far you can rely on the calculators.",
+      updated: "Last updated: 30 December 2026",
+      sections: [
+        { id: "use", h: "The website and your account", body: [
+          "This website (qissabusiness.com) provides information about Qissa Business Services and free calculators in “My services”. By using it, you accept these terms.",
+          "The calculators are available without an account. If you open one, enter correct details about yourself or a business you are entitled to represent, and keep your password and verification code private.",
+        ] },
+        { id: "calc", h: "Calculators and reports", body: [
+          "Calculator results, and the PDF files and messages made from them, are estimates for guidance. They are not legal or accounting advice, an official claim, or a certificate issued by Qissa or any government authority.",
+          "We calculate results from the numbers you enter and the decisions listed under each calculator. Fees and laws may change or differ in your case, and the competent official authority is always the reference. Check with it before you pay, hire or end a contract.",
+        ] },
+        { id: "data", h: "Your workers’ details", body: [
+          "What you enter about your workers stays in your browser on your device. You are responsible for having the right to enter and share these details, and for keeping a copy. See the <a href=\"/en/privacy/\">privacy policy</a>.",
+        ] },
+        { id: "fair", h: "Acceptable use", body: [
+          "Do not use the website to impersonate anyone, try to access other people’s accounts, or send automated requests that disrupt the service. We may suspend an account that does.",
+          "The Qissa name, logo, website design and content belong to Qissa Business Services. You may save and share your reports for your own business.",
+        ] },
+        { id: "liability", h: "Limits of liability", body: [
+          "We take care to keep the information correct and the service running, but we do not guarantee that it is free of errors or interruptions. To the extent the law allows, we are not liable for loss caused by relying on a calculator result without checking it with the official authority.",
+          "If you ask our team to handle an application for you, the agreement between us governs that work, not these terms.",
+        ] },
+        { id: "law", h: "Law and changes", body: [
+          "These terms are governed by the laws of the Kingdom of Bahrain, and its courts have jurisdiction over any dispute arising from them.",
+          "We may change these terms, and we show the date of the latest update at the top of this page. For any question, email <a href=\"mailto:" + site.email + "\">" + site.email + "</a>.",
         ] },
       ],
     },
