@@ -210,3 +210,12 @@ html[dir="ltr"] .sv-back .ic,html[dir="ltr"] .sv-hero .btn .ic,html[dir="ltr"] .
 @media print{.qt-fab,.qt-dim,.qt-tip{display:none!important}.sv-who{display:none!important}.sv-print .sv-print-co{display:block;color:var(--navy)!important;font-size:13px!important;font-weight:700;margin-top:2px}.sv-print .sv-print-co b{display:inline;font-size:18px}.sv-print .sv-print-co{font-size:14px!important;margin:0 0 4px!important}.sv-print .sv-print-co+b{font-size:13px}}
 
 .vw-co{font-weight:800;color:var(--navy)}.vw-crl{font-weight:600;font-size:.85em}
+
+/* زر «أضف عامل» واضح وعريض ويلفت النظر */
+.vw-h{flex-wrap:wrap;row-gap:12px}
+.vw-card .btn[data-vw="add"]{display:flex;width:100%;flex-basis:100%;justify-content:center;align-items:center;gap:10px;min-height:60px;padding:14px 20px;font-size:19px;font-weight:800;border-radius:18px;box-shadow:0 10px 24px rgba(245,180,0,.35);animation:vwAdd 2.4s ease-in-out infinite}
+.vw-card .btn[data-vw="add"] svg{width:24px;height:24px}
+.vw-empty{justify-items:stretch}
+@keyframes vwAdd{0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(245,180,0,.35),0 0 0 0 rgba(245,196,0,.55)}50%{transform:scale(1.025);box-shadow:0 12px 28px rgba(245,180,0,.45),0 0 0 10px rgba(245,196,0,0)}}
+@media (prefers-reduced-motion:reduce){.vw-card .btn[data-vw="add"]{animation:none}}
+@media print{.vw-card .btn[data-vw="add"]{display:none!important}}
