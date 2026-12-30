@@ -207,4 +207,6 @@ html[dir="ltr"] .sv-back .ic,html[dir="ltr"] .sv-hero .btn .ic,html[dir="ltr"] .
 .sv-who-l{font-size:12px;opacity:.7}.sv-who b{font-weight:800}.sv-who-cr{opacity:.85;font-size:14px}
 .sv-who--ask{display:block}.sv-who--ask p{margin:0 0 8px;font-size:13px;opacity:.8}.sv-who--ask div{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
 .sv-who--ask input{width:100%;min-height:42px;border-radius:10px;border:0;padding:8px 12px;font:inherit;font-size:15px;color:var(--navy);background:#fff}
-@media print{.qt-fab,.qt-dim,.qt-tip{display:none!important}.sv-who{display:none!important}.sv-print .sv-print-co{display:block;color:var(--navy)!important;font-size:13px!important;font-weight:700;margin-top:2px}.sv-print .sv-print-co b{display:inline;font-size:inherit}}
+@media print{.qt-fab,.qt-dim,.qt-tip{display:none!important}.sv-who{display:none!important}.sv-print .sv-print-co{display:block;color:var(--navy)!important;font-size:13px!important;font-weight:700;margin-top:2px}.sv-print .sv-print-co b{display:inline;font-size:18px}.sv-print .sv-print-co{font-size:14px!important;margin:0 0 4px!important}.sv-print .sv-print-co+b{font-size:13px}}
+
+.vw-co{font-weight:800;color:var(--navy)}.vw-crl{font-weight:600;font-size:.85em}
