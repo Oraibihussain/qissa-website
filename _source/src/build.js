@@ -9,7 +9,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 /* صفحات الخدمات والأدلة (محتوى الديوان، يتحوّل بـ _source/tools/import-seo.py) */
 const SEO = JSON.parse(readFileSync(join(SRC, "seo-pages.json"), "utf8"));
 const ROOT = process.env.OUT || join(SRC, "..", ".."); // الموقع المنشور في جذر المستودع
-const V = "94"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
+const V = "95"; // رقم نسخة الملفات، غيّره بعد تعديل الستايل عشان المتصفح ما يستخدم القديم
 
 /* التتبع: يشتغل بس إذا فيه معرّف GA4 في content.js، أو للمعاينة المحلية بـ TRACK_PREVIEW=1 */
 const GA4 = String(site.ga4Id || "").trim();
@@ -641,6 +641,8 @@ for (const page of Object.keys(pages)) { const path = { ar: href(t.ar, page), en
   const L = t.ar, path = { ar: "/404.html", en: "/404.html" };
   writeFileSync(join(ROOT, "404.html"), head(L, "home", path).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">') + header(L, "", { ar: "/", en: "/en/" }) + `<main id="main">${notFound(L)}</main>` + footer(L) + end());
 }
+// «خدماتي» صفحة مكتوبة باليد، ومتاحة للكل من يوم الإطلاق (31 ديسمبر 2026)
+for (const u of ["/my-services/", "/my-services/en/"]) { if (!urls.includes(u)) urls.push(u); alt[u] = { ar: "/my-services/", en: "/my-services/en/" }; }
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map((u) => `  <url><loc>${site.domain}${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod>${alt[u] ? `<xhtml:link rel="alternate" hreflang="ar" href="${site.domain}${alt[u].ar}"/><xhtml:link rel="alternate" hreflang="en" href="${site.domain}${alt[u].en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${site.domain}${alt[u].ar}"/>` : ""}</url>`).join("\n")}
