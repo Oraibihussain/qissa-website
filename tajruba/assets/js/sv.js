@@ -88,7 +88,7 @@ const SOON=[['people','مجتمع قصة','أصحاب الأعمال في الب
 /* ===== الصفحة الرئيسية للخدمات ===== */
 const card=k=>{const x=TOOLS[k];return`<a class="sv-card${x.feat?' is-feat':''}" href="#${k}"><span class="sv-ic">${ic(x.i)}</span><span class="sv-tx"><b>${x.t}</b><small>${x.s}</small></span><span class="sv-go">${ic('arrow')}</span></a>`};
 const firstName=n=>{const w=String(n).trim().split(/\s+/);return /^(ابو|أبو|بو|ام|أم|بن)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]};
-const ownerName=()=>{try{const k=localStorage.getItem('qs:visas:last');const o=k&&JSON.parse(localStorage.getItem(k)).owner;return o&&o.n||window.TESTER||'ضيفنا الكريم'}catch(e){return window.TESTER||'ضيفنا الكريم'}};
+const ownerName=()=>{try{const mk=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0),mp=mk&&JSON.parse(localStorage.getItem(mk));if(mp&&mp.full_name)return mp.full_name}catch(e){}try{const k=localStorage.getItem('qs:visas:last');const o=k&&JSON.parse(localStorage.getItem(k)).owner;return o&&o.n||window.TESTER||'ضيفنا الكريم'}catch(e){return window.TESTER||'ضيفنا الكريم'}};
 function hub(){
   const n=10,a=total(n,2026),b=total(n,2027);
   return`<section class="sv-hello"><div><p class="sv-eyebrow">خدماتي</p><h1>مرحباً ${esc(ownerName())} 👋</h1><p class="sv-lead">كل حاسبات قصة في مكان واحد، مجاناً لأنك مشترك. احسب بنفسك، وإن أردت أن ننجزها عنك فتواصل معنا.</p></div></section>
