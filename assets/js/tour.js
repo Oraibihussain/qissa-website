@@ -1,4 +1,4 @@
-/* المرشد: يمشي مع المشترك خطوة خطوة. يظلل العنصر ويكتب شرح قصير تحته.
+/* المرشد في «خدماتي»: يمشي مع المشترك في كل خدمة وحاسبة خطوة خطوة. يظلل العنصر ويكتب شرحاً قصيراً.
    يشتغل مرة وحدة لكل شاشة (localStorage qissa:tour:<id>)، وزر «المرشد» يعيده في أي وقت. */
 (function () {
   const EN = document.documentElement.lang === "en";
@@ -8,79 +8,68 @@
   const T = EN ? { next: "Next", back: "Back", done: "Got it", skip: "Skip", of: " of ", help: "Guide" } : { next: "التالي", back: "رجوع", done: "فهمت", skip: "تخطّي", of: " من ", help: "المرشد" };
   const num = (n) => EN ? String(n) : String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 
+  const K = () => location.hash.slice(1);
+  const tool = (H, F) => ({ id: "tool", key: () => "tool:" + K(), when: () => !!H[K()] && shown(".sv-form[data-tool]"), steps: () => [
+    [".sv-form", F[0], H[K()]],
+    ["[data-eg-fill]", F[1], F[2]],
+    [".sv-res", F[3], F[4]],
+    [".sv-conf", F[5], F[6]],
+    [".sv-acts", F[7], F[8]],
+    [".sv-wa", F[9], F[10]],
+  ] });
   const AR = [
-    { id: "join", when: () => shown('[data-members="join"] [data-submit]') && !shown('[data-only="login"]'), steps: [
-      ["[data-google]", "أسهل طريقة", "اضغط هني وادخل بحساب جوجل حقك، وما تحتاج تكتب شي."],
-      ["#m-name", "أو سجّل بالإيميل", "اكتب اسمك وإيميلك، واختر كلمة سر من ٨ حروف أو أكثر."],
-      ["[data-submit]", "أنشئ الحساب", "اضغط هني، وبيوصلك إيميل من قصة فيه زر «أكّد بريدي». افتحه واضغط الزر، وترجع للموقع على طول."],
-      [".mhelp", "علقت؟", "اضغط هني وكلمنا واتساب، ونساعدك في أي خطوة."],
-    ] },
-    { id: "phone", when: () => shown('[data-step="phone"] .mkind'), steps: [
-      ['[data-step="phone"] h1', "خطوة أخيرة وتخلص", "نبي نعرف منشأتك عشان نجهز لك الخدمات على مقاسها."],
-      [".mkind", "نوع المنشأة", "اختر «مؤسسة فردية» أو «شركة»."],
-      ["#m-company", "اسم المنشأة", "اكتبه مثل ما هو في السجل التجاري."],
-      ["#m-cr", "رقم السجل", "مثل 123456-1. لو كتبته بالأرقام العربية نحوّله إنجليزي بروحنا."],
-      [".mphone", "رقم تلفونك", "اكتب الرقم بدون 973، ويوصلك رمز في رسالة من Qissa."],
-      ['[data-phone-form] .mbtn', "أرسل الرمز", "اضغط هني، وبعدها اكتب الرمز اللي وصلك في الخانة اللي بتطلع."],
-    ] },
-    { id: "home", when: () => shown('[data-step="home"] .mtile'), steps: [
-      ["[data-hello]", "هذا حسابك", "هني تلقى خدماتك وبياناتك في مكان واحد."],
-      ['[data-step="home"] a.mtile[href*="tajruba"]', "خدمات المشتركين", "حاسبات العمال، وتأشيرات عمالك وتذكيراتها. ابدأ من هني."],
-      ["[data-open-profile]", "ملفي", "تقدر تعدل اسمك ومنشأتك ورقمك من هني في أي وقت."],
-      [".signin.is-in", "حسابك دايماً فوق", "اسمك يطلع هني في كل صفحة، اضغطه وترجع لحسابك."],
-    ] },
-  ];
-  const ARF = [ // «خدماتي» بالفصحى
-    { id: "svc", when: () => shown(".sv-hero") && !location.hash.slice(1), steps: [
+    { id: "svc", when: () => shown(".sv-hero") && !K(), steps: [
       [".sv-hello", "هذه «خدماتي»", "كل حاسبات قصة في مكان واحد، ومجاناً لأنك مشترك."],
       [".sv-hero", "ابدأ من هنا", "اكتب عدد عمالك، ونبيّن لك كم ستدفع رسوماً كل سنة حتى 2029 بالقانون الجديد."],
       ['a[href="#visas"]', "عمالي وتأشيراتهم", "سجّل عمالك وتواريخ تأشيراتهم مرة واحدة، ونذكّرك قبل انتهائها."],
-      [".sv-group", "حاسبات العمال", "التوظيف، والتأمينات، ونهاية الخدمة، والعمل الإضافي، وغيرها. اختر ما تحتاجه."],
+      [".sv-group:has(a[href=\"#hire\"])||.sv-group", "حاسبات العمال", "التوظيف، والتأمينات، ونهاية الخدمة، والعمل الإضافي، وغيرها. اضغط أي حاسبة وسنمشي معك فيها."],
       [".sv-help", "تريد أن ننجزها عنك؟", "اضغط هنا وتواصل معنا بالواتساب، وفريقنا ينجز المعاملة."],
     ] },
-    { id: "visas", when: () => location.hash === "#visas" && shown(".vw-owner"), steps: [
+    { id: "visas", when: () => K() === "visas" && shown(".vw-owner"), steps: [
       [".vw-owner", "بياناتك", "أخذناها من حسابك. إذا تغيّر شيء اضغط «عدّل»."],
       ['[data-vw="add"]', "أضف عمالك", "اكتب اسم العامل وتاريخ انتهاء تأشيرته. يمكنك إضافة أكثر من عامل بالتاريخ نفسه."],
       [".vw-swl", "التذكير", "نرسل لك رسالة قبل انتهاء التأشيرة بشهر، ثم قبلها بأسبوع."],
-      ['[data-vw="confirm"]', "احفظ وفعّل", "بعد ما تضيف عمالك اضغط هنا ليُحفظ كل شيء."],
+      ['[data-vw="confirm"]', "احفظ وفعّل", "بعد أن تضيف عمالك اضغط هنا ليُحفظ كل شيء."],
     ] },
+    tool({
+      forecast: "اكتب عدد عمالك الأجانب، ونحسب لك رسوم هيئة تنظيم سوق العمل والرعاية الصحية لكل سنة حتى 2029.",
+      hire: "اختر من أين ستستقدم العامل وترتيبه لديك، ثم اكتب راتبه والتذكرة والسكن.",
+      vs: "اكتب راتب الأجنبي وتكاليفه وراتب البحريني، ونقارن لك تكلفة الوظيفة نفسها للاثنين.",
+      sio: "اختر السنة، وبحريني أو أجنبي، ثم اكتب الأجر الشهري، ونبيّن حصتك وحصة الموظف.",
+      eos: "اكتب آخر راتب، وأول يوم وآخر يوم عمل، وأيام الإجازة التي أخذها.",
+      ot: "اكتب الراتب وساعات الدوام، ثم الساعات الإضافية في النهار أو الليل أو العطل.",
+      part: "اكتب الراتب الشهري والأيام التي عملها في الشهر.",
+      quota: "اكتب عدد موظفيك البحرينيين وعمالك الأجانب، ونبيّن نسبتك.",
+      cr: "اكتب بيانات تجديد سجلك، وإذا تأخرت نحسب لك الغرامة.",
+    }, ["اكتب أرقامك", "لا تعرف ماذا تكتب؟", "اضغط هنا ونملأ الخانات بمثال، ثم غيّرها إلى أرقامك.", "النتيجة", "تظهر هنا وتتغيّر مباشرة مع كل رقم تكتبه، ومعها التفصيل.", "مصدر الرقم", "«من القرار مباشرة» يعني أن الرقم من القرار الرسمي، و«تقدير» يعني أنه تقريبي ونتحقق لك من حالتك.", "احفظها أو شاركها", "احفظ النتيجة بصيغة PDF، أو شاركها مع من تريد.", "لديك سؤال؟", "اضغط هنا وتُفتح رسالة واتساب فيها أرقامك، ونردّ عليك."]),
   ];
   const ENS = [
-    { id: "join", when: () => shown('[data-members="join"] [data-submit]') && !shown('[data-only="login"]'), steps: [
-      ["[data-google]", "The easy way", "Tap here and continue with your Google account. Nothing to type."],
-      ["#m-name", "Or use your email", "Enter your name and email, and pick a password of 8 characters or more."],
-      ["[data-submit]", "Create the account", "Tap here and we’ll email you a “Confirm my email” button. Open it, tap the button, and you’re back on the site."],
-      [".mhelp", "Stuck?", "Tap here to message us on WhatsApp. We’ll help with any step."],
-    ] },
-    { id: "phone", when: () => shown('[data-step="phone"] .mkind'), steps: [
-      ['[data-step="phone"] h1', "One last step", "Tell us about your business so we can fit the services to it."],
-      [".mkind", "Business type", "Choose “Sole proprietorship” or “Company”."],
-      ["#m-company", "Business name", "Write it exactly as on your commercial registration."],
-      ["#m-cr", "CR number", "Like 123456-1. Arabic digits are converted for you."],
-      [".mphone", "Your phone", "Enter your number without 973. We’ll text you a code from Qissa."],
-      ['[data-phone-form] .mbtn', "Send the code", "Tap here, then type the code you received in the box that appears."],
-    ] },
-    { id: "home", when: () => shown('[data-step="home"] .mtile'), steps: [
-      ["[data-hello]", "Your account", "Your services and details, all in one place."],
-      ['[data-step="home"] a.mtile[href*="tajruba"]', "Members services", "Worker calculators, and your workers’ visas with reminders. Start here."],
-      ["[data-open-profile]", "My profile", "Edit your name, business or phone any time."],
-      [".signin.is-in", "Always up here", "Your name shows here on every page. Tap it to get back to your account."],
-    ] },
-    { id: "svc", when: () => shown(".sv-hero") && !location.hash.slice(1), steps: [
+    { id: "svc", when: () => shown(".sv-hero") && !K(), steps: [
       [".sv-hello", "My services", "All Qissa calculators in one place, free for members."],
       [".sv-hero", "Start here", "Enter how many workers you have, and see what you’ll pay each year until 2029 under the new law."],
       ['a[href="#visas"]', "My workers and visas", "Add your workers and their visa dates once, and we’ll remind you before they expire."],
-      [".sv-group", "Worker calculators", "Hiring, social insurance, end of service, overtime and more. Pick what you need."],
+      [".sv-group:has(a[href=\"#hire\"])||.sv-group", "Worker calculators", "Hiring, social insurance, end of service, overtime and more. Open any one and we’ll walk you through it."],
       [".sv-help", "Want us to handle it?", "Tap here to message us on WhatsApp, and our team will do it for you."],
     ] },
-    { id: "visas", when: () => location.hash === "#visas" && shown(".vw-owner"), steps: [
+    { id: "visas", when: () => K() === "visas" && shown(".vw-owner"), steps: [
       [".vw-owner", "Your details", "Taken from your account. Tap “Edit” if anything changed."],
       ['[data-vw="add"]', "Add your workers", "Enter the worker’s name and visa expiry date. You can add several with the same date."],
       [".vw-swl", "Reminders", "We’ll email you a month before the visa expires, and again a week before."],
       ['[data-vw="confirm"]', "Save and turn on", "Once your workers are in, tap here to save everything."],
     ] },
+    tool({
+      forecast: "Enter how many foreign workers you have, and we’ll work out the LMRA and health care fees for each year until 2029.",
+      hire: "Choose where you’re hiring from and the worker’s order, then enter the salary, ticket and housing.",
+      vs: "Enter the foreign worker’s salary and costs and the Bahraini salary, and we’ll compare the cost of the same job.",
+      sio: "Choose the year, Bahraini or foreign, then enter the monthly wage, and we’ll show your share and the employee’s.",
+      eos: "Enter the last salary, the first and last working days, and the leave days taken.",
+      ot: "Enter the salary and daily hours, then the overtime hours by day, night or holidays.",
+      part: "Enter the monthly salary and the days worked in the month.",
+      quota: "Enter how many Bahraini employees and foreign workers you have, and we’ll show your ratio.",
+      cr: "Enter your CR renewal details, and if you’re late we’ll work out the fine.",
+    }, ["Enter your numbers", "Not sure what to enter?", "Tap here to fill the fields with an example, then change them to yours.", "The result", "It shows here and updates as you type, with the breakdown.", "Where the number comes from", "“From the decision” means the official figure. “Estimate” means approximate, and we can check your case.", "Save or share", "Save the result as a PDF, or share it.", "Have a question?", "Tap here to open a WhatsApp message with your numbers, and we’ll reply."]),
   ];
-  const SCENES = EN ? ENS : AR.concat(ARF);
+  const SCENES = EN ? ENS : AR;
 
   const css = `.qt-dim{position:fixed;z-index:9998;border-radius:14px;box-shadow:0 0 0 4px #f5c400,0 0 0 9999px rgba(11,24,48,.62);pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
 .qt-tip{position:fixed;z-index:9999;left:12px;right:12px;margin:auto;max-width:380px;background:#fff;color:#0b1830;border-radius:18px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:inherit;transition:top .35s cubic-bezier(.2,.8,.2,1),opacity .2s;direction:${EN ? "ltr" : "rtl"};text-align:start}
@@ -96,16 +85,17 @@
   let run = null;
   const seen = (id) => { try { return localStorage.getItem("qissa:tour:" + id) === "1"; } catch (e) { return true; } };
   const mark = (id) => { try { localStorage.setItem("qissa:tour:" + id, "1"); } catch (e) {} };
+  const kid = (s) => s.key ? s.key() : s.id;
   const current = () => SCENES.find((s) => { try { return s.when(); } catch (e) { return false; } });
 
   function start(sc) {
     stop();
-    const steps = sc.steps.filter((s) => $(s[0]));
+    const steps = (typeof sc.steps === "function" ? sc.steps() : sc.steps).filter((s) => $(s[0]));
     if (!steps.length) return;
     const dim = document.createElement("div"); dim.className = "qt-dim";
     const tip = document.createElement("div"); tip.className = "qt-tip"; tip.setAttribute("role", "dialog"); tip.setAttribute("aria-live", "polite");
     document.body.append(dim, tip);
-    run = { sc, steps, i: 0, dim, tip };
+    run = { sc, k: kid(sc), steps, i: 0, dim, tip };
     const place = () => {
       if (!run) return; const el = $(run.steps[run.i][0]); if (!el) return;
       const r = el.getBoundingClientRect(), p = 8, h = innerHeight;
@@ -128,7 +118,7 @@
     };
     run.show = show; show();
   }
-  function end() { if (run) mark(run.sc.id); stop(); }
+  function end() { if (run) mark(run.k); stop(); }
   function stop() { if (!run) return; run.dim.remove(); run.tip.remove(); run = null; }
   addEventListener("scroll", () => run && run.place(), { passive: true });
   addEventListener("resize", () => run && run.place());
@@ -142,9 +132,10 @@
   let last = null, t = 0;
   const check = () => {
     const sc = current(), h = !sc || !!run || !!document.querySelector(".vw-modal"); if (fab.hidden !== h) fab.hidden = h;
-    if (run && (!sc || sc.id !== run.sc.id)) stop();
-    if (sc && sc.id !== last && !run && !seen(sc.id)) { clearTimeout(t); t = setTimeout(() => { const s2 = current(); if (s2 && s2.id === sc.id && !run) start(s2); }, 700); }
-    last = sc ? sc.id : null;
+    if (run && (!sc || kid(sc) !== run.k)) stop();
+    const k = sc ? kid(sc) : null;
+    if (sc && k !== last && !run && !seen(k)) { clearTimeout(t); t = setTimeout(() => { const s2 = current(); if (s2 && kid(s2) === k && !run) start(s2); }, 700); }
+    last = k;
   };
   const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(check, 150); });
   const go = () => { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] }); check(); };
