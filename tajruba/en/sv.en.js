@@ -88,7 +88,7 @@ const SOON=[['people','Qissa Community','Business owners in Bahrain asking quest
 /* ===== الصفحة الرئيسية للخدمات ===== */
 const card=k=>{const x=TOOLS[k];return`<a class="sv-card${x.feat?' is-feat':''}" href="#${k}"><span class="sv-ic">${ic(x.i)}</span><span class="sv-tx"><b>${x.t}</b><small>${x.s}</small></span><span class="sv-go">${ic('arrow')}</span></a>`};
 const firstName=n=>{const w=String(n).trim().split(/\s+/);return /^(ابو|أبو|بو|ام|أم|بن)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]};
-const ownerName=()=>{try{const k=localStorage.getItem('qs:visas:last');const o=k&&JSON.parse(localStorage.getItem(k)).owner;return o&&o.n||window.TESTER||'dear guest'}catch(e){return window.TESTER||'dear guest'}};
+const ownerName=()=>{try{const mk=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0),mp=mk&&JSON.parse(localStorage.getItem(mk));if(mp&&mp.full_name)return mp.full_name}catch(e){}try{const k=localStorage.getItem('qs:visas:last');const o=k&&JSON.parse(localStorage.getItem(k)).owner;return o&&o.n||window.TESTER||'dear guest'}catch(e){return window.TESTER||'dear guest'}};
 function hub(){
   const n=10,a=total(n,2026),b=total(n,2027);
   return`<section class="sv-hello"><div><p class="sv-eyebrow">My services</p><h1>Hello, ${esc(ownerName())} 👋</h1><p class="sv-lead">All Qissa calculators in one place, free because you are a member. Calculate yourself, and if you want us to handle it for you, contact us.</p></div></section>
