@@ -77,11 +77,11 @@
 .qt-row{display:flex;align-items:center;gap:8px}.qt-n{font-size:.8rem;color:#6b7a90;margin-inline-end:auto}
 .qt-row button{font:inherit;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}.qt-go{background:#0b1830;color:#fff;font-weight:700}.qt-bk{background:#eef1f6;color:#0b1830}.qt-sk{background:none;color:#6b7a90;padding:8px 6px!important;text-decoration:underline}
 .qt-dots{display:flex;gap:5px;margin-bottom:10px}.qt-dots i{width:18px;height:4px;border-radius:4px;background:#e3e8f0}.qt-dots i.on{background:#f5c400}
-.qt-fab{position:fixed;z-index:9990;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline-end:16px;display:flex;align-items:center;gap:10px;max-width:280px;background:#0b1830;color:#fff;border:0;border-radius:22px;padding:8px 18px 8px 8px;padding-inline:8px 18px;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(11,24,48,.35),0 0 0 3px rgba(245,196,0,.9);text-align:start;transition:max-width .45s cubic-bezier(.2,.8,.2,1),padding .45s,border-radius .45s,transform .2s}
+.qt-fab{position:fixed;z-index:9990;bottom:calc(14px + env(safe-area-inset-bottom) + var(--qt-lift,0px));inset-inline-end:14px;display:flex;align-items:center;gap:10px;max-width:280px;background:#0b1830;color:#fff;border:0;border-radius:22px;padding:8px 18px 8px 8px;padding-inline:8px 18px;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(11,24,48,.35),0 0 0 3px rgba(245,196,0,.9);text-align:start;transition:max-width .4s cubic-bezier(.2,.8,.2,1),padding .4s,border-radius .4s,bottom .3s,transform .2s}
 .qt-fab:active{transform:scale(.95)}
 .qt-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#f5c400;color:#0b1830}.qt-ico svg{width:26px;height:26px}
 .qt-lb{display:flex;flex-direction:column;white-space:nowrap;overflow:hidden;transition:opacity .25s}.qt-lb b{font-size:1rem;line-height:1.3}.qt-lb small{font-size:.78rem;opacity:.75}
-.qt-fab.is-mini{max-width:62px;padding-inline:8px;border-radius:18px}.qt-fab.is-mini .qt-lb{opacity:0;width:0}
+.qt-fab.is-mini{max-width:44px;padding:0;border-radius:50%;box-shadow:0 4px 14px rgba(11,24,48,.3),0 0 0 2px #0b1830}.qt-fab.is-mini .qt-lb{opacity:0;width:0}.qt-fab.is-mini .qt-ico{width:44px;height:44px;border-radius:50%}.qt-fab.is-mini .qt-ico svg{display:none}.qt-fab.is-mini .qt-ico::after{content:"?";font-weight:800;font-size:1.3rem;line-height:1}
 @media (prefers-reduced-motion:reduce){.qt-dim,.qt-tip,.qt-fab{transition:none}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -130,7 +130,9 @@
   const fab = document.createElement("button"); fab.type = "button"; fab.className = "qt-fab"; fab.setAttribute("aria-label", T.help); fab.innerHTML = `<span class="qt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M11 8.5a1.8 1.8 0 1 1 2.4 1.7c-.7.3-1.1.8-1.1 1.5"/><path d="M12.3 14.2h.01"/></svg></span><span class="qt-lb"><b>${T.help}</b><small>${T.hint}</small></span>`;
   let mt = 0; const mini = (on) => { clearTimeout(mt); fab.classList.toggle("is-mini", on); };
   const peek = () => { mini(false); mt = setTimeout(() => mini(true), 6000); };
-  addEventListener("scroll", () => { if (scrollY > 120 && !fab.classList.contains("is-mini")) mini(true); }, { passive: true });
+  addEventListener("scroll", () => { if (!fab.classList.contains("is-mini")) mini(true); lift(); }, { passive: true });
+  // يرتفع فوق شريط النتيجة في الجوال لو كان ظاهر، وإلا يظل تحت في الزاوية
+  const lift = () => { const j = document.querySelector(".sv-jump"); const on = j && !j.classList.contains("off") && getComputedStyle(j).display !== "none"; fab.style.setProperty("--qt-lift", on ? (j.offsetHeight + 10) + "px" : "0px"); };
   fab.hidden = true; fab.onclick = () => { const sc = current(); if (sc) { mini(true); start(sc); } };
   const boot = () => document.body.appendChild(fab);
   if (document.body) boot(); else addEventListener("DOMContentLoaded", boot);
@@ -140,7 +142,7 @@
     const sc = current(), h = !sc || !!run || !!document.querySelector(".vw-modal"); if (fab.hidden !== h) fab.hidden = h;
     if (run && (!sc || kid(sc) !== run.k)) stop();
     const k = sc ? kid(sc) : null;
-    if (sc && k !== last && !run) peek(); // ما يشتغل بروحه: بس الزر يكبر شوي ويصغر
+    if (sc && k !== last && !run && !last) peek(); lift(); // ما يشتغل بروحه: بس الزر يكبر شوي ويصغر
     last = k;
   };
   const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(check, 150); });
