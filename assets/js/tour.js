@@ -6,7 +6,7 @@
   const $ = (s) => { for (const x of s.split("||")) { const el = document.querySelector(x.trim()); if (vis(el)) return el; } return null; };
   const shown = (s) => vis(document.querySelector(s));
   const T = EN ? { next: "Next", back: "Back", done: "Got it", skip: "Skip", of: " of ", help: "User guide", hint: "Tap for a step-by-step tour" } : { next: "التالي", back: "رجوع", done: "فهمت", skip: "تخطّي", of: " من ", help: "دليل الاستخدام", hint: "اضغط ليشرح لك كل خطوة" };
-  const num = (n) => EN ? String(n) : String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const num = String;
 
   const K = () => location.hash.slice(1);
   const tool = (H, F) => ({ id: "tool", key: () => "tool:" + K(), when: () => !!H[K()] && shown(".sv-form[data-tool]"), steps: () => [
@@ -26,10 +26,10 @@
       [".sv-help", "تريد أن ننجزها عنك؟", "اضغط هنا وتواصل معنا بالواتساب، وفريقنا ينجز المعاملة."],
     ] },
     { id: "visas", when: () => K() === "visas" && shown(".vw-owner"), steps: [
-      [".vw-owner", "بياناتك", "أخذناها من حسابك. إذا تغيّر شيء اضغط «عدّل»."],
-      ['[data-vw="add"]', "أضف عمالك", "اكتب اسم العامل وتاريخ انتهاء تأشيرته. يمكنك إضافة أكثر من عامل بالتاريخ نفسه."],
+      [".vw-owner", "منشأتك", "أخذناها من حسابك. إذا تغيّر شيء اضغط «عدّل»."],
+      ['[data-vw="add"]', "أضف عمالك", "اكتب اسم العامل وتاريخ انتهاء تأشيرته. وأول ما تضغط «احفظ» يُحفظ. يمكنك إضافة عدة عمال بالتاريخ نفسه."],
       [".vw-local", "أين تُحفظ؟", "بيانات عمالك على هذا الجهاز فقط. احتفظ بنسخة PDF منها."],
-      ['[data-vw="confirm"]', "احفظ", "بعد أن تضيف عمالك اضغط هنا ليُحفظ كل شيء."],
+      [".vw-ph", "كشف عمالك", "كم ستدفع خلال 12 شهراً. اضغط «اعرض التفاصيل» لتراها شهراً بشهر، واحفظ الكشف بصيغة PDF."],
     ] },
     tool({
       forecast: "اكتب عدد عمالك الأجانب، ونحسب لك رسوم هيئة تنظيم سوق العمل والرعاية الصحية لكل سنة حتى 2029.",
@@ -52,10 +52,10 @@
       [".sv-help", "Want us to handle it?", "Tap here to message us on WhatsApp, and our team will do it for you."],
     ] },
     { id: "visas", when: () => K() === "visas" && shown(".vw-owner"), steps: [
-      [".vw-owner", "Your details", "Taken from your account. Tap “Edit” if anything changed."],
-      ['[data-vw="add"]', "Add your workers", "Enter the worker’s name and visa expiry date. You can add several with the same date."],
+      [".vw-owner", "Your business", "Taken from your account. Tap “Edit” if anything changed."],
+      ['[data-vw="add"]', "Add your workers", "Enter the name and visa expiry date, then tap Save. You can add several with the same date."],
       [".vw-local", "Where is it saved?", "Your workers’ data stays on this device only. Keep a PDF copy."],
-      ['[data-vw="confirm"]', "Save", "Once your workers are in, tap here to save everything."],
+      [".vw-ph", "Your workers statement", "What you’ll pay over 12 months. Open the details to see it month by month, and save it as a PDF."],
     ] },
     tool({
       forecast: "Enter how many foreign workers you have, and we’ll work out the LMRA and health care fees for each year until 2029.",
@@ -71,17 +71,17 @@
   ];
   const SCENES = EN ? ENS : AR;
 
-  const css = `.qt-dim{position:fixed;z-index:9998;border-radius:14px;box-shadow:0 0 0 4px #f5c400,0 0 0 9999px rgba(11,24,48,.62);pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
-.qt-tip{position:fixed;z-index:9999;left:12px;right:12px;margin:auto;max-width:380px;background:#fff;color:#0b1830;border-radius:18px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:inherit;transition:top .35s cubic-bezier(.2,.8,.2,1),opacity .2s;direction:${EN ? "ltr" : "rtl"};text-align:start}
+  const css = `.qt-dim{position:fixed;z-index:9998;border-radius:14px;box-shadow:0 0 0 4px #FDB515,0 0 0 9999px rgba(11,24,48,.62);pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.qt-tip{position:fixed;z-index:9999;left:12px;right:12px;margin:auto;max-width:380px;background:#fff;color:#1E2A4A;border-radius:18px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:inherit;transition:top .35s cubic-bezier(.2,.8,.2,1),opacity .2s;direction:${EN ? "ltr" : "rtl"};text-align:start}
 .qt-tip b{display:block;font-size:1.05rem;margin-bottom:4px}.qt-tip p{margin:0 0 12px;line-height:1.7;font-size:.95rem;color:#33415c}
 .qt-row{display:flex;align-items:center;gap:8px}.qt-n{font-size:.8rem;color:#6b7a90;margin-inline-end:auto}
-.qt-row button{font:inherit;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}.qt-go{background:#0b1830;color:#fff;font-weight:700}.qt-bk{background:#eef1f6;color:#0b1830}.qt-sk{background:none;color:#6b7a90;padding:8px 6px!important;text-decoration:underline}
-.qt-dots{display:flex;gap:5px;margin-bottom:10px}.qt-dots i{width:18px;height:4px;border-radius:4px;background:#e3e8f0}.qt-dots i.on{background:#f5c400}
-.qt-fab{position:fixed;z-index:9990;bottom:calc(14px + env(safe-area-inset-bottom) + var(--qt-lift,0px));inset-inline-end:14px;display:flex;align-items:center;gap:10px;max-width:280px;background:#0b1830;color:#fff;border:0;border-radius:22px;padding:8px 18px 8px 8px;padding-inline:8px 18px;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(11,24,48,.35),0 0 0 3px rgba(245,196,0,.9);text-align:start;transition:max-width .4s cubic-bezier(.2,.8,.2,1),padding .4s,border-radius .4s,bottom .3s,transform .2s}
+.qt-row button{font:inherit;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}.qt-go{background:#1E2A4A;color:#fff;font-weight:700}.qt-bk{background:#eef1f6;color:#1E2A4A}.qt-sk{background:none;color:#6b7a90;padding:8px 6px!important;text-decoration:underline}
+.qt-dots{display:flex;gap:5px;margin-bottom:10px}.qt-dots i{width:18px;height:4px;border-radius:4px;background:#e3e8f0}.qt-dots i.on{background:#FDB515}
+.qt-fab{position:fixed;z-index:9990;bottom:calc(14px + env(safe-area-inset-bottom) + var(--qt-lift,0px));inset-inline-end:14px;display:flex;align-items:center;gap:10px;max-width:280px;background:#1E2A4A;color:#fff;border:0;border-radius:22px;padding:8px 18px 8px 8px;padding-inline:8px 18px;font:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(11,24,48,.35),0 0 0 3px rgba(253,181,21,.9);text-align:start;transition:max-width .4s cubic-bezier(.2,.8,.2,1),padding .4s,border-radius .4s,bottom .3s,transform .2s}
 .qt-fab:active{transform:scale(.95)}
-.qt-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#f5c400;color:#0b1830}.qt-ico svg{width:26px;height:26px}
+.qt-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#FDB515;color:#1E2A4A}.qt-ico svg{width:26px;height:26px}
 .qt-lb{display:flex;flex-direction:column;white-space:nowrap;overflow:hidden;transition:opacity .25s}.qt-lb b{font-size:1rem;line-height:1.3}.qt-lb small{font-size:.78rem;opacity:.75}
-.qt-fab.is-mini{max-width:44px;padding:0;border-radius:50%;box-shadow:0 4px 14px rgba(11,24,48,.3),0 0 0 2px #0b1830}.qt-fab.is-mini .qt-lb{opacity:0;width:0}.qt-fab.is-mini .qt-ico{width:44px;height:44px;border-radius:50%}.qt-fab.is-mini .qt-ico svg{display:none}.qt-fab.is-mini .qt-ico::after{content:"?";font-weight:800;font-size:1.3rem;line-height:1}
+.qt-fab.is-mini{max-width:44px;padding:0;border-radius:50%;box-shadow:0 4px 14px rgba(11,24,48,.3),0 0 0 2px #1E2A4A}.qt-fab.is-mini .qt-lb{opacity:0;width:0}.qt-fab.is-mini .qt-ico{width:44px;height:44px;border-radius:50%}.qt-fab.is-mini .qt-ico svg{display:none}.qt-fab.is-mini .qt-ico::after{content:"?";font-weight:800;font-size:1.3rem;line-height:1}
 @media (prefers-reduced-motion:reduce){.qt-dim,.qt-tip,.qt-fab{transition:none}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 

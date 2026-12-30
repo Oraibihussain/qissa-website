@@ -47,13 +47,18 @@
   addEventListener("storage", (e) => { if (!e.key || e.key === "qissa:remember" || /^sb-.+-auth-token$/.test(e.key)) check(); });
   addEventListener("pageshow", (e) => { if (e.persisted) check(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
-  // زر الاسم فوق: يطلع للمشترك الداخل بس، ويفتح حسابه
-  const EN = document.documentElement.lang === "en";
-  // الملف يتحمّل آخر الصفحة وقبل sv.js، فالهيدر موجود
-  {
-    const P = EN ? "/en" : "";
-    document.querySelectorAll("a.signin").forEach((a) => { a.classList.toggle("is-in", QS.signedIn); a.href = P + (QS.signedIn ? "/account/" : "/join/#login"); });
-    const nav = document.querySelector("[data-nav]"), wa = nav && nav.querySelector(".nav__wa");
-    if (nav && QS.signedIn) [[P + "/account/", EN ? "My account" : "حسابي"], [P + "/account/#out", EN ? "Sign out" : "تسجيل الخروج"]].forEach(([h, t]) => { const l = document.createElement("a"); l.href = h; l.textContent = t; l.className = "nav__me"; nav.insertBefore(l, wa); });
-  }
+  // العدد بالعربي في مكان واحد: عامل واحد، عاملان، 5 عمال، 12 عاملاً، 100 عامل. والصيغة obl بعد «قبل» و«رسوم» (عاملين)
+  const W = {
+    worker: ["عامل واحد", "عاملان", "عاملين", "عمال", "عاملاً", "عامل"],
+    day: ["يوم واحد", "يومان", "يومين", "أيام", "يوماً", "يوم"],
+    month: ["شهر واحد", "شهران", "شهرين", "أشهر", "شهراً", "شهر"],
+    year: ["سنة واحدة", "سنتان", "سنتين", "سنوات", "سنة", "سنة"],
+    hour: ["ساعة واحدة", "ساعتان", "ساعتين", "ساعات", "ساعة", "ساعة"],
+    act: ["نشاط واحد", "نشاطان", "نشاطين", "أنشطة", "نشاطاً", "نشاط"],
+    emp: ["موظف واحد", "موظفان", "موظفين", "موظفين", "موظفاً", "موظف"],
+    bah: ["بحرينياً واحداً إضافياً", "بحرينيَّين إضافيَّين", "بحرينيَّين إضافيَّين", "بحرينيين إضافيين", "بحرينياً إضافياً", "بحريني إضافي"],
+    frn: ["عامل أجنبي واحد", "عاملين أجنبيين", "عاملين أجنبيين", "عمال أجانب", "عاملاً أجنبياً", "عامل أجنبي"],
+  };
+  QS.word = (n, k) => { const w = W[k], r = n % 100; return n % 1 ? w[4] : r >= 3 && r <= 10 ? w[3] : r > 10 ? w[4] : w[5]; };
+  QS.count = (n, k, obl) => n === 1 ? W[k][0] : n === 2 ? W[k][obl ? 2 : 1] : n.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "\u00a0" + QS.word(n, k);
 })();

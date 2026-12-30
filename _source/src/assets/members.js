@@ -8,7 +8,7 @@
   const okCR = (x) => /^\d{3,7}-[1-9]\d{0,2}$/.test(x);
   const EN = document.documentElement.lang === "en";
   const P = EN ? "/en" : "";
-  const D = {"يمكنك المحاولة مرة أخرى بعد": "You can try again in", "لحظة من فضلك…": "One moment…", "اكتب الرمز الذي أرسلناه إلى": "Enter the code we sent to", "اكتب رقم هاتف نقال بحريني من 8 أرقام يبدأ بـ3 أو 6. إذا لم يكن لديك رقم بحريني، فراسلنا على واتساب.": "Enter an 8-digit Bahraini mobile number starting with 3 or 6. If you don’t have one, message us on WhatsApp.", "أرسلنا رسالة التأكيد إلى": "We sent the confirmation email to", "افتحها واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "Open it and tap the link to continue. If you can’t find it, check your spam folder.", "أنت داخل بحساب": "You’re signed in as", "هذا الرابط يفتح حساباً آخر:": "This link opens a different account:", "وأنت داخل الآن بحساب": "You’re currently signed in as", "تأكيد الرمز": "Confirm code", "إرسال الرابط": "Send the link", "اكتب بريدك الإلكتروني بشكل صحيح.": "Enter a valid email address.", "اكتب كلمة المرور.": "Enter your password.", "لم تؤكد بريدك بعد. افتح رسالة التأكيد واضغط الرابط، أو اطلب رسالة جديدة من الزر تحت.": "You haven’t confirmed your email yet. Open the confirmation email and tap the link, or request a new one below.", "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.": "Too many attempts. Please wait a little and try again.", "وصلنا الحد الأقصى للرسائل في هذه الساعة. سجّل بحساب جوجل الآن، أو حاول بعد ساعة.": "We’ve reached the email limit for this hour. Continue with Google now, or try again in an hour.", "تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t connect. Check your internet and try again.", "الخدمة متوقفة مؤقتاً. حاول بعد دقائق.": "The service is temporarily unavailable. Try again in a few minutes.", "كلمة المرور ضعيفة. اختر كلمة أطول فيها حروف وأرقام.": "That password is too weak. Choose a longer one with letters and numbers.", "اختر كلمة مرور تختلف عن القديمة.": "Choose a password different from the old one.", "إذا كان هذا البريد مسجّلاً لدينا، فستصلك رسالة فيها رابط لاختيار كلمة مرور جديدة.": "If this email is registered with us, you’ll receive a link to choose a new password.", "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً.": "This link has expired or was already used. Sign in, or request a new link.", "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى.": "Google sign-in wasn’t completed. Please try again.", "يمكنك طلب رسالة جديدة بعد": "You can request a new one in", "يمكنك طلب رمز جديد بعد": "You can request a new code in", "تعذّر تحميل حسابك. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t load your account. Check your internet and try again.", "اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1.": "Enter the CR number, a dash, then the branch number, e.g. 123456-1.", "اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يبدأ قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "تعذّر فتح جوجل. حاول مرة أخرى.": "Couldn't open Google. Please try again.", "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.": "Password must be at least 8 characters.", "هذا البريد مسجّل لدينا. سجّل الدخول، أو اضغط «نسيت كلمة المرور؟».": "This email is already registered. Sign in, or tap “Forgot password?”.", "حدث خطأ. حاول مرة أخرى.": "Something went wrong. Please try again.", "أرسلنا لك رسالة تأكيد. افتح بريدك واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "We sent you a confirmation email. Open it and tap the link to continue. If you can’t find it, check your spam folder.", "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم هاتف بحريني من 8 أرقام.": "Enter an 8-digit Bahraini number.", "تم الحفظ.": "Saved.", "مرحباً": "Hello", "اكتب الرمز المكوّن من 6 أرقام.": "Enter the 6-digit code.", "الرمز غير صحيح أو انتهت صلاحيته. حاول مرة أخرى.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب آخر.": "This number is already used by another account.", "انتظر دقيقة ثم حاول مرة أخرى.": "Please wait a minute and try again.", "تعذّر إرسال الرمز. حاول مرة أخرى.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتا المرور غير متطابقتين.": "The two passwords don't match."};
+  const D = {"أرسلنا رابط التأكيد إلى": "We sent the confirmation link to", "إن لم تجده فابحث في البريد غير المرغوب.": "If you can’t find it, check your spam folder.", "إذا كان هذا البريد مسجّلاً لدينا، فستجد فيه رابطاً لاختيار كلمة مرور جديدة:": "If this email is registered with us, you’ll find a link there to choose a new password:", "أرسلنا رسالة جديدة.": "We sent a new email.", "ستفقد ما كتبته. اضغط مرة أخرى للخروج.": "You’ll lose what you typed. Tap again to sign out.", "يمكنك المحاولة مرة أخرى بعد": "You can try again in", "لحظة من فضلك…": "One moment…", "اكتب الرمز الذي أرسلناه إلى": "Enter the code we sent to", "اكتب رقم هاتف نقال بحريني من 8 أرقام يبدأ بـ3 أو 6. إذا لم يكن لديك رقم بحريني، فكلّمنا واتساب.": "Enter an 8-digit Bahraini mobile number starting with 3 or 6. If you don’t have one, message us on WhatsApp.", "أرسلنا رسالة التأكيد إلى": "We sent the confirmation email to", "افتحها واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "Open it and tap the link to continue. If you can’t find it, check your spam folder.", "أنت داخل بحساب": "You’re signed in as", "هذا الرابط يفتح حساباً آخر:": "This link opens a different account:", "وأنت داخل الآن بحساب": "You’re currently signed in as", "تأكيد الرمز": "Confirm code", "إرسال الرابط": "Send the link", "اكتب بريدك الإلكتروني بشكل صحيح.": "Enter a valid email address.", "اكتب كلمة المرور.": "Enter your password.", "لم تؤكد بريدك بعد. افتح رسالة التأكيد واضغط الرابط، أو اطلب رسالة جديدة من الزر أدناه.": "You haven’t confirmed your email yet. Open the confirmation email and tap the link, or request a new one below.", "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.": "Too many attempts. Please wait a little and try again.", "وصلنا الحد الأقصى للرسائل في هذه الساعة. سجّل بحساب جوجل الآن، أو حاول بعد ساعة.": "We’ve reached the email limit for this hour. Continue with Google now, or try again in an hour.", "تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t connect. Check your internet and try again.", "الخدمة متوقفة مؤقتاً. حاول بعد دقائق.": "The service is temporarily unavailable. Try again in a few minutes.", "كلمة المرور ضعيفة. اختر كلمة أطول فيها حروف وأرقام.": "That password is too weak. Choose a longer one with letters and numbers.", "اختر كلمة مرور تختلف عن القديمة.": "Choose a password different from the old one.", "إذا كان هذا البريد مسجّلاً لدينا، فستصلك رسالة فيها رابط لاختيار كلمة مرور جديدة.": "If this email is registered with us, you’ll receive a link to choose a new password.", "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً.": "This link has expired or was already used. Sign in, or request a new link.", "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى.": "Google sign-in wasn’t completed. Please try again.", "يمكنك طلب رسالة جديدة بعد": "You can request a new one in", "يمكنك طلب رمز جديد بعد": "You can request a new code in", "تعذّر تحميل حسابك. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t load your account. Check your internet and try again.", "اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1.": "Enter the CR number, a dash, then the branch number, e.g. 123456-1.", "اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يبدأ قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "تعذّر فتح جوجل. حاول مرة أخرى.": "Couldn't open Google. Please try again.", "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.": "Password must be at least 8 characters.", "هذا البريد مسجّل لدينا. سجّل الدخول، أو اضغط «نسيت كلمة المرور؟».": "This email is already registered. Sign in, or tap “Forgot password?”.", "حدث خطأ. حاول مرة أخرى.": "Something went wrong. Please try again.", "أرسلنا لك رسالة تأكيد. افتح بريدك واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "We sent you a confirmation email. Open it and tap the link to continue. If you can’t find it, check your spam folder.", "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم هاتف بحريني من 8 أرقام.": "Enter an 8-digit Bahraini number.", "تم الحفظ.": "Saved.", "مرحباً": "Hello", "اكتب الرمز المكوّن من 6 أرقام.": "Enter the 6-digit code.", "الرمز غير صحيح أو انتهت صلاحيته. حاول مرة أخرى.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب آخر.": "This number is already used by another account.", "انتظر دقيقة ثم حاول مرة أخرى.": "Please wait a minute and try again.", "تعذّر إرسال الرمز. حاول مرة أخرى.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتا المرور غير متطابقتين.": "The two passwords don't match."};
   const tr = (a) => (EN && D[a]) || a;
   const cfg = window.QISSA_MEMBERS || {};
   const root = document.querySelector("[data-members]");
@@ -26,7 +26,7 @@
   // رسالة تناسب سبب الخطأ
   const why = (e, fallback) => {
     const c = String((e && e.code) || ""), t = String((e && e.message) || ""), st = e && e.status;
-    if (c === "email_not_confirmed" || /not confirmed/i.test(t)) return tr("لم تؤكد بريدك بعد. افتح رسالة التأكيد واضغط الرابط، أو اطلب رسالة جديدة من الزر تحت.");
+    if (c === "email_not_confirmed" || /not confirmed/i.test(t)) return tr("لم تؤكد بريدك بعد. افتح رسالة التأكيد واضغط الرابط، أو اطلب رسالة جديدة من الزر أدناه.");
     if (secs(e)) return tr("يمكنك المحاولة مرة أخرى بعد") + " " + mmss(secs(e)); // مهلة قصيرة لنفس الشخص، مو حد الساعة
     if (c === "over_email_send_rate_limit" || /email rate limit/i.test(t)) return tr("وصلنا الحد الأقصى للرسائل في هذه الساعة. سجّل بحساب جوجل الآن، أو حاول بعد ساعة.");
     if (st === 429 || /rate limit|security purposes/i.test(t)) return tr("محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.");
@@ -58,7 +58,19 @@
     paint(); return { left, hit, hold, use, paint };
   };
   const $ = (s) => root.querySelector(s);
-  const msg = (t, bad) => { const all = [...root.querySelectorAll("[data-msg]")]; const m = all.find((x) => x.offsetParent !== null) || all[0]; if (m) { m.textContent = t || ""; m.classList.toggle("is-bad", !!bad); } };
+  const msg = (t, bad) => { const all = [...root.querySelectorAll("[data-msg]")]; const m = all.find((x) => x.offsetParent !== null) || all[0]; if (m) { m.textContent = t || ""; m.classList.toggle("is-bad", !!bad); if (t && bad) m.scrollIntoView({ block: "nearest" }); } };
+  // الخطأ يطلع عند الخانة نفسها، ويختفي أول ما يعدّلها
+  const nope = (i, t) => {
+    msg(""); if (!i) { msg(tr(t), true); return; }
+    const box = i.closest(".mkind,.mphone,.mpw") || i, kind = box.classList.contains("mkind"), f = i.form || root;
+    f.querySelectorAll(".mferr").forEach((x) => x.remove()); f.querySelectorAll(".is-bad,[aria-invalid]").forEach((x) => { x.classList.remove("is-bad"); x.removeAttribute("aria-invalid"); });
+    const p = document.createElement("p"); p.className = "mferr"; p.id = "mferr"; p.setAttribute("role", "alert"); p.textContent = tr(t); box.after(p);
+    if (kind) box.classList.add("is-bad"); i.setAttribute("aria-invalid", "true"); i.setAttribute("aria-describedby", "mferr");
+    const off = () => { p.remove(); box.classList.remove("is-bad"); i.removeAttribute("aria-invalid"); i.removeAttribute("aria-describedby"); };
+    (kind ? box : i).addEventListener("input", off, { once: true });
+    i.focus({ preventScroll: true }); (kind ? box : i).scrollIntoView({ block: "center" });
+  };
+  root.querySelectorAll("[data-eye]").forEach((b) => b.addEventListener("click", () => { const i = b.previousElementSibling, on = i.type === "password"; i.type = on ? "text" : "password"; b.setAttribute("aria-pressed", String(on)); }));
   if (!cfg.url || !cfg.anon) { msg(tr("التسجيل يبدأ قريباً."), true); return; }
   if (!window.supabase) { if (window.qissaFail) window.qissaFail(); return; }
   // جاهزين: من هني النماذج تشتغل (قبلها الصفحة تمنع الإرسال)
@@ -94,15 +106,28 @@
       root.querySelectorAll("[data-only]").forEach((el) => { el.hidden = !el.getAttribute("data-only").split(" ").includes(m); });
       $("[data-submit]").textContent = m === "signup" ? tr("إنشاء الحساب") : m === "forgot" ? tr("إرسال الرابط") : tr("تسجيل الدخول");
       $("form").password.autocomplete = m === "signup" ? "new-password" : "current-password";
-      again.hidden = true; msg("");
+      again.hidden = true; $("[data-forgot-again]").hidden = true; ss.del("qissa:sent"); root.querySelectorAll(".mferr").forEach((x) => x.remove()); msg("");
     };
     root.querySelectorAll("[data-mode]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); setMode(a.getAttribute("data-mode")); }));
+    const was = ss.get("qissa:sent");
     const fromHash = () => setMode(location.hash === "#login" ? "login" : location.hash === "#forgot" ? "forgot" : "signup");
     fromHash(); window.addEventListener("hashchange", fromHash);
     let came = linkErr; try { came = came || sessionStorage.getItem("qissa:linkerr") || ""; sessionStorage.removeItem("qissa:linkerr"); } catch (e) {}
-    if (came) { setMode("login"); msg(tr(came === "otp_expired" ? "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً." : "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى."), true); }
+    if (came) { ss.del("qissa:go"); setMode("login"); msg(tr(came === "otp_expired" ? "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً." : "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى."), true); }
+    const go = () => { ss.set("qissa:go", "1"); location.replace(home); }; // من الدخول على طول لـ«خدماتي»
+    const forgotAgain = $("[data-forgot-again]");
+    // بعد الإرسال: شاشة «افتح بريدك» بدل النموذج، وترجع لو تحدّثت الصفحة
+    const sent = (from, mail) => {
+      setMode("sent"); mailTo = mail; const box = $("[data-sent-text]"), b = document.createElement("bdi"); b.textContent = mail; b.dir = "ltr";
+      box.textContent = tr(from === "signup" ? "أرسلنا رابط التأكيد إلى" : "إذا كان هذا البريد مسجّلاً لدينا، فستجد فيه رابطاً لاختيار كلمة مرور جديدة:") + " "; box.append(b, ". " + tr("إن لم تجده فابحث في البريد غير المرغوب."));
+      again.hidden = from !== "signup"; forgotAgain.hidden = from === "signup"; box.dataset.from = from;
+      (from === "signup" ? mailCool : forgotCool).use((from === "signup" ? "mail:" : "forgot:") + mail.toLowerCase());
+      ss.set("qissa:sent", JSON.stringify({ from, mail, at: Date.now() }));
+      $("[data-sent-title]").focus({ preventScroll: true }); root.scrollIntoView({ block: "start" });
+    };
     const sentTo = (x) => tr("أرسلنا رسالة التأكيد إلى") + " \u2066" + x + "\u2069. " + tr("افتحها واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.");
-    const forgotCool = cool("forgot", null, "");
+    const forgotCool = cool("forgot", forgotAgain.querySelector("a"), "يمكنك طلب رسالة جديدة بعد");
+    $("[data-edit-mail]").addEventListener("click", (e) => { e.preventDefault(); setMode($("[data-sent-text]").dataset.from); const i = $("form").email; i.value = mailTo; i.focus(); i.select(); });
     $("form").email.addEventListener("input", () => { again.hidden = true; });
     let sending = false;
     again.querySelector("a").addEventListener("click", async (e) => {
@@ -110,14 +135,23 @@
       const { error } = await sb.auth.resend({ type: "signup", email: mailTo, options: { emailRedirectTo: location.origin + home } }).catch((er) => ({ error: er }));
       sending = false;
       if (!error) mailCool.hit(); else if (secs(error) || error.status === 429) mailCool.hold(secs(error) || 60);
-      msg(error ? why(error) : sentTo(mailTo), !!error);
+      msg(error ? why(error) : mode === "sent" ? tr("أرسلنا رسالة جديدة.") : sentTo(mailTo), !!error);
     });
-    sb.auth.getSession().then(({ data }) => { if (data.session) location.replace(home); });
+    forgotAgain.querySelector("a").addEventListener("click", async (e) => {
+      e.preventDefault(); if (sending || forgotCool.left() || !mailTo) return; sending = true;
+      const { error } = await sb.auth.resetPasswordForEmail(mailTo, { redirectTo: location.origin + home }).catch((er) => ({ error: er }));
+      sending = false;
+      if (!error) forgotCool.hit(); else if (secs(error) || error.status === 429) forgotCool.hold(secs(error) || 60);
+      msg(error ? why(error) : tr("أرسلنا رسالة جديدة."), !!error);
+    });
+    { let o = null; try { o = JSON.parse(was || "null"); } catch (e) {} if (o && o.mail && !came && Date.now() - o.at < 36e5 && !location.hash) sent(o.from, o.mail); }
+    sb.auth.getSession().then(({ data }) => { if (data.session) go(); });
     const rem = $("[data-remember]");
     if (rem) rem.checked = remembered();
     const useRemember = () => { if (!rem) return; try { if (rem.checked) localStorage.removeItem("qissa:remember"); else localStorage.setItem("qissa:remember", "0"); } catch (e) {} sb = mk(); };
     $("[data-google]").addEventListener("click", async () => {
       useRemember();
+      ss.set("qissa:go", "1");
       const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + home } });
       if (error) msg(tr("تعذّر فتح جوجل. حاول مرة أخرى."), true);
     });
@@ -125,9 +159,10 @@
       e.preventDefault();
       const f = e.target, email = f.email.value.trim(), password = f.password.value;
       again.hidden = true;
-      if (mode === "signup" && f.name.value.trim().length < 2) return msg(tr("اكتب اسمك."), true);
-      if (!okMail(email)) return msg(tr("اكتب بريدك الإلكتروني بشكل صحيح."), true);
-      if (mode === "login" && !password) return msg(tr("اكتب كلمة المرور."), true);
+      if (mode === "signup" && f.name.value.trim().length < 2) return nope(f.name, "اكتب اسمك.");
+      if (!okMail(email)) return nope(f.email, "اكتب بريدك الإلكتروني بشكل صحيح.");
+      if (mode === "login" && !password) return nope(f.password, "اكتب كلمة المرور.");
+      if (mode === "signup" && password.length < 8) return nope(f.password, "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.");
       const btn = $("[data-submit]"); btn.disabled = true; msg(""); useRemember();
       try {
         if (mode === "forgot") {
@@ -135,23 +170,21 @@
           if (forgotCool.left()) { msg(tr("يمكنك طلب رسالة جديدة بعد") + " " + mmss(forgotCool.left()), true); return; }
           const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + home });
           if (error) { if (secs(error)) forgotCool.hold(secs(error)); } else forgotCool.hit();
-          msg(error ? why(error) : tr("إذا كان هذا البريد مسجّلاً لدينا، فستصلك رسالة فيها رابط لاختيار كلمة مرور جديدة."), !!error);
+          if (error) msg(why(error), true); else sent("forgot", email);
         } else if (mode === "signup") {
-          if (password.length < 8) { msg(tr("يجب أن تكون كلمة المرور 8 أحرف أو أكثر."), true); return; }
           const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: f.name.value.trim(), lang: document.documentElement.lang === "en" ? "en" : "ar" }, emailRedirectTo: location.origin + home } });
           if (error) { msg(why(error), true); return; }
           // إيميل مسجّل من قبل: Supabase يرجّع نجاح بدون هوية وما يرسل شي
           if (data.user && data.user.identities && !data.user.identities.length) { setMode("login"); msg(tr("هذا البريد مسجّل لدينا. سجّل الدخول، أو اضغط «نسيت كلمة المرور؟»."), true); return; }
-          if (data.session) { location.replace(home); return; }
-          mailTo = email; mailCool.use("mail:" + email.toLowerCase()); mailCool.hit(); again.hidden = false;
-          msg(sentTo(email));
+          if (data.session) { go(); return; }
+          mailTo = email; mailCool.use("mail:" + email.toLowerCase()); mailCool.hit(); sent("signup", email);
         } else {
           const { error } = await sb.auth.signInWithPassword({ email, password });
           if (error) {
             if (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message || "")) { mailTo = email; mailCool.use("mail:" + email.toLowerCase()); again.hidden = false; }
             msg(why(error, "البريد الإلكتروني أو كلمة المرور غير صحيحة."), true); return;
           }
-          location.replace(home);
+          go();
         }
       } catch (er) { msg(why(er), true); } finally { btn.disabled = false; }
     });
@@ -164,11 +197,16 @@
       if (gone) return; gone = true;
       try { if (sb) await Promise.race([sb.auth.signOut({ scope: "local" }), wait(4000)]); } catch (er) {}
       // لو الشبكة طاحت، نمسح الدخول من المتصفح بكل الحالات
-      [() => localStorage, () => sessionStorage].forEach((g) => { try { const S = g(); Object.keys(S).filter((k) => /^sb-.+-auth-token/.test(k) || /^qissa:(m|cool|otp|recovery)/.test(k)).forEach((k) => S.removeItem(k)); } catch (er) {} });
+      [() => localStorage, () => sessionStorage].forEach((g) => { try { const S = g(); Object.keys(S).filter((k) => /^sb-.+-auth-token/.test(k) || /^qissa:(m|cool|otp|recovery|go|sent)/.test(k)).forEach((k) => S.removeItem(k)); } catch (er) {} });
       location.replace(P + "/");
     };
     window.qissaLogout = leave;
-    root.querySelectorAll("[data-logout],[data-cancel]").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); leave(); }));
+    root.querySelectorAll("[data-logout],[data-cancel]").forEach((c) => c.addEventListener("click", (e) => {
+      e.preventDefault(); const f = c.hasAttribute("data-cancel") && c.closest("[data-step]").querySelector("form");
+      // كتب شي في الخانات: نسأله أول
+      if (f && !c.dataset.sure && [...f.elements].some((x) => x.matches(".mfi") && x.value.trim() && x.value !== (x.dataset.was || ""))) { c.dataset.sure = "1"; msg(tr("ستفقد ما كتبته. اضغط مرة أخرى للخروج."), true); setTimeout(() => { delete c.dataset.sure; }, 8000); return; }
+      leave();
+    }));
     window.addEventListener("hashchange", () => { if (location.hash === "#out") leave(); });
     ready();
     if (location.hash === "#out") {
@@ -235,13 +273,13 @@
         pf0.addEventListener("submit", async (e) => {
           e.preventDefault();
           const a = pf0.p1.value, b = pf0.p2.value;
-          if (a.length < 8) return msg(tr("يجب أن تكون كلمة المرور 8 أحرف أو أكثر."), true);
-          if (a !== b) return msg(tr("كلمتا المرور غير متطابقتين."), true);
-          const btn = pf0.querySelector("button"); btn.disabled = true;
+          if (a.length < 8) return nope(pf0.p1, "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.");
+          if (a !== b) return nope(pf0.p2, "كلمتا المرور غير متطابقتين.");
+          const btn = pf0.querySelector("[type=submit]"); btn.disabled = true;
           const { error } = await sb.auth.updateUser({ password: a, data: { must_change_password: false } });
           btn.disabled = false;
           if (error) { msg(why(error), true); return; }
-          ss.del("qissa:recovery");
+          ss.del("qissa:recovery"); ss.set("qissa:go", "1");
           await log(recovery ? "password_reset" : "password_set", {}).catch(() => {});
           history.replaceState(null, "", location.pathname); location.reload();
         });
@@ -256,7 +294,6 @@
       const prov = (u.app_metadata && u.app_metadata.provider) || "email";
       // +973 أو 00973 أو مسافات: كلها تصير ٨ أرقام
       const ph8 = (x) => { const d = en(x).replace(/\D/g, "").replace(/^00/, ""); return d.length > 8 ? d.replace(/^973/, "") : d; };
-      const nope = (i, t) => { msg(tr(t), true); if (i) { i.setAttribute("aria-invalid", "true"); i.addEventListener("input", () => i.removeAttribute("aria-invalid"), { once: true }); i.focus(); } };
       const read = (f) => {
         const phone = ph8(f.phone.value), cr = normCR(f.cr.value), company = f.company.value.trim();
         if (f.name && !f.name.value.trim()) return nope(f.name, "اكتب اسمك.");
@@ -265,7 +302,7 @@
         if (company.length < 2) return nope(f.company, "اكتب اسم المنشأة.");
         if (!okCR(cr)) return nope(f.cr, "اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1.");
         f.cr.value = cr;
-        if (!/^[36]\d{7}$/.test(phone)) return nope(f.phone, "اكتب رقم هاتف نقال بحريني من 8 أرقام يبدأ بـ3 أو 6. إذا لم يكن لديك رقم بحريني، فراسلنا على واتساب.");
+        if (!/^[36]\d{7}$/.test(phone)) return nope(f.phone, "اكتب رقم هاتف نقال بحريني من 8 أرقام يبدأ بـ3 أو 6. إذا لم يكن لديك رقم بحريني، فكلّمنا واتساب.");
         f.phone.value = phone;
         return { company_name: company, cr_number: cr, phone: "+973" + phone, _kind: kind };
       };
@@ -345,6 +382,7 @@
         f.company.value = (q && q.company_name) || ""; f.cr.value = (q && q.cr_number) || "";
         f.phone.value = q && q.phone ? q.phone.replace(/^\+973/, "") : "";
         const k = f.querySelector(`[name=kind][value="${kindOf()}"]`); if (k) k.checked = true;
+        [...f.elements].forEach((x) => { x.dataset.was = x.value; });
       };
       if (!p || !p.phone || !p.company_name || !p.cr_number || !kindOf() || !verified(p.phone)) {
         show("phone");
@@ -356,12 +394,12 @@
           if (error) throw error;
           keep(row);
           await log("signup_complete", { company: v.company_name, cr: v.cr_number, type: kind }).catch(() => {});
-          location.reload(); return true;
+          ss.set("qissa:go", "1"); location.reload(); return true;
         });
         return;
       }
       const pf = $("[data-profile-form]"); wire(pf, "profile");
-      const me = () => { $("[data-me]").textContent = [p.full_name, kindName(), p.company_name, p.cr_number].filter(Boolean).join(" · "); };
+      const me = () => { const b = $("[data-me]"); b.textContent = ""; [p.full_name, kindName(), p.company_name, p.cr_number].filter(Boolean).forEach((x, i) => { const d = document.createElement("bdi"); if (x === p.cr_number) d.dir = "ltr"; d.textContent = x; b.append(i ? " · " : "", d); }); };
       const openProfile = () => { closeCode(pf); fill(pf, p); show("profile"); msg(""); restore(pf); };
       // وصلت النسخة الجديدة والملف مفتوح: نحدّث الخانات اللي ما لمسها
       refill = (old) => { me(); [["name", "full_name"], ["company", "company_name"], ["cr", "cr_number"]].forEach(([n, k]) => { if (pf[n].value === (old[k] || "")) pf[n].value = p[k] || ""; }); if (pf.phone.value === String(old.phone || "").replace(/^\+973/, "")) pf.phone.value = String(p.phone || "").replace(/^\+973/, ""); };
@@ -381,8 +419,11 @@
       });
       $("[data-hello]").textContent = name ? tr("مرحباً") + " " + name.split(" ")[0] : tr("مرحباً");
       me();
+      const seen = sb.from("member_profiles").update({ last_seen: new Date().toISOString() }).eq("id", u.id).then(() => {}, () => {}); // بدون then ما ينرسل الطلب
+      // توّه داخل: على طول لـ«خدماتي». واللي فتح «حسابي» من القائمة يشوف حسابه
+      const go = (ss.get("qissa:go") || claim) && !/^#profile/.test(location.hash) && !(pw && pw.form === "profile" && !pw.shut && live(pw)); ss.del("qissa:go");
+      if (go) { await Promise.race([Promise.all([seen, fresh.catch(() => {})]), wait(2500)]); location.replace(root.dataset.svc); return; }
       show("home");
-      sb.from("member_profiles").update({ last_seen: new Date().toISOString() }).eq("id", u.id).then(() => {}, () => {}); // بدون then ما ينرسل الطلب
     })().catch(failed);
   }
 })();
