@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cdgxcjopvtbzhskizpnl.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.google.com; form-action 'self' https://qissa-team.qissa-clearance.workers.dev https://wa.me; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cdgxcjopvtbzhskizpnl.supabase.co; frame-src https://www.google.com; form-action 'self' https://qissa-team.qissa-clearance.workers.dev https://wa.me; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="facebook-domain-verification" content="bu4xl1va00he8e9znrv9tfwa9g3wci">
@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/hayyakum.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=86">
+<link rel="stylesheet" href="/assets/css/style.css?v=95">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__qissaReady)document.documentElement.classList.remove("js")},2500)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://qissabusiness.com/#business","identifier":{"@type":"PropertyValue","propertyID":"Bahrain CR","value":"172906-4"},"name":"Qissa Business Services","alternateName":["قصة لخدمات الأعمال","Qissa Clearance","قصة للتخليص"],"url":"https://qissabusiness.com","logo":"https://qissabusiness.com/assets/img/qissa-logo.png","image":"https://qissabusiness.com/assets/img/og-en.png","description":"A free account with Qissa Business Services.","areaServed":{"@type":"Country","name":"Bahrain"},"email":"info@qissabusiness.com","telephone":"+97338177593","knowsLanguage":["ar","en"],"sameAs":["https://www.instagram.com/qissabusiness/","https://www.linkedin.com/company/qissabusiness/","https://maps.google.com/?cid=16254044247856478557","https://www.bayt.com/en/company/qissa-clearance-2335036/"],"foundingDate":"2018-02-01","founder":{"@type":"Person","name":"Husain Alaraibi","alternateName":"حسين العريبي","jobTitle":"CEO"},"hasMap":"https://www.google.com/maps/dir/?api=1&destination=26.1884538,50.506003&destination_place_id=ChIJiXg_AACxST4RXXn3NCD3keE","address":{"@type":"PostalAddress","streetAddress":"Office 51, Building 2791, Road 5764, Block 457","addressLocality":"Bu Quwah","addressCountry":"BH"},"geo":{"@type":"GeoCoordinates","latitude":26.1884538,"longitude":50.506003},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"16:00"}]}</script>
 </head>
@@ -46,57 +46,75 @@
       <button class="burger" data-burger aria-label="Main menu" aria-expanded="false" aria-controls="site-nav"><svg class="ic ic--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="ic ic--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
-</header><main id="main"><section class="mm" data-members="account">
+</header><main id="main"><script>if(/[?&]password=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);window.qissaFail=function(){if(window.qissaReady)return;document.querySelectorAll("[data-fail]").forEach(function(x){x.hidden=false});document.querySelectorAll("[data-busy]").forEach(function(x){x.hidden=true})};window.qissaHold=function(){if(!window.qissaReady)document.querySelectorAll("[data-msg]").forEach(function(x){x.textContent="The page is still loading. Try again in a few seconds."});return false};setTimeout(window.qissaFail,20000)</script><noscript><style>[data-members]{display:none}</style><p class="wrap" style="padding-block:130px 60px;font-size:18px">This page needs JavaScript turned on in your browser. Or message us on WhatsApp: <a href="https://wa.me/97338177593" dir="ltr">38177593</a></p></noscript><section class="mm" data-members="account" data-svc="/my-services/en/">
   <div class="mcard" data-step="phone" hidden>
-    <div class="msteps"><i class="on"></i><i class="on"></i></div>
-    <h1>One last step</h1>
-    <form data-phone-form novalidate><span class="mfl">Business type</span><div class="mkind" role="radiogroup" aria-label="Business type"><label><input type="radio" name="kind" value="est" required><span>Sole proprietorship</span></label><label><input type="radio" name="kind" value="co"><span>Company</span></label></div>
+    <div class="msteps"><i class="on"></i><i class="on"></i><b>Step 2 of 2</b></div>
+    <h1>One last step</h1><p class="msub mwhy">We ask for your CR number so it appears with your business name on your reports, and your phone number to confirm it is yours and contact you about your account. All fields are required. Details are in our <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+    <p class="msub2" data-acct></p><form data-phone-form method="post" onsubmit="return qissaHold()" novalidate><span class="mfl">Business type</span><div class="mkind" role="radiogroup" aria-label="Business type"><label><input type="radio" name="kind" value="est" required><span>Sole proprietorship</span></label><label><input type="radio" name="kind" value="co"><span>Company</span></label></div>
     <label class="mfl" for="m-company">Business name</label><input class="mfi" id="m-company" name="company" autocomplete="organization" required>
     <label class="mfl" for="m-cr">CR number</label><input class="mfi" id="m-cr" name="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required>
-    <label class="mfl" for="m-phone">Phone number</label>
-    <div class="mphone"><span>+973</span><input class="mfi" id="m-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required></div>
-    <div class="motp" data-otp hidden><label class="mfl" for="m-code">Verification code</label><input class="mfi mcode" id="m-code" name="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
-    <p class="mnote2">We sent a 6-digit code by SMS to your phone. <a href="#" data-resend>Resend the code</a></p></div>
+    <label class="mfl" for="m-phone">Mobile number</label>
+    <div class="mphone"><span>+973</span><input class="mfi" id="m-phone" name="phone" inputmode="numeric" autocomplete="tel-national" required></div>
+    <div class="motp" data-otp hidden><label class="mfl" for="m-code">Verification code</label><input class="mfi mcode" id="m-code" name="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••">
+    <p class="mnote2">We sent a 6-digit code by SMS to your phone. Didn’t get it? <a href="#" data-resend>Send a new code</a></p></div>
+    <div data-consent hidden><label class="mrem mck"><input type="checkbox" name="agree"><span>I agree to the <a href="/en/terms/" target="_blank" rel="noopener">terms of use</a> and to my data being processed under the <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.</span></label><label class="mrem mck"><input type="checkbox" name="marketing"><span>I agree to receive messages about Qissa’s services (optional).</span></label></div>
     <button class="mbtn" type="submit">Continue</button></form>
     <p class="mmsg" data-msg role="status"></p>
-    <p class="mnote"><a href="#" data-cancel>Cancel</a></p>
-    <a class="mhelp" href="https://wa.me/97338177593?text=Hi%2C%20I%20had%20a%20problem%20signing%20up%20on%20the%20Qissa%20website." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg><span>Having trouble? Message us on WhatsApp</span></a>
+    <p class="mnote"><a href="#" data-cancel>Sign out</a></p>
+    <a class="mhelp" href="https://wa.me/97338177593?text=Hi%2C%20I%20had%20a%20problem%20signing%20up%20on%20the%20Qissa%20website." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg><span>Having trouble? Chat on WhatsApp</span></a>
   </div>
   <div class="mcard" data-step="password" hidden>
-    <h1>Choose a new password</h1><p class="msub2" style="color:var(--navy)">Your account was created by the Qissa team. Choose your own password to continue.</p>
-    <form data-pass-form novalidate><label class="mfl" for="np1">New password</label><input class="mfi" id="np1" name="p1" type="password" autocomplete="new-password" minlength="8" required dir="ltr">
-    <label class="mfl" for="np2">Type it again</label><input class="mfi" id="np2" name="p2" type="password" autocomplete="new-password" minlength="8" required dir="ltr">
+    <h1>Choose a new password</h1><p class="msub2" style="color:var(--navy)" data-pass-sub data-recovery="Choose a new password for your account.">Your account was created by the Qissa team. Choose your own password to continue.</p>
+    <p class="msub2" data-acct></p><form data-pass-form method="post" onsubmit="return qissaHold()" novalidate><label class="mfl" for="np1">New password</label><div class="mpw"><input class="mfi" type="password" dir="ltr" id="np1" name="p1" autocomplete="new-password" required minlength="8"><button class="meye" type="button" data-eye aria-pressed="false" aria-label="Show password"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9.9 5.8A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.3M6.3 7.4A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-.9"/></svg></button></div><p class="mhint">8 characters or more.</p>
+    <label class="mfl" for="np2">Type it again</label><div class="mpw"><input class="mfi" type="password" dir="ltr" id="np2" name="p2" autocomplete="new-password" required minlength="8"><button class="meye" type="button" data-eye aria-pressed="false" aria-label="Show password"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9.9 5.8A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.3M6.3 7.4A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-.9"/></svg></button></div>
     <button class="mbtn" type="submit">Save</button></form>
     <p class="mmsg" data-msg role="status"></p>
-    <a class="mhelp" href="https://wa.me/97338177593?text=Hi%2C%20I%20had%20a%20problem%20signing%20up%20on%20the%20Qissa%20website." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg><span>Having trouble? Message us on WhatsApp</span></a>
+    <p class="mnote"><a href="#" data-cancel>Sign out</a></p>
+    <a class="mhelp" href="https://wa.me/97338177593?text=Hi%2C%20I%20had%20a%20problem%20signing%20up%20on%20the%20Qissa%20website." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg><span>Having trouble? Chat on WhatsApp</span></a>
+  </div>
+  <div class="mcard" data-step="consent" hidden>
+    <h1>Before you continue</h1><p class="msub">We have added terms of use and updated our privacy policy. We need your agreement once so you can keep using your account.</p>
+    <p class="msub2" data-acct></p><form data-consent-form method="post" onsubmit="return qissaHold()" novalidate><label class="mrem mck"><input type="checkbox" name="agree"><span>I agree to the <a href="/en/terms/" target="_blank" rel="noopener">terms of use</a> and to my data being processed under the <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.</span></label><label class="mrem mck"><input type="checkbox" name="marketing"><span>I agree to receive messages about Qissa’s services (optional).</span></label>
+    <button class="mbtn" type="submit">Continue</button></form>
+    <p class="mmsg" data-msg role="status"></p>
+    <p class="mnote"><a href="#" data-cancel>Sign out</a></p>
+    <p class="mnote mdel"><a href="https://wa.me/97338177593?text=Hello%2C%20please%20delete%20my%20Qissa%20website%20account%20and%20its%20data.%20My%20registered%20email%3A" target="_blank" rel="noopener">Request account deletion</a></p>
+    <a class="mhelp" href="https://wa.me/97338177593?text=Hi%2C%20I%20had%20a%20problem%20signing%20up%20on%20the%20Qissa%20website." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg><span>Having trouble? Chat on WhatsApp</span></a>
+  </div>
+  <div class="mcard" data-step="switch" hidden>
+    <h1>A different account</h1><p class="msub" data-switch-text></p>
+    <button class="mbtn" type="button" data-stay>Stay in my account</button>
+    <p class="mnote"><a href="#" data-switch>Sign in to the other account</a></p>
   </div>
   <div class="mem" data-step="home" hidden>
     <h1 data-hello>Hello</h1><p class="msub2" data-me></p>
     <div class="mgrid">
-      <a class="mtile" href="/tajruba/en/"><b>Members services</b><span>Worker calculators, and your workers’ visas with reminders.</span></a>
-      <a class="mtile" href="#profile" data-open-profile><b>My profile</b><span>Company name, CR number and phone.</span></a>
-      <a class="mtile" href="#" data-logout><b>Sign out</b><span>You can sign back in anytime.</span></a>
+      <a class="mtile mtile--main" href="/my-services/en/"><div><b>My services</b><span>Worker calculators, and your workers’ visa dates.</span></div><svg class="ic ic--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      <a class="mtile mtile--side" href="#profile" data-open-profile><b>My profile</b><span>Company name, CR number and phone.</span></a>
+      <a class="mtile mtile--side mtile--out" href="#" data-logout><b>Sign out</b><span>You can sign back in anytime.</span></a>
     </div>
   </div>
   <div class="mcard" data-step="profile" hidden>
     <h1>My profile</h1>
-    <form data-profile-form novalidate><label class="mfl" for="p-name">Name</label><input class="mfi" id="p-name" name="name" autocomplete="name" required>
+    <form data-profile-form method="post" onsubmit="return qissaHold()" novalidate><label class="mfl" for="p-name">Name</label><input class="mfi" id="p-name" name="name" autocomplete="name" required>
     <span class="mfl">Business type</span><div class="mkind" role="radiogroup" aria-label="Business type"><label><input type="radio" name="kind" value="est" required><span>Sole proprietorship</span></label><label><input type="radio" name="kind" value="co"><span>Company</span></label></div>
     <label class="mfl" for="p-company">Business name</label><input class="mfi" id="p-company" name="company" autocomplete="organization" required>
     <label class="mfl" for="p-cr">CR number</label><input class="mfi" id="p-cr" name="cr" dir="ltr" inputmode="numeric" placeholder="123456-1" required>
-    <label class="mfl" for="p-phone">Phone number</label>
-    <div class="mphone"><span>+973</span><input class="mfi" id="p-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required></div>
-    <div class="motp" data-otp hidden><label class="mfl" for="p-code">Verification code</label><input class="mfi mcode" id="p-code" name="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
-    <p class="mnote2">We sent a 6-digit code by SMS to your phone. <a href="#" data-resend>Resend the code</a></p></div>
+    <label class="mfl" for="p-phone">Mobile number</label>
+    <div class="mphone"><span>+973</span><input class="mfi" id="p-phone" name="phone" inputmode="numeric" autocomplete="tel-national" required></div>
+    <div class="motp" data-otp hidden><label class="mfl" for="p-code">Verification code</label><input class="mfi mcode" id="p-code" name="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••">
+    <p class="mnote2">We sent a 6-digit code by SMS to your phone. Didn’t get it? <a href="#" data-resend>Send a new code</a></p></div>
+    <label class="mrem mck"><input type="checkbox" name="marketing"><span>I agree to receive messages about Qissa’s services (optional).</span></label>
     <button class="mbtn" type="submit">Save</button></form>
     <p class="mmsg" data-msg role="status"></p>
     <p class="mnote"><a href="#" data-back>Back</a></p>
+    <p class="mnote mdel"><a href="https://wa.me/97338177593?text=Hello%2C%20please%20delete%20my%20Qissa%20website%20account%20and%20its%20data.%20My%20registered%20email%3A" target="_blank" rel="noopener">Request account deletion</a></p>
   </div>
-  <div data-step="loading"><span class="mspin" aria-hidden="true"></span><p class="mtip" data-tips='["Getting your account ready…","Handling company paperwork in Bahrain since 2018.","More than 800 projects set up with us.","A professional office with the Ministry of Industry and Commerce.","Qissa Business Services, closer to you."]' aria-live="polite">Getting your account ready…</p><p class="mmsg" data-msg role="status"></p></div>
+  <div data-step="loading"><div data-fail hidden><p class="mtip" role="alert">Couldn’t load the page. Check your internet and try again.</p><button class="mbtn" type="button" onclick="location.reload()">Try again</button></div><span class="mspin" data-busy aria-hidden="true"></span><p class="mtip" data-busy data-tips='["Getting your account ready…","Handling company paperwork in Bahrain since 2018.","More than 800 projects set up with us.","A professional office with the Ministry of Industry and Commerce.","Qissa Business Services, closer to you."]' aria-live="polite">Getting your account ready…</p><p class="mmsg" data-msg role="status"></p></div>
 </section></main><footer class="ftr">
   <div class="wrap ftr__grid">
     <div class="ftr__brand">
-      <img class="ftr__logo" src="/assets/img/qissa-logo.png?v=3" alt="Qissa Business Services" width="120" height="150" loading="lazy">
+      <img class="ftr__logo" src="/assets/img/qissa-logo-s.png" alt="Qissa Business Services" width="120" height="150" loading="lazy">
       <p>Closer to you. A professional office with the Ministry of Industry and Commerce for company formation and government services in Bahrain.</p>
       <p class="ftr__facts">قصة لخدمات الأعمال - Qissa Business Services · Since 2018 · 800+ projects</p>
       <p class="ftr__facts">CR No. <span dir="ltr">172906-4</span></p>
@@ -127,11 +145,12 @@
   </div>
   <div class="wrap ftr__bottom">
     <p>© 2026 Qissa Business Services. All rights reserved.</p>
-    <p class="ftr__legal"><a href="/en/privacy/">Privacy policy</a></p>
+    <p class="ftr__legal"><a href="/en/privacy/">Privacy policy</a><a href="/en/terms/">Terms of use</a></p>
   </div>
 </footer>
-<a class="fab" href="https://wa.me/97338177593?text=Hello%2C%20I%20have%20a%20question%20about%20Qissa%20Business%20Services%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a><script>window.QISSA_MEMBERS={"url":"https://cdgxcjopvtbzhskizpnl.supabase.co","anon":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNkZ3hjam9wdnRiemhza2l6cG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI1ODQsImV4cCI6MjExMjI4ODU4NH0.Xg4XFcG29-MCA8g-VhNEy36VDyTxRjUJ07cvP9N5GFE","otp":true}</script><script src="/assets/js/supabase.js?v=2.121.0" defer></script><script src="/assets/js/members.js?v=86" defer></script><script src="/assets/js/gsap.min.js" defer></script>
+<a class="fab" href="https://wa.me/97338177593?text=Hello%2C%20I%20have%20a%20question%20about%20Qissa%20Business%20Services%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a><script>window.QISSA_MEMBERS={"url":"https://cdgxcjopvtbzhskizpnl.supabase.co","anon":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNkZ3hjam9wdnRiemhza2l6cG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTI1ODQsImV4cCI6MjExMjI4ODU4NH0.Xg4XFcG29-MCA8g-VhNEy36VDyTxRjUJ07cvP9N5GFE","otp":true}</script><script src="/assets/js/supabase.js?v=2.121.0" defer onerror="qissaFail()"></script><script src="/assets/js/members.js?v=95" defer onerror="qissaFail()"></script><script src="/assets/js/gsap.min.js" defer></script>
 <script src="/assets/js/ScrollTrigger.min.js" defer></script>
-<script src="/assets/js/main.js?v=86" defer></script>
+<script src="/assets/js/signin.js?v=95" defer></script>
+<script src="/assets/js/main.js?v=95" defer></script>
 </body>
 </html>
