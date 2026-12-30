@@ -11,7 +11,8 @@
   const D = {"وافق على شروط الاستخدام وسياسة الخصوصية لتكمل.": "Please agree to the terms of use and privacy policy to continue.", "أرسلنا رابط التأكيد إلى": "We sent the confirmation link to", "إن لم تجده فابحث في البريد غير المرغوب.": "If you can’t find it, check your spam folder.", "إذا كان هذا البريد مسجّلاً لدينا، فستجد فيه رابطاً لاختيار كلمة مرور جديدة:": "If this email is registered with us, you’ll find a link there to choose a new password:", "أرسلنا رسالة جديدة.": "We sent a new email.", "ستفقد ما كتبته. اضغط مرة أخرى للخروج.": "You’ll lose what you typed. Tap again to sign out.", "يمكنك المحاولة مرة أخرى بعد": "You can try again in", "لحظة من فضلك…": "One moment…", "اكتب الرمز الذي أرسلناه إلى": "Enter the code we sent to", "اكتب رقم هاتف نقال بحريني من 8 أرقام يبدأ بـ3 أو 6. إذا لم يكن لديك رقم بحريني، فكلّمنا واتساب.": "Enter an 8-digit Bahraini mobile number starting with 3 or 6. If you don’t have one, message us on WhatsApp.", "أرسلنا رسالة التأكيد إلى": "We sent the confirmation email to", "افتحها واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "Open it and tap the link to continue. If you can’t find it, check your spam folder.", "أنت داخل بحساب": "You’re signed in as", "هذا الرابط يفتح حساباً آخر:": "This link opens a different account:", "وأنت داخل الآن بحساب": "You’re currently signed in as", "تأكيد الرمز": "Confirm code", "إرسال الرابط": "Send the link", "اكتب بريدك الإلكتروني بشكل صحيح.": "Enter a valid email address.", "اكتب كلمة المرور.": "Enter your password.", "لم تؤكد بريدك بعد. افتح رسالة التأكيد واضغط الرابط، أو اطلب رسالة جديدة من الزر أدناه.": "You haven’t confirmed your email yet. Open the confirmation email and tap the link, or request a new one below.", "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.": "Too many attempts. Please wait a little and try again.", "وصلنا الحد الأقصى للرسائل في هذه الساعة. سجّل بحساب جوجل الآن، أو حاول بعد ساعة.": "We’ve reached the email limit for this hour. Continue with Google now, or try again in an hour.", "تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t connect. Check your internet and try again.", "الخدمة متوقفة مؤقتاً. حاول بعد دقائق.": "The service is temporarily unavailable. Try again in a few minutes.", "كلمة المرور ضعيفة. اختر كلمة أطول فيها حروف وأرقام.": "That password is too weak. Choose a longer one with letters and numbers.", "اختر كلمة مرور تختلف عن القديمة.": "Choose a password different from the old one.", "إذا كان هذا البريد مسجّلاً لدينا، فستصلك رسالة فيها رابط لاختيار كلمة مرور جديدة.": "If this email is registered with us, you’ll receive a link to choose a new password.", "انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو اطلب رابطاً جديداً.": "This link has expired or was already used. Sign in, or request a new link.", "لم يكتمل الدخول بحساب جوجل. حاول مرة أخرى.": "Google sign-in wasn’t completed. Please try again.", "يمكنك طلب رسالة جديدة بعد": "You can request a new one in", "يمكنك طلب رمز جديد بعد": "You can request a new code in", "تعذّر تحميل حسابك. تأكد من الإنترنت ثم حاول مرة أخرى.": "Couldn’t load your account. Check your internet and try again.", "اكتب رقم السجل وبعده شرطة ورقم الفرع، مثل 123456-1.": "Enter the CR number, a dash, then the branch number, e.g. 123456-1.", "اختر نوع المنشأة: مؤسسة فردية أو شركة.": "Choose the business type: sole proprietorship or company.", "اكتب اسم المنشأة.": "Enter the business name.", "مؤسسة فردية": "Sole proprietorship", "شركة": "Company", "التسجيل يبدأ قريباً.": "Sign up is coming soon.", "إنشاء الحساب": "Create account", "تسجيل الدخول": "Sign in", "تعذّر فتح جوجل. حاول مرة أخرى.": "Couldn't open Google. Please try again.", "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.": "Password must be at least 8 characters.", "هذا البريد مسجّل لدينا. سجّل الدخول، أو اضغط «نسيت كلمة المرور؟».": "This email is already registered. Sign in, or tap “Forgot password?”.", "حدث خطأ. حاول مرة أخرى.": "Something went wrong. Please try again.", "أرسلنا لك رسالة تأكيد. افتح بريدك واضغط الرابط لتكمل. وإن لم تجدها فابحث في البريد غير المرغوب.": "We sent you a confirmation email. Open it and tap the link to continue. If you can’t find it, check your spam folder.", "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Wrong email or password.", "اكتب اسمك.": "Enter your name.", "اكتب اسم الشركة.": "Enter the company name.", "اكتب رقم السجل مثل 123456-1.": "Enter the CR number, like 123456-1.", "اكتب رقم هاتف بحريني من 8 أرقام.": "Enter an 8-digit Bahraini number.", "تم الحفظ.": "Saved.", "مرحباً": "Hello", "اكتب الرمز المكوّن من 6 أرقام.": "Enter the 6-digit code.", "الرمز غير صحيح أو انتهت صلاحيته. حاول مرة أخرى.": "Wrong or expired code. Please try again.", "هذا الرقم مسجّل في حساب آخر.": "This number is already used by another account.", "انتظر دقيقة ثم حاول مرة أخرى.": "Please wait a minute and try again.", "تعذّر إرسال الرمز. حاول مرة أخرى.": "Couldn't send the code. Please try again.", "أرسلنا الرمز إلى": "We sent the code to", "كلمتا المرور غير متطابقتين.": "The two passwords don't match."};
   // الموافقة تنحفظ في بيانات الحساب: رقم نسخة السياسة ووقتها، والتسويق بروحه (نفس تاريخ «آخر تحديث» في السياسة)
   const POLICY = "2026-12-30", CK = "qissa:consent";
-  const consentOf = (f) => { const at = new Date().toISOString(), k = !!f.marketing.checked; return { privacy_version: POLICY, privacy_at: at, marketing: k, marketing_at: at }; };
+  const consentOf = (f) => { const at = new Date().toISOString(), k = !!f.marketing.checked; return { privacy_version: POLICY, terms_version: POLICY, privacy_at: at, marketing: k, marketing_at: at }; };
+  const okd = (x) => !!x && x.privacy_version === POLICY && x.terms_version === POLICY;
   const tr = (a) => (EN && D[a]) || a;
   const cfg = window.QISSA_MEMBERS || {};
   const root = document.querySelector("[data-members]");
@@ -169,7 +170,7 @@
       if (mode === "login" && !password) return nope(f.password, "اكتب كلمة المرور.");
       if (mode === "signup" && password.length < 8) return nope(f.password, "يجب أن تكون كلمة المرور 8 أحرف أو أكثر.");
       if (mode === "signup" && !f.agree.checked) return nope(f.agree, "وافق على شروط الاستخدام وسياسة الخصوصية لتكمل.");
-      const btn = $("[data-submit]"); btn.disabled = true; msg(""); useRemember();
+      const btn = $("[data-submit]"); btn.disabled = true; msg(""); ss.del(CK); useRemember();
       try {
         if (mode === "forgot") {
           forgotCool.use("forgot:" + email.toLowerCase());
@@ -394,13 +395,16 @@
         [...f.elements].forEach((x) => { x.dataset.was = x.value; });
       };
       // وافق وقت التسجيل (بالإيميل في بيانات حسابه، وبجوجل في الصفحة)؟ وإلا نسأله هني
-      let agreed = u.user_metadata && u.user_metadata.privacy_version ? {} : null;
-      if (!agreed) { try { agreed = JSON.parse(ss.get(CK) || "null"); } catch (e) {} }
+      let agreed = okd(u.user_metadata) ? {} : null;
+      // وافق قبل ما يروح لجوجل: تنحفظ أول ما يرجع، حتى لو حسابه قديم. وترك خانة التسويق فاضية ما يلغي موافقة سابقة
+      { let c = null; try { c = JSON.parse(ss.get(CK) || "null"); } catch (e) {}
+        if (okd(c) && Date.now() - Date.parse(c.privacy_at) < 36e5) { if (!c.marketing && wantsMail()) { delete c.marketing; delete c.marketing_at; } try { await setMeta(c); agreed = {}; } catch (e) { agreed = c; } }
+        if (agreed) ss.del(CK); }
       if (!p || !p.phone || !p.company_name || !p.cr_number || !kindOf() || !verified(p.phone)) {
         show("phone");
         const f = $("[data-phone-form]"); f.querySelector("[data-consent]").hidden = !!agreed; fill(f, p); wire(f, "last"); restore(f);
         onSubmit(f, async (v) => {
-          const kind = v._kind; delete v._kind; await setMeta(Object.assign({ entity_type: kind }, agreed || consentOf(f))); ss.del(CK);
+          const kind = v._kind; delete v._kind; await setMeta(Object.assign({ entity_type: kind }, agreed || consentOf(f)));
           const row = Object.assign({ id: u.id, email: u.email, full_name: name, provider: prov }, v);
           const { error } = await sb.from("member_profiles").upsert(row);
           if (error) throw error;
@@ -410,6 +414,16 @@
         });
         return;
       }
+      // مشترك من قبل وما عندنا موافقته على هالنسخة: نسأله مرة وحدة
+      if (!agreed) {
+        show("consent"); const f = $("[data-consent-form]"); f.marketing.checked = wantsMail();
+        await new Promise((done) => f.addEventListener("submit", async (e) => {
+          e.preventDefault(); if (!f.agree.checked) return nope(f.agree, "وافق على شروط الاستخدام وسياسة الخصوصية لتكمل.");
+          const b = f.querySelector("[type=submit]"); b.disabled = true; msg("");
+          try { await setMeta(consentOf(f)); done(); } catch (er) { msg(why(er), true); } finally { b.disabled = false; }
+        }));
+        show("loading");
+      } else if (agreed.privacy_version) await setMeta(agreed).catch(() => {});
       const pf = $("[data-profile-form]"); wire(pf, "profile");
       const me = () => { const b = $("[data-me]"); b.textContent = ""; [p.full_name, kindName(), p.company_name, p.cr_number].filter(Boolean).forEach((x, i) => { const d = document.createElement("bdi"); if (x === p.cr_number) d.dir = "ltr"; d.textContent = x; b.append(i ? " · " : "", d); }); };
       const openProfile = () => { closeCode(pf); fill(pf, p); show("profile"); msg(""); restore(pf); };

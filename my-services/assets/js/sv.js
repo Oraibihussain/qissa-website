@@ -209,6 +209,7 @@ window.SVfirst=firstName;
 function syncName(){const n=document.querySelector('.signin.is-in span');if(n)n.textContent=firstName(ownerName())}
 let LASTK='';function render(){syncName();const k0=location.hash.slice(1),k=k0==='main'?LASTK:k0,x=Object.prototype.hasOwnProperty.call(TOOLS,k)?TOOLS[k]:null,root=$('#sv');
   if(k0==='main'&&root.children.length){const m=$('#main');if(m){m.tabIndex=-1;m.focus()}history.replaceState(null,'',location.pathname+(LASTK?'#'+LASTK:''));return}LASTK=k;
+  if(k==='visas'&&!window.SVV){root.innerHTML='<div class="sv-load"></div>';svFail();return}
   if(k==='visas'&&window.SVV){document.title='عمالي وتأشيراتهم | خدماتي';window.SVV(root);scrollTo({top:0});return}
   if(!x){root.innerHTML=hub();document.title='خدماتي | قصة لخدمات الأعمال';return}
   document.title=`${x.t} | خدماتي`;

@@ -209,7 +209,7 @@ export const t = {
     },
     footer: {
       about: "الأقرب لك. مكتب محترف لدى وزارة الصناعة والتجارة لتأسيس الشركات وتخليص معاملاتها في البحرين.",
-      facts: "قصة لخدمات الأعمال - Qissa Business Services · من ٢٠١٨ · أكثر من ٨٠٠ مشروع",
+      facts: "قصة لخدمات الأعمال - Qissa Business Services · من 2018 · أكثر من 800 مشروع",
       cr: "سجل تجاري رقم",
       links: "روابط",
       servicesT: "خدماتنا",
@@ -242,7 +242,7 @@ export const t = {
           "«قصة لخدمات الأعمال» مؤسسة بحرينية تساعد الشركات في تأسيسها ومتابعة معاملاتها الحكومية، ومقرها: مكتب 51، مبنى 2791، طريق 5764، مجمع 457، بو قوة، مملكة البحرين. ونحن المسؤولون عن هذا الموقع (qissabusiness.com) وعن البيانات المذكورة في هذه السياسة.",
         ] },
         { id: "site", h: "زيارة الموقع", body: [
-          "يمكنك تصفح صفحات خدماتنا بدون حساب. وفي الموقع أيضاً حساب مجاني للمشتركين يفتح لهم «خدماتي». لا توجد مدفوعات في الموقع.",
+          "يمكنك تصفح صفحات خدماتنا بدون حساب. وحاسبات «خدماتي» متاحة أيضاً بدون حساب، ويمكنك فتح حساب مجاني ليظهر اسم منشأتك في تقاريرك. لا توجد مدفوعات في الموقع.",
           "ومثل أي موقع على الإنترنت، قد يسجّل مزوّد الاستضافة تلقائياً بيانات تقنية عن الزيارة، مثل عنوان IP ونوع المتصفح ووقت الطلب، لتشغيل الموقع وحمايته.",
         ] },
         { id: "account", h: "حساب المشترك", body: [
@@ -252,7 +252,7 @@ export const t = {
             "اسم منشأتك ونوعها ورقم سجلها التجاري.",
             "طريقة دخولك (البريد الإلكتروني أو جوجل). إذا دخلت بجوجل، نستلم منها اسمك وبريدك وصورة حسابك إن وجدت، ولا نستلم كلمة مرور جوجل.",
             "سجل نشاط الحساب: تاريخ التسجيل وآخر دخول، وتعديلات بيانات الملف (القيمة قبل التعديل وبعده).",
-            "موافقاتك: نسخة هذه السياسة التي وافقت عليها ووقت الموافقة، واختيارك في رسائل الخدمات.",
+            "موافقاتك: نسخة هذه السياسة وشروط الاستخدام التي وافقت عليها ووقت الموافقة، واختيارك في الرسائل عن خدماتنا.",
             "بيانات تقنية يسجّلها مزوّد خدمة الدخول لحماية الحسابات، مثل عنوان IP ونوع المتصفح ووقت الدخول.",
           ] },
           "نستخدم هذه البيانات لفتح حسابك وحمايته، والتأكد من رقم هاتفك برمز في رسالة نصية، وإظهار اسم منشأتك في نتائجك، والتواصل معك بشأن حسابك. رقم السجل ورقم الهاتف مطلوبان لإكمال التسجيل، وبدونهما لا يُفتح الحساب.",
@@ -546,7 +546,7 @@ export const t = {
           "Qissa Business Services (قصة لخدمات الأعمال) is a Bahraini establishment that helps businesses set up and manage their government applications. Our office is at Office 51, Building 2791, Road 5764, Block 457, Bu Quwah, Kingdom of Bahrain. We are responsible for this website (qissabusiness.com) and for the information described in this policy.",
         ] },
         { id: "site", h: "Visiting the website", body: [
-          "You can browse our service pages without an account. The website also offers a free member account that opens “My services”. There are no payments on the website.",
+          "You can browse our service pages without an account. The “My services” calculators are also available without an account, and you can open a free account to show your business name on your reports. There are no payments on the website.",
           "Like any website, our hosting provider may automatically log technical details about each request, such as IP address, browser type and time, to run and protect the site.",
         ] },
         { id: "account", h: "Your member account", body: [
@@ -556,7 +556,7 @@ export const t = {
             "Your business name, type and commercial registration (CR) number.",
             "How you sign in (email or Google). If you use Google, we receive your name, email and profile picture if you have one. We do not receive your Google password.",
             "An activity record: when you signed up and last signed in, and changes to your profile details (the value before and after).",
-            "Your consents: the version of this policy you agreed to and when, and your choice about service messages.",
+            "Your consents: the version of this policy and the terms of use you agreed to and when, and your choice about messages on our services.",
             "Technical details logged by the sign-in provider to protect accounts, such as IP address, browser type and sign-in time.",
           ] },
           "We use this information to open and protect your account, confirm your phone number with a code by SMS, show your business name on your results, and contact you about your account. Your CR number and phone number are required to complete sign-up; without them the account cannot be opened.",

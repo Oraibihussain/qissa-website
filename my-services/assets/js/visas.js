@@ -32,12 +32,12 @@ const ic=k=>({help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1
 const svg=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ic(k)}</svg>`;
 const stOf=d=>d<0?['انتهت','r']:d<=30?['أقل من شهر','r']:d<=90?['أقل من 3 أشهر','w']:['سارية','ok'];
 /* ===== أول مرة: باسم منو وأي شركة ===== */
-function setup(){return`<div class="vw-setup sv-form"><h2>أولاً: باسم من نحفظ البيانات؟</h2><p class="sv-muted">تُحفظ بيانات عمالك على هذا الجهاز فقط. إذا غيّرت الجهاز أو مسحت بيانات المتصفح فستحتاج إلى إدخالها من جديد.</p>
+function setup(){return`${S._edit?'':guestBox()}<div class="vw-setup sv-form"><h2>أولاً: باسم من نحفظ البيانات؟</h2><p class="sv-muted">تُحفظ بيانات عمالك على هذا الجهاز فقط. إذا غيّرت الجهاز أو مسحت بيانات المتصفح فستحتاج إلى إدخالها من جديد.</p>
  <div class="sv-f"><label for="on">اسمك</label><input id="on" value="${esc(S.owner.n)}" autocomplete="name"></div>
  <div class="sv-f"><label for="oco">اسم الشركة أو المشروع</label><input id="oco" value="${esc(S.owner.co)}" autocomplete="organization"></div>
  <div class="sv-f"><label for="ocr">رقم السجل التجاري (إن وجد)</label><input id="ocr" dir="ltr" inputmode="numeric" placeholder="123456-1" value="${esc(S.owner.cr||'')}"></div>
  <p class="vw-err" id="oErr" hidden></p><div class="vw-row"><button class="btn btn--yellow" data-vw="setup">${S._edit?'احفظ':'متابعة'} ${svg('back')}</button>${S._edit?'<button type="button" class="btn vw-ghost" style="width:auto" data-vw="cancelOwner">إلغاء</button>':''}</div></div>`}
-function guestBox(){if(!QS.signedIn)return`<p class="vw-local" role="note">بدون تسجيل دخول، يرى قائمتك كل من يستخدم هذا المتصفح. <a href="/join/#login">تسجيل الدخول</a></p>`;const g=QS.guest.get();if(!g||QS.get('noguest')===g.w.map(w=>w.id).join())return'';return`<div class="vw-confirm"><div><b>وجدنا قائمة محفوظة على هذا الجهاز بدون تسجيل دخول (${QS.count(g.w.length,'worker')}). هل هي لك؟</b></div><button type="button" class="btn btn--yellow" data-vw="guestYes">نعم، أضفها إلى قائمتي</button><button type="button" class="vw-link" data-vw="guestNo">ليست لي</button></div>`}
+function guestBox(){const g=QS.guest.get(),n=QS.signedIn||!S||!S.owner.co||S._edit?'':`<p class="vw-local" role="note">بدون تسجيل دخول، يرى قائمتك كل من يستخدم هذا المتصفح.</p>`;if(!g)return n;return n+`<div class="vw-confirm"><div><b>وجدنا قائمة محفوظة على هذا الجهاز (${QS.count(g.w.length,'worker')}). هل هي لك؟</b></div><button type="button" class="btn btn--yellow" data-vw="guestYes">نعم، أضفها إلى قائمتي</button><button type="button" class="vw-link" data-vw="guestNo">ليست لي</button></div>`}
 /* ===== الصفحة ===== */
 function view(){const W=[...S.w].sort((a,b)=>left(a)-left(b)),exp=W.filter(w=>left(w)<0),soon=W.filter(w=>left(w)>=0&&left(w)<=30),q=W.filter(w=>left(w)>30&&left(w)<=90),cost=exp.concat(soon,q).reduce((s,w)=>s+renew(w),0);
  // الترتيب: لمن القائمة، ثم الملخص، ثم الإضافة والقائمة، ثم التذكير، ثم الكشف
@@ -92,8 +92,8 @@ document.addEventListener('click',e=>{if(!root||!document.body.contains(root))re
  if(a==='setup'){e.preventDefault();const n=$('#on').value.trim(),co=$('#oco').value.trim(),cr=normCR($('#ocr').value),er=$('#oErr');
   if(cr&&!/^\d{3,7}-[1-9]\d{0,2}$/.test(cr)){er.textContent='اكتب رقم السجل ثم شرطة ثم رقم الفرع، مثل 123456-1';er.hidden=false;return}if(n.length<2||co.length<2){er.textContent='اكتب اسمك واسم الشركة';er.hidden=false;return}
   sync();{const was=S._edit;S.owner={...S.owner,n,co,cr};delete S._edit;const ok=save();paint();if(ok&&was)toast('تم الحفظ')}const pill=document.querySelector('.signin.is-in span');if(pill)pill.textContent=(window.SVfirst||(x=>x.split(' ')[0]))(n);return}
- if(a==='guestYes'){const g=QS.guest.get();if(g){sync();const h=new Set(S.w.map(w=>w.id+''));S.w.push(...g.w.filter(w=>!h.has(w.id+'')));if(save())QS.guest.del()}paint();return}
- if(a==='guestNo'){{const g=QS.guest.get();g&&QS.set('noguest',g.w.map(w=>w.id).join())};paint();return}
+ if(a==='guestYes'){const g=QS.guest.get();if(g){sync();if(!S.owner.co)S.owner={...S.owner,...g.owner};const h=new Set(S.w.map(w=>w.id+''));S.w.push(...g.w.filter(w=>!h.has(w.id+'')));if(save())QS.guest.del()}paint();return}
+ if(a==='guestNo'){{const g=QS.guest.get();g&&QS.guest.skip(g)};paint();return}
  if(a==='det'){DET=!DET;const s=b.closest('.vw-plan');s.classList.toggle('is-open',DET);b.setAttribute('aria-expanded',DET);b.textContent=DET?'إخفاء التفاصيل':'اعرض التفاصيل: شهراً بشهر، وكل عامل';return}
  if(a==='pdf'){const off=()=>document.body.classList.remove('vw-print');document.body.classList.add('vw-print');addEventListener('afterprint',()=>setTimeout(off,300),{once:true});print();return}
  if(a==='share'){const P=root.querySelector('.vw-plan'),t=e=>e?e.textContent.replace(/\s+/g,' ').trim():'',o=S.owner,sum=[...P.querySelectorAll('.vw-sum>div')].map(d=>[t(d.querySelector('small')),t(d.querySelector('b'))]),ws=[...S.w].sort((a,b)=>left(a)-left(b)).map(w=>[w.n,(left(w)<0?'انتهت':'تنتهي')+' '+dn(pd(w.exp))]);
