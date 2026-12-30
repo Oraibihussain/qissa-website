@@ -13,7 +13,8 @@ const MS=['يناير','فبراير','مارس','أبريل','مايو','يون
 const renew=w=>{const y=Math.min(2029,Math.max(2026,pd(w.exp).getFullYear())),f=F[y],m=+w.m||24;return Math.round((f.p+f.h)*m/12)};
 const KEY='qs:visas:',IDX='qs:visas:last';
 const keyOf=o=>KEY+(o.n.trim()+'|'+o.co.trim()).toLowerCase();
-const blank=()=>({owner:{n:window.TESTER&&window.TESTER!=='ضيفنا'?window.TESTER:'',co:'',e:''},rem:{on:true,days:30,also7:true},w:[]});
+const mem=()=>{try{const k=Object.keys(localStorage).find(k=>k.indexOf('qissa:m:')===0);return k?JSON.parse(localStorage.getItem(k))||{}:{}}catch(e){return{}}};
+const blank=()=>{const p=mem();return{owner:{n:p.full_name||'',co:p.company_name||'',cr:p.cr_number||'',e:p.email||''},rem:{on:true,days:30,also7:true},w:[]}};
 let S=null,EDIT=null;
 function load(){try{const k=localStorage.getItem(IDX);S=k&&JSON.parse(localStorage.getItem(k))||null}catch(e){S=null}}
 function save(dirty=true){if(!S.owner.co)return;if(dirty)S.dirty=1;try{const k=keyOf(S.owner);localStorage.setItem(k,JSON.stringify(S));localStorage.setItem(IDX,k)}catch(e){}flash()}
