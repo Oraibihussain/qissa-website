@@ -899,6 +899,4 @@ a.is-wait { opacity: .6; text-decoration: none !important; pointer-events: none;
 [data-consent] { margin: 14px 0 16px; } .mck + .mbtn { margin-top: 16px; } .mwhy { line-height: 1.7; } .mdel a { color: var(--muted); font-weight: 400; text-decoration: underline; }
 @media (max-width: 379px) { .btn { white-space: normal; } }
 .mwhy a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
-/* مؤقت بطلب حسين (31 ديسمبر): زر «تسجيل الدخول» مخفي لين نحل موضوع الأدمن والأعضاء، ويطلع بس للمشترك الداخل */
-.hdr__tools .lang.signin:not(.is-in) { display: none !important; }
 .mtile--team { background: rgba(245, 196, 0, .1); border: 1.5px solid #f5c400; color: #fff; } .mtile--team span { color: #e9dcae; } .mmsg[data-team-msg] { margin-top: 14px; color: #fff; text-align: center; }
