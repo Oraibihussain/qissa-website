@@ -17,6 +17,15 @@
   // مشترك ما وافق على السياسة للحين: نمر على «حسابي» يسأله مرة وحدة، ويرجع هني
   const POLICY = "2026-12-30", UM = (user && user.user_metadata) || {}; // نفس POLICY في members.js، والبناء يوقف لو اختلفوا
   if (user && (UM.privacy_version !== POLICY || UM.terms_version !== POLICY)) { try { sessionStorage.setItem("qissa:go", "1"); sessionStorage.setItem("qissa:to", location.hash); } catch (e) {} location.replace((document.documentElement.lang === "en" ? "/en" : "") + "/account/"); }
+  // مشترك ما كمّل بيانات منشأته ورقمه: يتصفح «خدماتي» عادي، وأول ما يفتح خدمة نوديه يكمّلها مرة وحدة ويرجع لنفس الخدمة
+  const TOOLS = ["visas", "forecast", "hire", "vs", "sio", "eos", "ot", "part", "quota", "cr"];
+  const done = () => { try { const m = JSON.parse(sessionStorage.getItem("qissa:m:" + user.id) || localStorage.getItem("qissa:m:" + user.id) || "null") || {}, d = (x) => String(x || "").replace(/\D/g, ""); return !!(m.phone && m.company_name && m.cr_number && UM.entity_type && d(user.phone) && d(user.phone) === d(m.phone)); } catch (e) { return false; } };
+  const gate = () => {
+    if (!user || TOOLS.indexOf(location.hash.slice(1)) < 0 || done()) return false;
+    try { sessionStorage.setItem("qissa:need", "1"); sessionStorage.setItem("qissa:to", location.hash); } catch (e) {}
+    location.replace((document.documentElement.lang === "en" ? "/en" : "") + "/account/"); return true;
+  };
+  if (!gate()) addEventListener("hashchange", gate);
   const id = user ? user.id : "guest", pre = "qs:" + id + ":";
   // قائمة الزائر من النسخة القديمة (qs:visas:الاسم|المنشأة): ما تضيع، نسأله إذا هي له. وآخر وحدة استعملها أول
   const old = {

@@ -439,6 +439,15 @@
         if (okd(c) && claim && claim.sub === u.id && H.has("provider_token") && Date.now() - Date.parse(c.privacy_at) < 36e5) { if (!c.marketing && wantsMail()) { delete c.marketing; delete c.marketing_at; } try { await setMeta(c); agreed = {}; } catch (e) { agreed = c; } }
         ss.del(CK); }
       if (!p || !p.phone || !p.company_name || !p.cr_number || !kindOf() || !verified(p.phone)) {
+        // توّه داخل (جوجل أو رابط التأكيد) ووافق على الشروط: حسابه جاهز، يروح لـ«خدماتي» على طول.
+        // بيانات المنشأة والهاتف نطلبها أول ما يفتح أي خدمة (scope.js يرجّعه هني ومعاه qissa:need)
+        const need = ss.get("qissa:need"); ss.del("qissa:need");
+        if (agreed && !need && (ss.get("qissa:go") || claim) && !pend()) {
+          ss.del("qissa:go");
+          if (agreed.privacy_version) await setMeta(agreed).catch(() => {});
+          location.replace(root.dataset.svc); return;
+        }
+        if (need) $("[data-need]").hidden = false;
         show("phone");
         const f = $("[data-phone-form]"); f.querySelector("[data-consent]").hidden = !!agreed; fill(f, p); wire(f, "last"); restore(f);
         onSubmit(f, async (v) => {
